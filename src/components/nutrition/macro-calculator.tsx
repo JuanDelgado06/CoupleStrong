@@ -39,7 +39,47 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function MacroCalculator() {
+  const [age, setAge] = useState(30);
+  const [weight, setWeight] = useState(70);
+  const [height, setHeight] = useState(175);
+  const [gender, setGender] = useState('male');
+  const [activityLevel, setActivityLevel] = useState(1.55);
+  const [goal, setGoal] = useState('maintenance');
+
   const [macros, setMacros] = useState({ calories: 2200, protein: 165, carbs: 220, fat: 73 });
+
+  const calculateMacros = () => {
+    // Harris-Benedict Equation for BMR
+    let bmr;
+    if (gender === 'male') {
+      bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+    } else {
+      bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+    }
+
+    let tdee = bmr * activityLevel;
+
+    switch (goal) {
+      case 'fat-loss':
+        tdee -= 500;
+        break;
+      case 'muscle-gain':
+        tdee += 300;
+        break;
+      default: // maintenance
+        break;
+    }
+    
+    const protein = Math.round(weight * 2.2); // 2.2g per kg of bodyweight
+    const fat = Math.round((tdee * 0.25) / 9); // 25% of calories from fat
+    const proteinCalories = protein * 4;
+    const fatCalories = fat * 9;
+    const carbs = Math.round((tdee - proteinCalories - fatCalories) / 4);
+    const calories = Math.round(tdee);
+
+    setMacros({ calories, protein, carbs, fat });
+  };
+
 
   const chartData = [
     { name: 'protein', value: macros.protein * 4, fill: "var(--color-protein)" },
@@ -61,19 +101,19 @@ export function MacroCalculator() {
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <Label htmlFor="age">Edad</Label>
-                    <Input id="age" type="number" defaultValue="30" />
+                    <Input id="age" type="number" value={age} onChange={(e) => setAge(parseInt(e.target.value))} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="weight">Peso (kg)</Label>
-                    <Input id="weight" type="number" defaultValue="70" />
+                    <Input id="weight" type="number" value={weight} onChange={(e) => setWeight(parseInt(e.target.value))} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="height">Altura (cm)</Label>
-                    <Input id="height" type="number" defaultValue="175" />
+                    <Input id="height" type="number" value={height} onChange={(e) => setHeight(parseInt(e.target.value))} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="gender">Género</Label>
-                    <Select defaultValue="male">
+                    <Select value={gender} onValueChange={setGender}>
                         <SelectTrigger id="gender"><SelectValue /></SelectTrigger>
                         <SelectContent>
                             <SelectItem value="male">Masculino</SelectItem>
@@ -84,7 +124,7 @@ export function MacroCalculator() {
             </div>
             <div className="space-y-2">
                 <Label htmlFor="activity">Nivel de Actividad</Label>
-                <Select defaultValue="1.55">
+                <Select value={String(activityLevel)} onValueChange={(val) => setActivityLevel(parseFloat(val))}>
                     <SelectTrigger id="activity"><SelectValue /></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="1.2">Sedentario</SelectItem>
@@ -94,9 +134,20 @@ export function MacroCalculator() {
                     </SelectContent>
                 </Select>
             </div>
-            <Button className="w-full">Calcular</Button>
+            <div className="space-y-2">
+                <Label htmlFor="goal">Meta</Label>
+                <Select value={goal} onValueChange={setGoal}>
+                    <SelectTrigger id="goal"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="fat-loss">Perder Grasa</SelectItem>
+                        <SelectItem value="maintenance">Mantenimiento</SelectItem>
+                        <SelectItem value="muscle-gain">Ganar Músculo</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            <Button className="w-full" onClick={calculateMacros}>Calcular</Button>
         </div>
-        <div className="flex flex-col items-center justify-center">
+        <div className="flex flex-col items-center justify-center rounded-xl bg-muted/30 p-4">
             <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
                  <PieChart>
                     <ChartTooltip content={<ChartTooltipContent hideLabel />} />
