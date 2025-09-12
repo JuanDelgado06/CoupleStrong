@@ -21,39 +21,11 @@ const MealPlanSchema = z.object({
 const WeeklyDietSchema = z.object({
   lunes: MealPlanSchema,
   martes: MealPlanSchema,
-  miercoles: MealPlanSchema.optional(),
-  miércoles: MealPlanSchema.optional(),
+  miércoles: MealPlanSchema,
   jueves: MealPlanSchema,
   viernes: MealPlanSchema,
-  sabado: MealPlanSchema.optional(),
-  sábado: MealPlanSchema.optional(),
+  sábado: MealPlanSchema,
   domingo: MealPlanSchema,
-}).transform((data) => {
-    // Normalize 'miercoles' to 'miércoles'
-    if (data.miercoles && !data.miércoles) {
-        data.miércoles = data.miercoles;
-    }
-    delete data.miercoles;
-    
-    // Normalize 'sabado' to 'sábado'
-    if (data.sabado && !data.sábado) {
-        data.sábado = data.sabado;
-    }
-    delete data.sabado;
-
-    // Cast to a type that allows for optional days before the final check.
-    const transformedData = data as Partial<WeeklyDiet> & { lunes: any, martes: any, jueves: any, viernes: any, domingo: any };
-
-    // To ensure the final output matches the strict WeeklyDiet type,
-    // we must provide a fallback if a day is missing.
-    if (!transformedData.miércoles) {
-        transformedData.miércoles = { breakfast: 'Día de descanso', lunch: 'Día de descanso', dinner: 'Día de descanso' };
-    }
-    if (!transformedData.sábado) {
-        transformedData.sábado = { breakfast: 'Día de descanso', lunch: 'Día de descanso', dinner: 'Día de descanso' };
-    }
-
-    return transformedData as WeeklyDiet;
 });
 
 
@@ -85,6 +57,7 @@ const dietPrompt = ai.definePrompt({
 Proporciona sugerencias de comidas específicas y accionables para el desayuno, el almuerzo y la cena de cada día de la semana en español.
 Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
 No utilices marcadores de posición como "sobras". Cada comida debe ser única.
+Debes devolver un plan para todos los 7 días de la semana: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Asegúrate de usar las tildes correctamente.
 
 {{#if wheyProtein}}{{#if wheyCalories}}
 El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías.
