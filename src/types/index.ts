@@ -1,0 +1,28 @@
+export type UserProfile = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+  fitnessGoal: 'muscle gain' | 'fat loss' | 'maintenance';
+};
+
+export type Workout = {
+  id: string;
+  userId: string;
+  date: Date;
+  activity: string;
+  completed: boolean;
+};
+
+export type ProgressMetric = {
+  date: string;
+  weight: number;
+  bodyFat: number;
+};
+
+export type Notification = {
+  id: string;
+  userId: string;
+  message: string;
+  read: boolean;
+  date: Date;
+};

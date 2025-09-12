@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "Avatar for user one",
+      "imageUrl": "https://picsum.photos/seed/user1/200/200",
+      "imageHint": "woman fitness"
+    },
+    {
+      "id": "user-2",
+      "description": "Avatar for user two",
+      "imageUrl": "https://picsum.photos/seed/user2/200/200",
+      "imageHint": "man fitness"
+    }
+  ]
 }
