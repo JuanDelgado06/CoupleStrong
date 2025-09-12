@@ -24,7 +24,7 @@ export default function NutritionPage() {
 
       <MacroCalculator onMacrosCalculated={setMacros} />
       
-      <WeeklyDietGenerator macros={macros} />
+      <WeeklyDietGenerator />
     </div>
   );
 }
