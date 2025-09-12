@@ -1,6 +1,8 @@
 import { MacroCalculator } from '@/components/nutrition/macro-calculator';
 import { RecipeGenerator } from '@/components/nutrition/recipe-generator';
 import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generator';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { sampleWeeklyDiet } from '@/lib/data';
 
 export default function NutritionPage() {
   return (
@@ -18,6 +20,7 @@ export default function NutritionPage() {
       </div>
 
       <MacroCalculator />
+
       <WeeklyDietGenerator />
     </div>
   );

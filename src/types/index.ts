@@ -26,3 +26,19 @@ export type Notification = {
   read: boolean;
   date: Date;
 };
+
+export type MealPlan = {
+  breakfast: string;
+  lunch: string;
+  dinner: string;
+}
+
+export type WeeklyDiet = {
+  lunes: MealPlan;
+  martes: MealPlan;
+  miércoles: MealPlan;
+  jueves: MealPlan;
+  viernes: MealPlan;
+  sábado: MealPlan;
+  domingo: MealPlan;
+};
