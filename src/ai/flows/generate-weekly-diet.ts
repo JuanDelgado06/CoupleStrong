@@ -9,7 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 import type { WeeklyDiet } from '@/types';
 
 const MealPlanSchema = z.object({
