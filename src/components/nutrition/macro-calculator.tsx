@@ -43,7 +43,10 @@ type MacroCalculatorProps = {
   onMacrosCalculated: (macros: { calories: number; protein: number; carbs: number; fat: number; }) => void;
 }
 
+const LOCAL_STORAGE_KEY = 'macroCalculatorState';
+
 export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
+  const [isClient, setIsClient] = useState(false);
   const [age, setAge] = useState<string>('30');
   const [weight, setWeight] = useState<string>('70');
   const [height, setHeight] = useState<string>('175');
@@ -114,11 +117,42 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     onMacrosCalculated(newMacros);
   };
   
+  // Load state from localStorage on component mount
   useEffect(() => {
-    calculateMacros();
+    setIsClient(true);
+    const savedState = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (savedState) {
+      const { age, weight, height, gender, activityLevel, goal, targetWeight } = JSON.parse(savedState);
+      setAge(age || '30');
+      setWeight(weight || '70');
+      setHeight(height || '175');
+      setGender(gender || 'male');
+      setActivityLevel(activityLevel || 1.55);
+      setGoal(goal || 'maintenance');
+      setTargetWeight(targetWeight || '');
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Save state to localStorage whenever it changes
+  useEffect(() => {
+    if (isClient) {
+      const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
+    }
+  }, [age, weight, height, gender, activityLevel, goal, targetWeight, isClient]);
+
+  // Recalculate when state loads or changes
+  useEffect(() => {
+    if (isClient) {
+      calculateMacros();
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isClient, age, weight, height, gender, activityLevel, goal, targetWeight]);
+
+  if (!isClient) {
+    return null; // or a loading skeleton
+  }
 
   const chartData = [
     { name: 'protein', value: macros.protein * 4, fill: "var(--color-protein)" },
