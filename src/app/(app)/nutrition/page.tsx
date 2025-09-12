@@ -3,12 +3,13 @@
 import { MacroCalculator } from '@/components/nutrition/macro-calculator';
 import { RecipeGenerator } from '@/components/nutrition/recipe-generator';
 import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generator';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import type { WeeklyDiet } from '@/types';
 import { Button } from '@/components/ui/button';
 import { generateWeeklyDiet } from '@/ai/flows/generate-weekly-diet';
+import { analyzeNutritionLabel } from '@/ai/flows/analyze-nutrition-label';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Camera, Loader2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
@@ -17,8 +18,10 @@ export default function NutritionPage() {
   const [macros, setMacros] = useState<{ calories: number; protein: number; carbs: number; fat: number; } | null>(null);
   const [wheyProtein, setWheyProtein] = useState<number>(0);
   const [plan, setPlan] = useState<WeeklyDiet | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
+  const [isAnalyzingLabel, setIsAnalyzingLabel] = useState(false);
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleGeneratePlan = async () => {
     if (!macros) {
@@ -29,10 +32,10 @@ export default function NutritionPage() {
       });
       return;
     }
-    setIsLoading(true);
+    setIsGeneratingPlan(true);
     setPlan(null);
     try {
-      const result = await generateWeeklyDiet({ ...macros, wheyProtein });
+      const result = await generateWeeklyDiet({ ...macros, wheyProtein: wheyProtein > 0 ? wheyProtein : undefined });
       setPlan(result);
     } catch (error) {
       console.error('Failed to generate diet plan:', error);
@@ -42,8 +45,46 @@ export default function NutritionPage() {
         description: 'No se pudo generar el plan de dieta. Por favor, inténtalo de nuevo.',
       });
     } finally {
-      setIsLoading(false);
+      setIsGeneratingPlan(false);
     }
+  };
+
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setIsAnalyzingLabel(true);
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = async () => {
+      const photoDataUri = reader.result as string;
+      try {
+        const result = await analyzeNutritionLabel({ photoDataUri });
+        setWheyProtein(result.proteinGrams);
+        toast({
+            title: 'Análisis Completo',
+            description: `Se detectaron ${result.proteinGrams}g de proteína.`,
+        });
+      } catch (error) {
+        console.error('Failed to analyze nutrition label:', error);
+        toast({
+          variant: 'destructive',
+          title: 'Falló el Análisis',
+          description: 'No se pudo analizar la etiqueta nutricional. Por favor, inténtalo de nuevo con una imagen más clara.',
+        });
+      } finally {
+        setIsAnalyzingLabel(false);
+      }
+    };
+     reader.onerror = (error) => {
+        console.error('Error reading file:', error);
+        toast({
+            variant: 'destructive',
+            title: 'Error de Archivo',
+            description: 'No se pudo leer la imagen seleccionada.',
+        });
+        setIsAnalyzingLabel(false);
+    };
   };
 
   const planKey = macros ? Object.values(macros).join('-') : 'no-plan';
@@ -68,22 +109,35 @@ export default function NutritionPage() {
         <CardContent className="p-6 space-y-6">
           <div className="space-y-2">
             <Label htmlFor="wheyProtein" className="text-lg font-headline">¿Consumes Proteína de Suero?</Label>
-            <Input 
-                id="wheyProtein" 
-                type="number" 
-                value={wheyProtein || ''} 
-                onChange={(e) => setWheyProtein(parseInt(e.target.value) || 0)}
-                placeholder="ej: 25"
-                className="max-w-xs"
-            />
-            <p className="text-sm text-muted-foreground">
-                Si consumes batidos de proteína, indica aquí cuántos gramos de proteína te aportan al día. La IA lo integrará en tu plan.
+             <p className="text-sm text-muted-foreground">
+                Si consumes batidos de proteína, indica aquí cuántos gramos de proteína te aportan al día, o súbenos una foto de la etiqueta.
             </p>
+            <div className="flex items-center gap-2 max-w-xs">
+                <Input 
+                    id="wheyProtein" 
+                    type="number" 
+                    value={wheyProtein || ''} 
+                    onChange={(e) => setWheyProtein(parseInt(e.target.value) || 0)}
+                    placeholder="ej: 25"
+                    disabled={isAnalyzingLabel}
+                />
+                <Button variant="outline" size="icon" onClick={() => fileInputRef.current?.click()} disabled={isAnalyzingLabel}>
+                    {isAnalyzingLabel ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
+                    <span className="sr-only">Analizar etiqueta nutricional</span>
+                </Button>
+                <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleFileChange}
+                    className="hidden"
+                    accept="image/*"
+                />
+            </div>
           </div>
 
           <div className="flex justify-center">
-            <Button onClick={handleGeneratePlan} size="lg" disabled={isLoading}>
-              {isLoading ? (
+            <Button onClick={handleGeneratePlan} size="lg" disabled={isGeneratingPlan}>
+              {isGeneratingPlan ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   Generando...
