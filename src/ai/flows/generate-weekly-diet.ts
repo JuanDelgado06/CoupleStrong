@@ -43,7 +43,14 @@ const WeeklyDietInputSchema = z.object({
   fat: z.number().describe('Grasas diarias objetivo en gramos.'),
   wheyProtein: z.number().optional().describe('Gramos de proteína de suero que el usuario consume al día.'),
   wheyCalories: z.number().optional().describe('Calorías que el batido de suero le aporta al usuario al día.'),
+}).refine(data => {
+    // If wheyProtein is provided, wheyCalories must also be provided.
+    return data.wheyProtein === undefined || data.wheyCalories !== undefined;
+}, {
+    message: "Si se proporciona wheyProtein, también se debe proporcionar wheyCalories.",
+    path: ["wheyCalories"],
 });
+
 
 export type WeeklyDietInput = z.infer<typeof WeeklyDietInputSchema>;
 export type WeeklyDietOutput = WeeklyDiet;
@@ -64,7 +71,7 @@ Proporciona sugerencias de comidas específicas y accionables para el desayuno, 
 Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
 No utilices marcadores de posición como "sobras". Cada comida debe ser única.
 
-{{#if wheyProtein}}
+{{#if (and wheyProtein wheyCalories)}}
 El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías.
 Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como parte del desayuno o como una merienda post-entrenamiento, y ajusta las otras comidas para cumplir con los objetivos generales.
 {{/if}}
