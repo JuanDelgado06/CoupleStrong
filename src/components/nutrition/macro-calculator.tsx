@@ -65,30 +65,37 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
     let tdee = bmr * activityLevel;
 
+    // Adjust calories based on goal
     switch (goal) {
       case 'fat-loss':
         if (targetWeight && targetWeight < weight) {
-          // Dynamic deficit based on how far from the goal weight. Capped at 500.
           const deficit = Math.min(300 + (weight - targetWeight) * 10, 500);
           tdee -= deficit;
         } else {
-          tdee -= 500; // Default deficit
+          tdee -= 500;
         }
         break;
       case 'muscle-gain':
         if (targetWeight && targetWeight > weight) {
-          // Dynamic surplus based on how far from the goal weight. Capped at 500.
           const surplus = Math.min(300 + (targetWeight - weight) * 10, 500);
           tdee += surplus;
         } else {
-          tdee += 300; // Default surplus
+          tdee += 300;
         }
         break;
       default: // maintenance
         break;
     }
     
-    const protein = Math.round(weight * 2.2); // 2.2g per kg of bodyweight
+    // Adjust protein based on goal
+    let proteinMultiplier = 1.8; // for maintenance
+    if (goal === 'muscle-gain') {
+      proteinMultiplier = 2.0;
+    } else if (goal === 'fat-loss') {
+      proteinMultiplier = 2.2;
+    }
+
+    const protein = Math.round(weight * proteinMultiplier);
     const fat = Math.round((tdee * 0.25) / 9); // 25% of calories from fat
     const proteinCalories = protein * 4;
     const fatCalories = fat * 9;
