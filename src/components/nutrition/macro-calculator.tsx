@@ -44,23 +44,28 @@ type MacroCalculatorProps = {
 }
 
 export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
-  const [age, setAge] = useState(30);
-  const [weight, setWeight] = useState(70);
-  const [height, setHeight] = useState(175);
+  const [age, setAge] = useState<string>('30');
+  const [weight, setWeight] = useState<string>('70');
+  const [height, setHeight] = useState<string>('175');
   const [gender, setGender] = useState('male');
   const [activityLevel, setActivityLevel] = useState(1.55);
   const [goal, setGoal] = useState('maintenance');
-  const [targetWeight, setTargetWeight] = useState<number | undefined>(undefined);
+  const [targetWeight, setTargetWeight] = useState<string>('');
 
   const [macros, setMacros] = useState({ calories: 2200, protein: 165, carbs: 220, fat: 73 });
 
   const calculateMacros = () => {
+    const numWeight = parseFloat(weight) || 0;
+    const numHeight = parseFloat(height) || 0;
+    const numAge = parseInt(age) || 0;
+    const numTargetWeight = targetWeight ? parseFloat(targetWeight) : undefined;
+    
     // Harris-Benedict Equation for BMR
     let bmr;
     if (gender === 'male') {
-      bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+      bmr = 88.362 + (13.397 * numWeight) + (4.799 * numHeight) - (5.677 * numAge);
     } else {
-      bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+      bmr = 447.593 + (9.247 * numWeight) + (3.098 * numHeight) - (4.330 * numAge);
     }
 
     let tdee = bmr * activityLevel;
@@ -68,16 +73,16 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     // Adjust calories based on goal
     switch (goal) {
       case 'fat-loss':
-        if (targetWeight && targetWeight < weight) {
-          const deficit = Math.min(300 + (weight - targetWeight) * 10, 500);
+        if (numTargetWeight && numTargetWeight < numWeight) {
+          const deficit = Math.min(300 + (numWeight - numTargetWeight) * 10, 500);
           tdee -= deficit;
         } else {
           tdee -= 500;
         }
         break;
       case 'muscle-gain':
-        if (targetWeight && targetWeight > weight) {
-          const surplus = Math.min(300 + (targetWeight - weight) * 10, 500);
+        if (numTargetWeight && numTargetWeight > numWeight) {
+          const surplus = Math.min(300 + (numTargetWeight - numWeight) * 10, 500);
           tdee += surplus;
         } else {
           tdee += 300;
@@ -95,7 +100,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
       proteinMultiplier = 2.2;
     }
 
-    const protein = Math.round(weight * proteinMultiplier);
+    const protein = Math.round(numWeight * proteinMultiplier);
     const fat = Math.round((tdee * 0.25) / 9); // 25% of calories from fat
     const proteinCalories = protein * 4;
     const fatCalories = fat * 9;
@@ -133,15 +138,15 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <Label htmlFor="age">Edad</Label>
-                    <Input id="age" type="number" value={age} onChange={(e) => setAge(parseInt(e.target.value) || 0)} />
+                    <Input id="age" type="number" value={age} onChange={(e) => setAge(e.target.value)} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="weight">Peso (kg)</Label>
-                    <Input id="weight" type="number" value={weight} onChange={(e) => setWeight(parseInt(e.target.value) || 0)} />
+                    <Input id="weight" type="number" value={weight} onChange={(e) => setWeight(e.target.value)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="height">Altura (cm)</Label>
-                    <Input id="height" type="number" value={height} onChange={(e) => setHeight(parseInt(e.target.value) || 0)} />
+                    <Input id="height" type="number" value={height} onChange={(e) => setHeight(e.target.value)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="gender">Género</Label>
@@ -185,8 +190,8 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                     id="targetWeight" 
                     type="number" 
                     placeholder="ej: 80"
-                    value={targetWeight || ''} 
-                    onChange={(e) => setTargetWeight(e.target.value ? parseInt(e.target.value) : undefined)} 
+                    value={targetWeight} 
+                    onChange={(e) => setTargetWeight(e.target.value)} 
                   />
                 </div>
               )}
