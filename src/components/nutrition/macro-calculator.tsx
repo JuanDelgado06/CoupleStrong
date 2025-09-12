@@ -90,7 +90,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     // Adjust protein based on goal
     let proteinMultiplier = 1.8; // for maintenance
     if (goal === 'muscle-gain') {
-      proteinMultiplier = 2.0;
+      proteinMultiplier = 2.2;
     } else if (goal === 'fat-loss') {
       proteinMultiplier = 2.2;
     }
