@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { isSameDay } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { es } from 'date-fns/locale';
 
 export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
@@ -26,6 +27,7 @@ export default function CalendarPage() {
               selected={date}
               onSelect={setDate}
               className="rounded-md"
+              locale={es}
               components={{
                 DayContent: ({ date }) => {
                   const dayWorkouts = workouts.filter((workout) =>
@@ -56,7 +58,7 @@ export default function CalendarPage() {
         <Card>
           <CardHeader>
             <CardTitle>
-              {date ? `Schedule for ${date.toLocaleDateString()}` : 'Select a date'}
+              {date ? `Horario para ${date.toLocaleDateString('es-ES')}` : 'Seleccione una fecha'}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -82,13 +84,13 @@ export default function CalendarPage() {
                       variant={workout.completed ? 'default' : 'secondary'}
                       className={cn(workout.completed && 'bg-green-500 text-white')}
                     >
-                      {workout.completed ? 'Completed' : 'Pending'}
+                      {workout.completed ? 'Completado' : 'Pendiente'}
                     </Badge>
                   </div>
                 );
               })
             ) : (
-              <p className="text-muted-foreground">No workouts scheduled for this day.</p>
+              <p className="text-muted-foreground">No hay entrenamientos programados para este día.</p>
             )}
           </CardContent>
         </Card>

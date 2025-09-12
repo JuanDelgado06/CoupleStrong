@@ -25,7 +25,7 @@ import { Pie, PieChart, Cell } from "recharts"
 
 const chartConfig = {
   protein: {
-    label: "Protein",
+    label: "Proteína",
     color: "hsl(var(--chart-1))",
   },
   carbs: {
@@ -33,7 +33,7 @@ const chartConfig = {
     color: "hsl(var(--chart-2))",
   },
   fat: {
-    label: "Fat",
+    label: "Grasa",
     color: "hsl(var(--chart-4))",
   },
 } satisfies ChartConfig
@@ -50,51 +50,51 @@ export function MacroCalculator() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Nutritional Guidance</CardTitle>
+        <CardTitle>Guía Nutricional</CardTitle>
         <CardDescription>
-          Calculate your customized macronutrient targets based on your goals.
+          Calcula tus objetivos de macronutrientes personalizados según tus metas.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 md:grid-cols-2">
         <div className="space-y-4">
-            <h3 className="font-headline text-lg">Your Details</h3>
+            <h3 className="font-headline text-lg">Tus Detalles</h3>
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label htmlFor="age">Age</Label>
+                    <Label htmlFor="age">Edad</Label>
                     <Input id="age" type="number" defaultValue="30" />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="weight">Weight (kg)</Label>
+                    <Label htmlFor="weight">Peso (kg)</Label>
                     <Input id="weight" type="number" defaultValue="70" />
                 </div>
                  <div className="space-y-2">
-                    <Label htmlFor="height">Height (cm)</Label>
+                    <Label htmlFor="height">Altura (cm)</Label>
                     <Input id="height" type="number" defaultValue="175" />
                 </div>
                  <div className="space-y-2">
-                    <Label htmlFor="gender">Gender</Label>
+                    <Label htmlFor="gender">Género</Label>
                     <Select defaultValue="male">
                         <SelectTrigger id="gender"><SelectValue /></SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="male">Male</SelectItem>
-                            <SelectItem value="female">Female</SelectItem>
+                            <SelectItem value="male">Masculino</SelectItem>
+                            <SelectItem value="female">Femenino</SelectItem>
                         </SelectContent>
                     </Select>
                  </div>
             </div>
             <div className="space-y-2">
-                <Label htmlFor="activity">Activity Level</Label>
+                <Label htmlFor="activity">Nivel de Actividad</Label>
                 <Select defaultValue="1.55">
                     <SelectTrigger id="activity"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="1.2">Sedentary</SelectItem>
-                        <SelectItem value="1.375">Lightly Active</SelectItem>
-                        <SelectItem value="1.55">Moderately Active</SelectItem>
-                        <SelectItem value="1.725">Very Active</SelectItem>
+                        <SelectItem value="1.2">Sedentario</SelectItem>
+                        <SelectItem value="1.375">Ligeramente Activo</SelectItem>
+                        <SelectItem value="1.55">Moderadamente Activo</SelectItem>
+                        <SelectItem value="1.725">Muy Activo</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
-            <Button className="w-full">Calculate</Button>
+            <Button className="w-full">Calcular</Button>
         </div>
         <div className="flex flex-col items-center justify-center">
             <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
@@ -113,7 +113,7 @@ export function MacroCalculator() {
             </ChartContainer>
             <div className="text-center mt-4">
                 <p className="text-3xl font-bold font-headline">{macros.calories} kcal</p>
-                <p className="text-muted-foreground">Total Calories</p>
+                <p className="text-muted-foreground">Calorías Totales</p>
             </div>
         </div>
       </CardContent>

@@ -26,11 +26,11 @@ import { users } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 const menuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/workouts', label: 'Workouts', icon: Dumbbell },
-  { href: '/nutrition', label: 'Nutrition', icon: UtensilsCrossed },
-  { href: '/progress', label: 'Progress', icon: AreaChart },
-  { href: '/calendar', label: 'Calendar', icon: CalendarDays },
+  { href: '/dashboard', label: 'Panel', icon: LayoutDashboard },
+  { href: '/workouts', label: 'Entrenamientos', icon: Dumbbell },
+  { href: '/nutrition', label: 'Nutrición', icon: UtensilsCrossed },
+  { href: '/progress', label: 'Progreso', icon: AreaChart },
+  { href: '/calendar', label: 'Calendario', icon: CalendarDays },
 ];
 
 export function AppSidebar() {
@@ -71,18 +71,18 @@ export function AppSidebar() {
             </Avatar>
             <div className="flex flex-col group-data-[collapsible=icon]:hidden">
                 <span className="font-semibold text-sidebar-foreground">{users[1].name}</span>
-                <span className="text-xs text-muted-foreground">Partner</span>
+                <span className="text-xs text-muted-foreground">Pareja</span>
             </div>
         </div>
 
         <div className="flex flex-col gap-1 w-full">
             <Button variant="ghost" className="w-full justify-start text-sidebar-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:h-10">
                 <Settings className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0"/>
-                <span className="group-data-[collapsible=icon]:hidden">Settings</span>
+                <span className="group-data-[collapsible=icon]:hidden">Ajustes</span>
             </Button>
              <Button variant="ghost" className="w-full justify-start text-sidebar-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:h-10">
                 <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0"/>
-                <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+                <span className="group-data-[collapsible=icon]:hidden">Cerrar Sesión</span>
             </Button>
         </div>
       </SidebarFooter>

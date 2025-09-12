@@ -33,9 +33,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui
 export function WorkoutPlanGenerator() {
   const [form, setForm] = useState<WorkoutPlanInput>({
     fitnessGoal: 'muscle gain',
-    availableResources: 'Full Gym',
-    pastWorkoutData: '3 months of consistent lifting',
-    experienceLevel: 'intermediate',
+    availableResources: 'Gimnasio completo',
+    pastWorkoutData: '3 meses de levantamiento constante',
+    experienceLevel: 'intermedio',
     daysPerWeek: 4,
   });
   const [generatedPlan, setGeneratedPlan] = useState<WorkoutPlanOutput | null>(null);
@@ -54,8 +54,8 @@ export function WorkoutPlanGenerator() {
       console.error('Failed to generate workout plan:', error);
       toast({
         variant: "destructive",
-        title: "Generation Failed",
-        description: "Could not generate a workout plan. Please try again."
+        title: "Falló la Generación",
+        description: "No se pudo generar un plan de entrenamiento. Por favor, inténtalo de nuevo."
       });
     } finally {
       setIsLoading(false);
@@ -72,56 +72,56 @@ export function WorkoutPlanGenerator() {
         <DialogTrigger asChild>
           <Button>
             <Wand2 className="mr-2 h-4 w-4" />
-            Generate New Workout Plan
+            Generar Nuevo Plan de Entrenamiento
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle className="font-headline">Generate Workout Plan</DialogTitle>
+            <DialogTitle className="font-headline">Generar Plan de Entrenamiento</DialogTitle>
             <DialogDescription>
-              Provide your details and let our AI create a personalized plan for you.
+              Proporciona tus detalles y deja que nuestra IA cree un plan personalizado para ti.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="fitnessGoal" className="text-right">
-                Goal
+                Meta
               </Label>
               <Select
                 value={form.fitnessGoal}
                 onValueChange={(value) => handleInputChange('fitnessGoal', value)}
               >
                 <SelectTrigger id="fitnessGoal" className="col-span-3">
-                  <SelectValue placeholder="Select goal" />
+                  <SelectValue placeholder="Seleccionar meta" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="muscle gain">Muscle Gain</SelectItem>
-                  <SelectItem value="fat loss">Fat Loss</SelectItem>
-                  <SelectItem value="maintenance">Maintenance</SelectItem>
+                  <SelectItem value="muscle gain">Ganar Músculo</SelectItem>
+                  <SelectItem value="fat loss">Perder Grasa</SelectItem>
+                  <SelectItem value="maintenance">Mantenimiento</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="experienceLevel" className="text-right">
-                Experience
+                Experiencia
               </Label>
               <Select
                 value={form.experienceLevel}
                 onValueChange={(value) => handleInputChange('experienceLevel', value)}
               >
                 <SelectTrigger id="experienceLevel" className="col-span-3">
-                  <SelectValue placeholder="Select experience level" />
+                  <SelectValue placeholder="Seleccionar nivel de experiencia" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="beginner">Beginner</SelectItem>
-                  <SelectItem value="intermediate">Intermediate</SelectItem>
-                  <SelectItem value="advanced">Advanced</SelectItem>
+                  <SelectItem value="beginner">Principiante</SelectItem>
+                  <SelectItem value="intermediate">Intermedio</SelectItem>
+                  <SelectItem value="advanced">Avanzado</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="daysPerWeek" className="text-right">
-                Days/Week
+                Días/Semana
               </Label>
               <Input
                 id="daysPerWeek"
@@ -133,7 +133,7 @@ export function WorkoutPlanGenerator() {
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="availableResources" className="text-right">
-                Equipment
+                Equipo
               </Label>
               <Input
                 id="availableResources"
@@ -144,21 +144,21 @@ export function WorkoutPlanGenerator() {
             </div>
             <div className="grid grid-cols-4 items-start gap-4">
               <Label htmlFor="pastWorkoutData" className="text-right pt-2">
-                Past Data
+                Datos Anteriores
               </Label>
               <Textarea
                 id="pastWorkoutData"
                 value={form.pastWorkoutData}
                 onChange={(e) => handleInputChange('pastWorkoutData', e.target.value)}
                 className="col-span-3"
-                placeholder="e.g., Bench Press: 3x5 @ 100kg"
+                placeholder="ej: Press de banca: 3x5 @ 100kg"
               />
             </div>
           </div>
           <DialogFooter>
             <Button onClick={handleGenerate} disabled={isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Generate Plan
+              Generar Plan
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -167,8 +167,8 @@ export function WorkoutPlanGenerator() {
       {isLoading && (
         <Card>
             <CardHeader>
-                <CardTitle>Generating your plan...</CardTitle>
-                <CardDescription>AI is crafting the perfect workout for you.</CardDescription>
+                <CardTitle>Generando tu plan...</CardTitle>
+                <CardDescription>La IA está creando el entrenamiento perfecto para ti.</CardDescription>
             </CardHeader>
             <CardContent className="flex justify-center items-center p-12">
                 <Loader2 className="h-12 w-12 animate-spin text-primary"/>
@@ -179,7 +179,7 @@ export function WorkoutPlanGenerator() {
       {generatedPlan && (
         <Card className="mt-6">
             <CardHeader>
-                <CardTitle className="font-headline text-2xl">Your New Workout Plan</CardTitle>
+                <CardTitle className="font-headline text-2xl">Tu Nuevo Plan de Entrenamiento</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="prose prose-stone dark:prose-invert max-w-none whitespace-pre-wrap">

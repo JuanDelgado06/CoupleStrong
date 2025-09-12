@@ -18,11 +18,11 @@ type ProgressChartProps = {
 
 const chartConfig = {
   weight: {
-    label: 'Weight (kg)',
+    label: 'Peso (kg)',
     color: 'hsl(var(--primary))',
   },
   bodyFat: {
-    label: 'Body Fat (%)',
+    label: 'Grasa Corporal (%)',
     color: 'hsl(var(--accent))',
   },
 } satisfies ChartConfig;

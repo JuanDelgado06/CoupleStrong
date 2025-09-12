@@ -7,9 +7,9 @@ export default function ProgressPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Our Progress</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Nuestro Progreso</h1>
         <p className="text-muted-foreground">
-          Visualizing our journey, one step at a time.
+          Visualizando nuestro viaje, un paso a la vez.
         </p>
       </div>
 
@@ -21,7 +21,7 @@ export default function ProgressPage() {
                   <AvatarImage src={user.avatarUrl} alt={user.name} />
                   <AvatarFallback>{user.name[0]}</AvatarFallback>
                 </Avatar>
-              <CardTitle className="text-2xl">{user.name}'s Progress</CardTitle>
+              <CardTitle className="text-2xl">Progreso de {user.name}</CardTitle>
             </CardHeader>
             <CardContent>
               <ProgressChart user={user} data={progressData[user.id]} />

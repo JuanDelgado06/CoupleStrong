@@ -20,13 +20,14 @@ import { Badge } from './ui/badge';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { formatDistanceToNow } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const getTitleFromPathname = (pathname: string) => {
-  if (pathname === '/dashboard') return 'Dashboard';
-  if (pathname.startsWith('/workouts')) return 'Workouts';
-  if (pathname.startsWith('/nutrition')) return 'Nutrition';
-  if (pathname.startsWith('/progress')) return 'Progress';
-  if (pathname.startsWith('/calendar')) return 'Calendar';
+  if (pathname === '/dashboard') return 'Panel';
+  if (pathname.startsWith('/workouts')) return 'Entrenamientos';
+  if (pathname.startsWith('/nutrition')) return 'Nutrición';
+  if (pathname.startsWith('/progress')) return 'Progreso';
+  if (pathname.startsWith('/calendar')) return 'Calendario';
   return 'CoupleStrong';
 };
 
@@ -49,12 +50,12 @@ export function AppHeader() {
               {unreadNotifications > 0 && (
                 <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0">{unreadNotifications}</Badge>
               )}
-              <span className="sr-only">Toggle notifications</span>
+              <span className="sr-only">Alternar notificaciones</span>
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-80">
             <div className="grid gap-2">
-                <div className="mb-2 font-headline text-lg">Notifications</div>
+                <div className="mb-2 font-headline text-lg">Notificaciones</div>
                 {notifications.map((notification) => {
                     const user = users.find(u => u.id === notification.userId);
                     return (
@@ -62,7 +63,7 @@ export function AppHeader() {
                             <span className="flex h-2 w-2 translate-y-1 rounded-full bg-accent" />
                             <div className="grid gap-1">
                                 <p className="text-sm font-medium leading-none">{notification.message}</p>
-                                <p className="text-sm text-muted-foreground">{formatDistanceToNow(notification.date, { addSuffix: true })}</p>
+                                <p className="text-sm text-muted-foreground">{formatDistanceToNow(notification.date, { addSuffix: true, locale: es })}</p>
                             </div>
                         </div>
                     );
@@ -81,18 +82,18 @@ export function AppHeader() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <User className="mr-2 h-4 w-4" />
-              <span>Profile</span>
+              <span>Perfil</span>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <HeartHandshake className="mr-2 h-4 w-4" />
-              <span>Partner Profile</span>
+              <span>Perfil de Pareja</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Logout</DropdownMenuItem>
+            <DropdownMenuItem>Cerrar Sesión</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

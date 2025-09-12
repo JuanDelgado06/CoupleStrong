@@ -13,10 +13,10 @@ export default function DashboardPage() {
         <div className="flex flex-col gap-8">
             <div className="space-y-1">
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-                    Welcome Back, Couple!
+                    ¡Bienvenidos de Nuevo, Pareja!
                 </h1>
                 <p className="text-muted-foreground">
-                    Here's your joint fitness journey at a glance. Let's make today count!
+                    Aquí está su viaje de fitness conjunto de un vistazo. ¡Hagamos que hoy cuente!
                 </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2">

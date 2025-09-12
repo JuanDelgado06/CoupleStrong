@@ -3,6 +3,7 @@ import { WorkoutPlanGenerator } from '@/components/workouts/workout-plan-generat
 import { users, workouts } from '@/lib/data';
 import { Dumbbell } from 'lucide-react';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 export default function WorkoutsPage() {
   const upcomingWorkouts = workouts.filter(w => w.date >= new Date() && !w.completed);
@@ -11,9 +12,9 @@ export default function WorkoutsPage() {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Workout Plans</h1>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Planes de Entrenamiento</h1>
             <p className="text-muted-foreground">
-              Your personalized fitness blueprints. Generate a new one or view your current schedule.
+              Tus planes de fitness personalizados. Genera uno nuevo o ve tu horario actual.
             </p>
         </div>
         <WorkoutPlanGenerator />
@@ -21,13 +22,13 @@ export default function WorkoutsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Current Week's Plan</CardTitle>
-          <CardDescription>Here are the workouts scheduled for this week.</CardDescription>
+          <CardTitle>Plan de la Semana Actual</CardTitle>
+          <CardDescription>Aquí están los entrenamientos programados para esta semana.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {users.map(user => (
             <div key={user.id}>
-              <h3 className="font-headline text-xl mb-2">{user.name}'s Schedule</h3>
+              <h3 className="font-headline text-xl mb-2">Horario de {user.name}</h3>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {upcomingWorkouts.filter(w => w.userId === user.id).length > 0 ? (
                   upcomingWorkouts.filter(w => w.userId === user.id).map(workout => (
@@ -37,12 +38,12 @@ export default function WorkoutsPage() {
                       </div>
                       <div>
                         <p className="font-semibold">{workout.activity}</p>
-                        <p className="text-sm text-muted-foreground">{format(workout.date, 'eeee, MMM d')}</p>
+                        <p className="text-sm text-muted-foreground">{format(workout.date, 'eeee, MMM d', { locale: es })}</p>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <p className="text-muted-foreground col-span-full">No upcoming workouts scheduled for {user.name}.</p>
+                  <p className="text-muted-foreground col-span-full">No hay próximos entrenamientos programados para {user.name}.</p>
                 )}
               </div>
             </div>

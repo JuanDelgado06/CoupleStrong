@@ -36,8 +36,8 @@ export function RecipeGenerator() {
       carbohydrates: 50,
       fat: 15,
     },
-    excludedIngredients: 'nuts',
-    substituteIngredients: 'dairy:oat milk',
+    excludedIngredients: 'nueces',
+    substituteIngredients: 'lácteos:leche de avena',
   });
   const [generatedRecipes, setGeneratedRecipes] = useState<RecipeSuggestionsOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -55,8 +55,8 @@ export function RecipeGenerator() {
       console.error('Failed to generate recipes:', error);
       toast({
         variant: 'destructive',
-        title: 'Generation Failed',
-        description: 'Could not generate recipes. Please try again.',
+        title: 'Falló la Generación',
+        description: 'No se pudieron generar las recetas. Por favor, inténtalo de nuevo.',
       });
     } finally {
       setIsLoading(false);
@@ -83,24 +83,24 @@ export function RecipeGenerator() {
         <DialogTrigger asChild>
           <Button>
             <Wand2 className="mr-2 h-4 w-4" />
-            Suggest Recipes
+            Sugerir Recetas
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-headline">Get Recipe Ideas</DialogTitle>
+            <DialogTitle className="font-headline">Obtener Ideas de Recetas</DialogTitle>
             <DialogDescription>
-              Fill in your targets and let AI suggest delicious meals.
+              Completa tus objetivos y deja que la IA sugiera comidas deliciosas.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-2 gap-4">
                 <div>
-                    <Label htmlFor="calories">Calories</Label>
+                    <Label htmlFor="calories">Calorías</Label>
                     <Input id="calories" type="number" value={form.macronutrientTargets.calories} onChange={e => handleMacroChange('calories', e.target.value)} />
                 </div>
                 <div>
-                    <Label htmlFor="protein">Protein (g)</Label>
+                    <Label htmlFor="protein">Proteína (g)</Label>
                     <Input id="protein" type="number" value={form.macronutrientTargets.protein} onChange={e => handleMacroChange('protein', e.target.value)} />
                 </div>
                  <div>
@@ -108,33 +108,33 @@ export function RecipeGenerator() {
                     <Input id="carbs" type="number" value={form.macronutrientTargets.carbohydrates} onChange={e => handleMacroChange('carbohydrates', e.target.value)} />
                 </div>
                  <div>
-                    <Label htmlFor="fat">Fat (g)</Label>
+                    <Label htmlFor="fat">Grasa (g)</Label>
                     <Input id="fat" type="number" value={form.macronutrientTargets.fat} onChange={e => handleMacroChange('fat', e.target.value)} />
                 </div>
             </div>
             <div>
-              <Label htmlFor="excluded">Exclude Ingredients</Label>
+              <Label htmlFor="excluded">Excluir Ingredientes</Label>
               <Input
                 id="excluded"
                 value={form.excludedIngredients}
                 onChange={(e) => handleInputChange('excludedIngredients', e.target.value)}
-                placeholder="e.g., peanuts, shellfish"
+                placeholder="ej: cacahuetes, mariscos"
               />
             </div>
             <div>
-              <Label htmlFor="substitute">Substitute</Label>
+              <Label htmlFor="substitute">Sustituir</Label>
               <Input
                 id="substitute"
                 value={form.substituteIngredients}
                 onChange={(e) => handleInputChange('substituteIngredients', e.target.value)}
-                placeholder="e.g., butter:olive oil"
+                placeholder="ej: mantequilla:aceite de oliva"
               />
             </div>
           </div>
           <DialogFooter>
             <Button onClick={handleGenerate} disabled={isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Suggest
+              Sugerir
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -143,8 +143,8 @@ export function RecipeGenerator() {
       {isLoading && (
         <Card>
             <CardHeader>
-                <CardTitle>Cooking up ideas...</CardTitle>
-                <CardDescription>AI is searching for the perfect recipes.</CardDescription>
+                <CardTitle>Cocinando ideas...</CardTitle>
+                <CardDescription>La IA está buscando las recetas perfectas.</CardDescription>
             </CardHeader>
             <CardContent className="flex justify-center items-center p-12">
                 <Loader2 className="h-12 w-12 animate-spin text-primary"/>
@@ -155,7 +155,7 @@ export function RecipeGenerator() {
       {generatedRecipes && (
         <Card className="mt-6">
           <CardHeader>
-            <CardTitle className="font-headline text-2xl">Recipe Suggestions</CardTitle>
+            <CardTitle className="font-headline text-2xl">Sugerencias de Recetas</CardTitle>
           </CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
@@ -167,11 +167,11 @@ export function RecipeGenerator() {
                   <AccordionContent>
                     <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
                         <div>
-                            <h4>Ingredients</h4>
+                            <h4>Ingredientes</h4>
                             <p className="whitespace-pre-wrap">{recipe.ingredients}</p>
                         </div>
                         <div>
-                            <h4>Instructions</h4>
+                            <h4>Instrucciones</h4>
                             <p className="whitespace-pre-wrap">{recipe.instructions}</p>
                         </div>
                         <div>
