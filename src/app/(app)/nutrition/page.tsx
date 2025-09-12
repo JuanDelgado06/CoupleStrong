@@ -133,6 +133,8 @@ export default function NutritionPage() {
     setPlan(newPlan);
   };
 
+  const planKey = macros ? Object.values(macros).join('-') : 'no-plan';
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -155,7 +157,7 @@ export default function NutritionPage() {
         </Button>
       </div>
 
-      <WeeklyDietGenerator plan={plan} />
+      <WeeklyDietGenerator key={planKey} plan={plan} />
     </div>
   );
 }
