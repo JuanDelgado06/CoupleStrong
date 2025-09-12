@@ -42,6 +42,7 @@ const WeeklyDietInputSchema = z.object({
   carbs: z.number().describe('Carbohidratos diarios objetivo en gramos.'),
   fat: z.number().describe('Grasas diarias objetivo en gramos.'),
   wheyProtein: z.number().optional().describe('Gramos de proteína de suero que el usuario consume al día.'),
+  wheyCalories: z.number().optional().describe('Calorías que el batido de suero le aporta al usuario al día.'),
 });
 
 export type WeeklyDietInput = z.infer<typeof WeeklyDietInputSchema>;
@@ -64,7 +65,8 @@ Para los componentes principales de cada comida (por ejemplo, pollo, arroz, aven
 No utilices marcadores de posición como "sobras". Cada comida debe ser única.
 
 {{#if wheyProtein}}
-El usuario consume {{wheyProtein}}g de proteína de suero al día. Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como parte del desayuno o como una merienda post-entrenamiento, y ajusta las otras comidas para cumplir con los objetivos generales.
+El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías.
+Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como parte del desayuno o como una merienda post-entrenamiento, y ajusta las otras comidas para cumplir con los objetivos generales.
 {{/if}}
 
 Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.

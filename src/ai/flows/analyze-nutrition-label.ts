@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview Analyzes a nutrition label image to extract protein content.
+ * @fileOverview Analyzes a nutrition label image to extract protein content and calories.
  *
  * - analyzeNutritionLabel - A function that handles the nutrition label analysis.
  * - AnalyzeNutritionLabelInput - The input type for the analyzeNutritionLabel function.
@@ -21,6 +21,7 @@ export type AnalyzeNutritionLabelInput = z.infer<typeof AnalyzeNutritionLabelInp
 
 const AnalyzeNutritionLabelOutputSchema = z.object({
   proteinGrams: z.number().describe('The amount of protein in grams found on the label.'),
+  calories: z.number().describe('The amount of calories found on the label.'),
 });
 export type AnalyzeNutritionLabelOutput = z.infer<typeof AnalyzeNutritionLabelOutputSchema>;
 
@@ -34,8 +35,8 @@ const prompt = ai.definePrompt({
   output: {schema: AnalyzeNutritionLabelOutputSchema},
   prompt: `You are an expert at reading and interpreting nutrition labels from images.
 
-Analyze the provided image of a nutrition label and identify the amount of protein per serving.
-Return only the number of grams of protein. For example, if the label says "Protein 25g", return 25.
+Analyze the provided image of a nutrition label and identify the amount of protein per serving and the calories per serving.
+Return only the numbers. For example, if the label says "Protein 25g" and "Calories 120", return { proteinGrams: 25, calories: 120 }.
 
 Image: {{media url=photoDataUri}}`,
 });

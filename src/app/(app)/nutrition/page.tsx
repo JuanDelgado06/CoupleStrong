@@ -17,6 +17,7 @@ import { Card, CardContent } from '@/components/ui/card';
 export default function NutritionPage() {
   const [macros, setMacros] = useState<{ calories: number; protein: number; carbs: number; fat: number; } | null>(null);
   const [wheyProtein, setWheyProtein] = useState<number>(0);
+  const [wheyCalories, setWheyCalories] = useState<number>(0);
   const [plan, setPlan] = useState<WeeklyDiet | null>(null);
   const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
   const [isAnalyzingLabel, setIsAnalyzingLabel] = useState(false);
@@ -35,7 +36,11 @@ export default function NutritionPage() {
     setIsGeneratingPlan(true);
     setPlan(null);
     try {
-      const result = await generateWeeklyDiet({ ...macros, wheyProtein: wheyProtein > 0 ? wheyProtein : undefined });
+      const result = await generateWeeklyDiet({ 
+        ...macros, 
+        wheyProtein: wheyProtein > 0 ? wheyProtein : undefined,
+        wheyCalories: wheyCalories > 0 ? wheyCalories : undefined
+      });
       setPlan(result);
     } catch (error) {
       console.error('Failed to generate diet plan:', error);
@@ -61,9 +66,10 @@ export default function NutritionPage() {
       try {
         const result = await analyzeNutritionLabel({ photoDataUri });
         setWheyProtein(result.proteinGrams);
+        setWheyCalories(result.calories);
         toast({
             title: 'Análisis Completo',
-            description: `Se detectaron ${result.proteinGrams}g de proteína.`,
+            description: `Se detectaron ${result.proteinGrams}g de proteína y ${result.calories} calorías.`,
         });
       } catch (error) {
         console.error('Failed to analyze nutrition label:', error);
