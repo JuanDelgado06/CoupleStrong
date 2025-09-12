@@ -92,7 +92,7 @@ export function MacroCalculator() {
       <CardHeader>
         <CardTitle>Guía Nutricional</CardTitle>
         <CardDescription>
-          Calcula tus objetivos de macronutrientes personalizados según tus metas.
+          Calcula tus objetivos de macronutrientes personalizados. Esta herramienta utiliza la ecuación de Harris-Benedict para estimar tus necesidades calóricas.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 md:grid-cols-2">
