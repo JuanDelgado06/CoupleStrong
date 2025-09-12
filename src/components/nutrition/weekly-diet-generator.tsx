@@ -67,7 +67,7 @@ export function WeeklyDietGenerator({ macros }: WeeklyDietGeneratorProps) {
         dinner: `Bacalao al vapor con judías verdes (~${Math.round(dinnerCalories)} kcal, ~${Math.round(dinnerProtein)}g proteína)`,
       },
       viernes: {
-        breakfast: `Avena nocturna con mango y coco (~${Math.round(breakfastCalories)} kcal, ~${Mathround(breakfastProtein)}g proteína)`,
+        breakfast: `Avena nocturna con mango y coco (~${Math.round(breakfastCalories)} kcal, ~${Math.round(breakfastProtein)}g proteína)`,
         lunch: `Wrap integral con hummus y pavo (~${Math.round(lunchCalories)} kcal, ~${Math.round(lunchProtein)}g proteína)`,
         dinner: `Pizza casera con base de coliflor (~${Math.round(dinnerCalories)} kcal, ~${Math.round(dinnerProtein)}g proteína)`,
       },
