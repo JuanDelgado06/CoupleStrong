@@ -9,9 +9,13 @@ import { Button } from '@/components/ui/button';
 import { generateWeeklyDiet } from '@/ai/flows/generate-weekly-diet';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function NutritionPage() {
   const [macros, setMacros] = useState<{ calories: number; protein: number; carbs: number; fat: number; } | null>(null);
+  const [wheyProtein, setWheyProtein] = useState<number>(0);
   const [plan, setPlan] = useState<WeeklyDiet | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -28,7 +32,7 @@ export default function NutritionPage() {
     setIsLoading(true);
     setPlan(null);
     try {
-      const result = await generateWeeklyDiet(macros);
+      const result = await generateWeeklyDiet({ ...macros, wheyProtein });
       setPlan(result);
     } catch (error) {
       console.error('Failed to generate diet plan:', error);
@@ -60,18 +64,38 @@ export default function NutritionPage() {
 
       <MacroCalculator onMacrosCalculated={setMacros} />
       
-      <div className="flex justify-center">
-        <Button onClick={handleGeneratePlan} size="lg" disabled={isLoading}>
-          {isLoading ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Generando...
-            </>
-          ) : (
-            'Generar mi plan de dieta'
-          )}
-        </Button>
-      </div>
+      <Card>
+        <CardContent className="p-6 space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="wheyProtein" className="text-lg font-headline">¿Consumes Proteína de Suero?</Label>
+            <Input 
+                id="wheyProtein" 
+                type="number" 
+                value={wheyProtein || ''} 
+                onChange={(e) => setWheyProtein(parseInt(e.target.value) || 0)}
+                placeholder="ej: 25"
+                className="max-w-xs"
+            />
+            <p className="text-sm text-muted-foreground">
+                Si consumes batidos de proteína, indica aquí cuántos gramos de proteína te aportan al día. La IA lo integrará en tu plan.
+            </p>
+          </div>
+
+          <div className="flex justify-center">
+            <Button onClick={handleGeneratePlan} size="lg" disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Generando...
+                </>
+              ) : (
+                'Generar mi plan de dieta'
+              )}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
 
       <WeeklyDietGenerator key={planKey} plan={plan} />
     </div>

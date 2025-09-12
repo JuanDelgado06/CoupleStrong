@@ -10,7 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import type { MealPlan, WeeklyDiet } from '@/types';
+import type { WeeklyDiet } from '@/types';
 
 const MealPlanSchema = z.object({
     breakfast: z.string().describe('La comida de desayuno para el día.'),
@@ -41,6 +41,7 @@ const WeeklyDietInputSchema = z.object({
   protein: z.number().describe('Proteínas diarias objetivo en gramos.'),
   carbs: z.number().describe('Carbohidratos diarios objetivo en gramos.'),
   fat: z.number().describe('Grasas diarias objetivo en gramos.'),
+  wheyProtein: z.number().optional().describe('Gramos de proteína de suero que el usuario consume al día.'),
 });
 
 export type WeeklyDietInput = z.infer<typeof WeeklyDietInputSchema>;
@@ -61,6 +62,10 @@ const dietPrompt = ai.definePrompt({
 Proporciona sugerencias de comidas específicas y accionables para el desayuno, el almuerzo y la cena de cada día de la semana en español.
 Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
 No utilices marcadores de posición como "sobras". Cada comida debe ser única.
+
+{{#if wheyProtein}}
+El usuario consume {{wheyProtein}}g de proteína de suero al día. Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como parte del desayuno o como una merienda post-entrenamiento, y ajusta las otras comidas para cumplir con los objetivos generales.
+{{/if}}
 
 Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
 
