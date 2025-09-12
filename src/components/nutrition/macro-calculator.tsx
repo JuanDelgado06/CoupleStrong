@@ -115,6 +115,12 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const newMacros = { calories, protein, carbs, fat };
     setMacros(newMacros);
     onMacrosCalculated(newMacros);
+
+    // Save state to localStorage on calculation
+    if (isClient) {
+      const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
+    }
   };
   
   // Load state from localStorage on component mount
@@ -134,21 +140,13 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Save state to localStorage whenever it changes
-  useEffect(() => {
-    if (isClient) {
-      const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
-    }
-  }, [age, weight, height, gender, activityLevel, goal, targetWeight, isClient]);
-
   // Recalculate when state loads or changes
   useEffect(() => {
     if (isClient) {
       calculateMacros();
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isClient, age, weight, height, gender, activityLevel, goal, targetWeight]);
+  }, [isClient]);
 
   if (!isClient) {
     return null; // or a loading skeleton
