@@ -49,6 +49,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   const [gender, setGender] = useState('male');
   const [activityLevel, setActivityLevel] = useState(1.55);
   const [goal, setGoal] = useState('maintenance');
+  const [targetWeight, setTargetWeight] = useState<number | undefined>(undefined);
 
   const [macros, setMacros] = useState({ calories: 2200, protein: 165, carbs: 220, fat: 73 });
 
@@ -68,7 +69,13 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
         tdee -= 500;
         break;
       case 'muscle-gain':
-        tdee += 300;
+        if (targetWeight && targetWeight > weight) {
+          // Dynamic surplus based on how far from the goal weight. Capped at 500.
+          const surplus = Math.min(300 + (targetWeight - weight) * 10, 500);
+          tdee += surplus;
+        } else {
+          tdee += 300; // Default surplus
+        }
         break;
       default: // maintenance
         break;
@@ -145,16 +152,30 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                     </SelectContent>
                 </Select>
             </div>
-            <div className="space-y-2">
-                <Label htmlFor="goal">Meta</Label>
-                <Select value={goal} onValueChange={setGoal}>
-                    <SelectTrigger id="goal"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="fat-loss">Perder Grasa</SelectItem>
-                        <SelectItem value="maintenance">Mantenimiento</SelectItem>
-                        <SelectItem value="muscle-gain">Ganar Músculo</SelectItem>
-                    </SelectContent>
-                </Select>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                  <Label htmlFor="goal">Meta</Label>
+                  <Select value={goal} onValueChange={setGoal}>
+                      <SelectTrigger id="goal"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                          <SelectItem value="fat-loss">Perder Grasa</SelectItem>
+                          <SelectItem value="maintenance">Mantenimiento</SelectItem>
+                          <SelectItem value="muscle-gain">Ganar Músculo</SelectItem>
+                      </SelectContent>
+                  </Select>
+              </div>
+              {goal === 'muscle-gain' && (
+                <div className="space-y-2">
+                  <Label htmlFor="targetWeight">Peso Objetivo (kg)</Label>
+                  <Input 
+                    id="targetWeight" 
+                    type="number" 
+                    placeholder="ej: 80"
+                    value={targetWeight || ''} 
+                    onChange={(e) => setTargetWeight(e.target.value ? parseInt(e.target.value) : undefined)} 
+                  />
+                </div>
+              )}
             </div>
             <Button className="w-full" onClick={calculateMacros}>Calcular</Button>
         </div>
