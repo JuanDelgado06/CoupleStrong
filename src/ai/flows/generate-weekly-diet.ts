@@ -29,17 +29,19 @@ const WeeklyDietSchema = z.object({
   sábado: MealPlanSchema.optional(),
   domingo: MealPlanSchema,
 }).transform((data) => {
+    // Normalize 'miercoles' to 'miércoles'
     if (data.miercoles && !data.miércoles) {
         data.miércoles = data.miercoles;
     }
     delete data.miercoles;
     
+    // Normalize 'sabado' to 'sábado'
     if (data.sabado && !data.sábado) {
         data.sábado = data.sabado;
     }
     delete data.sabado;
 
-    // Cast to a type that allows for optional miércoles/sábado before the final check.
+    // Cast to a type that allows for optional days before the final check.
     const transformedData = data as Partial<WeeklyDiet> & { lunes: any, martes: any, jueves: any, viernes: any, domingo: any };
 
     // To ensure the final output matches the strict WeeklyDiet type,
@@ -62,12 +64,6 @@ const WeeklyDietInputSchema = z.object({
   fat: z.number().describe('Grasas diarias objetivo en gramos.'),
   wheyProtein: z.number().optional().describe('Gramos de proteína de suero que el usuario consume al día.'),
   wheyCalories: z.number().optional().describe('Calorías que el batido de suero le aporta al usuario al día.'),
-}).refine(data => {
-    // If wheyProtein is provided, wheyCalories must also be provided.
-    return data.wheyProtein === undefined || data.wheyCalories !== undefined;
-}, {
-    message: "Si se proporciona wheyProtein, también se debe proporcionar wheyCalories.",
-    path: ["wheyCalories"],
 });
 
 
