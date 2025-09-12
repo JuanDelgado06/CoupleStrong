@@ -60,6 +60,8 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const numAge = parseInt(age) || 0;
     const numTargetWeight = targetWeight ? parseFloat(targetWeight) : undefined;
     
+    if (numWeight === 0 || numHeight === 0 || numAge === 0) return;
+
     // Harris-Benedict Equation for BMR
     let bmr;
     if (gender === 'male') {
