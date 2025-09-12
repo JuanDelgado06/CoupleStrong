@@ -25,12 +25,17 @@ const WeeklyDietSchema = z.object({
   miércoles: MealPlanSchema.optional(),
   jueves: MealPlanSchema,
   viernes: MealPlanSchema,
-  sábado: MealPlanSchema,
+  sabado: MealPlanSchema.optional(),
+  sábado: MealPlanSchema.optional(),
   domingo: MealPlanSchema,
 }).transform((data) => {
     if (data.miercoles && !data.miércoles) {
         data.miércoles = data.miercoles;
         delete data.miercoles;
+    }
+    if (data.sabado && !data.sábado) {
+        data.sábado = data.sabado;
+        delete data.sabado;
     }
     return data as WeeklyDiet;
 });
