@@ -61,8 +61,7 @@ Debes devolver un plan para todos los 7 días de la semana: lunes, martes, miér
 
 {{#if wheyProtein}}
 {{#if wheyCalories}}
-El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías.
-Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como parte del desayuno o como una merienda post-entrenamiento, y ajusta las otras comidas para cumplir con los objetivos generales.
+Ten en cuenta que el usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías. Ajusta las comidas para cumplir con los objetivos generales.
 {{/if}}
 {{/if}}
 
