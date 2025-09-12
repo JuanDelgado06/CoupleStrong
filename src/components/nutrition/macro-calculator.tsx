@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '../ui/button';
 import {
   ChartConfig,
@@ -38,7 +38,11 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function MacroCalculator() {
+type MacroCalculatorProps = {
+  onMacrosCalculated: (macros: { calories: number; protein: number; carbs: number; fat: number; }) => void;
+}
+
+export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   const [age, setAge] = useState(30);
   const [weight, setWeight] = useState(70);
   const [height, setHeight] = useState(175);
@@ -77,8 +81,15 @@ export function MacroCalculator() {
     const carbs = Math.round((tdee - proteinCalories - fatCalories) / 4);
     const calories = Math.round(tdee);
 
-    setMacros({ calories, protein, carbs, fat });
+    const newMacros = { calories, protein, carbs, fat };
+    setMacros(newMacros);
+    onMacrosCalculated(newMacros);
   };
+  
+  useEffect(() => {
+    calculateMacros();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
 
   const chartData = [

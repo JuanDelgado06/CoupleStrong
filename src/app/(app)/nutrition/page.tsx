@@ -1,10 +1,13 @@
+'use client';
+
 import { MacroCalculator } from '@/components/nutrition/macro-calculator';
 import { RecipeGenerator } from '@/components/nutrition/recipe-generator';
 import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generator';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { sampleWeeklyDiet } from '@/lib/data';
+import { useState } from 'react';
 
 export default function NutritionPage() {
+  const [macros, setMacros] = useState({ calories: 2200, protein: 165, carbs: 220, fat: 73 });
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -19,9 +22,9 @@ export default function NutritionPage() {
         </div>
       </div>
 
-      <MacroCalculator />
+      <MacroCalculator onMacrosCalculated={setMacros} />
 
-      <WeeklyDietGenerator />
+      <WeeklyDietGenerator macros={macros} />
     </div>
   );
 }
