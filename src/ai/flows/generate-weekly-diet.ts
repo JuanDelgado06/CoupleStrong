@@ -69,10 +69,10 @@ Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como p
 Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
 
 Objetivos:
-- Calorías: {{{calories}}}
-- Proteínas: {{{protein}}}g
-- Carbohidratos: {{{carbs}}}g
-- Grasas: {{{fat}}}g
+- Calorías: {{calories}}
+- Proteínas: {{protein}}g
+- Carbohidratos: {{carbs}}g
+- Grasas: {{fat}}g
 
 Genera el plan de dieta ahora.`,
 });
