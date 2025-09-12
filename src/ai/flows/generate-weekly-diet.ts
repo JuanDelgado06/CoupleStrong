@@ -4,7 +4,7 @@
  * @fileOverview A flow for generating a weekly diet plan based on macronutrient targets.
  *
  * - generateWeeklyDiet - A function that generates a weekly diet plan.
- * - WeeklyDietInput - The input type for the generateWeeklyDiet function.
+ * - WeeklyDietInput - The input type for the generateWeeklydiet function.
  * - WeeklyDietOutput - The return type for the generateWeeklyDiet function.
  */
 
@@ -71,10 +71,10 @@ Proporciona sugerencias de comidas específicas y accionables para el desayuno, 
 Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
 No utilices marcadores de posición como "sobras". Cada comida debe ser única.
 
-{{#if (and wheyProtein wheyCalories)}}
+{{#if wheyProtein}}{{#if wheyCalories}}
 El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías.
 Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como parte del desayuno o como una merienda post-entrenamiento, y ajusta las otras comidas para cumplir con los objetivos generales.
-{{/if}}
+{{/if}}{{/if}}
 
 Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
 
