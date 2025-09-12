@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -66,7 +67,13 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
     switch (goal) {
       case 'fat-loss':
-        tdee -= 500;
+        if (targetWeight && targetWeight < weight) {
+          // Dynamic deficit based on how far from the goal weight. Capped at 500.
+          const deficit = Math.min(300 + (weight - targetWeight) * 10, 500);
+          tdee -= deficit;
+        } else {
+          tdee -= 500; // Default deficit
+        }
         break;
       case 'muscle-gain':
         if (targetWeight && targetWeight > weight) {
@@ -164,7 +171,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                       </SelectContent>
                   </Select>
               </div>
-              {goal === 'muscle-gain' && (
+              {(goal === 'muscle-gain' || goal === 'fat-loss') && (
                 <div className="space-y-2">
                   <Label htmlFor="targetWeight">Peso Objetivo (kg)</Label>
                   <Input 
