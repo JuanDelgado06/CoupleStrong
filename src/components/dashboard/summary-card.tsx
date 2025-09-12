@@ -1,9 +1,13 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { UserProfile, Workout } from '@/types';
 import { CheckCircle2, Circle, MoreHorizontal } from 'lucide-react';
+import { Badge } from '../ui/badge';
+import { cn } from '@/lib/utils';
 
 type SummaryCardProps = {
   user: UserProfile;
@@ -12,20 +16,20 @@ type SummaryCardProps = {
 
 export function SummaryCard({ user, workout }: SummaryCardProps) {
   return (
-    <Card className="border-2">
+    <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <div className="flex items-center gap-3">
           <Avatar className="h-10 w-10 border-2 border-primary">
             <AvatarImage src={user.avatarUrl} alt={user.name} />
             <AvatarFallback>{user.name[0]}</AvatarFallback>
           </Avatar>
-          <CardTitle className="text-2xl">El día de {user.name}</CardTitle>
+          <CardTitle className="text-xl font-bold">El día de {user.name}</CardTitle>
         </div>
         <Button variant="ghost" size="icon">
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </CardHeader>
-      <CardContent className="grid gap-6">
+      <CardContent className="grid gap-6 pt-4">
         <div className="flex items-center justify-between rounded-lg border bg-card p-4">
           <div>
             <p className="text-sm text-muted-foreground">Entrenamiento de Hoy</p>
@@ -34,19 +38,19 @@ export function SummaryCard({ user, workout }: SummaryCardProps) {
             </p>
           </div>
           {workout && (
-            <div className="flex items-center gap-2">
+            <Badge variant={workout.completed ? 'default' : 'secondary'}>
               {workout.completed ? (
                 <>
-                  <CheckCircle2 className="h-6 w-6 text-green-500" />
-                  <span className="text-green-500 font-semibold">Hecho</span>
+                  <CheckCircle2 className="h-4 w-4 mr-2" />
+                  Hecho
                 </>
               ) : (
                 <>
-                   <Circle className="h-6 w-6 text-muted-foreground" />
-                   <span className="text-muted-foreground">Pendiente</span>
+                   <Circle className="h-4 w-4 mr-2" />
+                   Pendiente
                 </>
               )}
-            </div>
+            </Badge>
           )}
         </div>
         <div className="grid gap-2">
@@ -58,21 +62,21 @@ export function SummaryCard({ user, workout }: SummaryCardProps) {
         </div>
         <div className="grid gap-2">
             <p className="text-sm font-medium text-muted-foreground">Nutrición</p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-baseline justify-between rounded-lg border p-4">
                 <div className="text-center">
-                    <p className="font-bold text-lg">1800</p>
+                    <p className="font-bold text-2xl">1800</p>
                     <p className="text-xs text-muted-foreground">Calorías</p>
                 </div>
                 <div className="text-center">
-                    <p className="font-bold text-lg">150g</p>
+                    <p className="font-bold text-2xl">150g</p>
                     <p className="text-xs text-muted-foreground">Proteína</p>
                 </div>
                 <div className="text-center">
-                    <p className="font-bold text-lg">180g</p>
+                    <p className="font-bold text-2xl">180g</p>
                     <p className="text-xs text-muted-foreground">Carbs</p>
                 </div>
                  <div className="text-center">
-                    <p className="font-bold text-lg">60g</p>
+                    <p className="font-bold text-2xl">60g</p>
                     <p className="text-xs text-muted-foreground">Grasa</p>
                 </div>
             </div>
