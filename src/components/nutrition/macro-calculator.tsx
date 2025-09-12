@@ -112,15 +112,15 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <Label htmlFor="age">Edad</Label>
-                    <Input id="age" type="number" value={age} onChange={(e) => setAge(parseInt(e.target.value))} />
+                    <Input id="age" type="number" value={age} onChange={(e) => setAge(parseInt(e.target.value) || 0)} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="weight">Peso (kg)</Label>
-                    <Input id="weight" type="number" value={weight} onChange={(e) => setWeight(parseInt(e.target.value))} />
+                    <Input id="weight" type="number" value={weight} onChange={(e) => setWeight(parseInt(e.target.value) || 0)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="height">Altura (cm)</Label>
-                    <Input id="height" type="number" value={height} onChange={(e) => setHeight(parseInt(e.target.value))} />
+                    <Input id="height" type="number" value={height} onChange={(e) => setHeight(parseInt(e.target.value) || 0)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="gender">Género</Label>
