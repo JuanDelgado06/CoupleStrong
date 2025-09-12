@@ -1,5 +1,6 @@
 import { MacroCalculator } from '@/components/nutrition/macro-calculator';
 import { RecipeGenerator } from '@/components/nutrition/recipe-generator';
+import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generator';
 
 export default function NutritionPage() {
   return (
@@ -11,10 +12,13 @@ export default function NutritionPage() {
             Alimenta tus metas con elecciones nutricionales inteligentes y recetas deliciosas.
           </p>
         </div>
-        <RecipeGenerator />
+        <div className="flex gap-2">
+            <RecipeGenerator />
+        </div>
       </div>
 
       <MacroCalculator />
+      <WeeklyDietGenerator />
     </div>
   );
 }
