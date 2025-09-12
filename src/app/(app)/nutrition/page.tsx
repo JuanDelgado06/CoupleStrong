@@ -114,30 +114,48 @@ export default function NutritionPage() {
       <Card>
         <CardContent className="p-6 space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="wheyProtein" className="text-lg font-headline">¿Consumes Proteína de Suero?</Label>
+            <Label className="text-lg font-headline">¿Consumes Proteína de Suero?</Label>
              <p className="text-sm text-muted-foreground">
-                Si consumes batidos de proteína, indica aquí cuántos gramos de proteína te aportan al día, o súbenos una foto de la etiqueta.
+                Si consumes batidos de proteína, indica aquí los gramos y calorías que te aportan, o sube una foto de la etiqueta.
             </p>
-            <div className="flex items-center gap-2 max-w-xs">
-                <Input 
-                    id="wheyProtein" 
-                    type="number" 
-                    value={wheyProtein || ''} 
-                    onChange={(e) => setWheyProtein(parseInt(e.target.value) || 0)}
-                    placeholder="ej: 25"
-                    disabled={isAnalyzingLabel}
-                />
-                <Button variant="outline" size="icon" onClick={() => fileInputRef.current?.click()} disabled={isAnalyzingLabel}>
-                    {isAnalyzingLabel ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
-                    <span className="sr-only">Analizar etiqueta nutricional</span>
-                </Button>
-                <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={handleFileChange}
-                    className="hidden"
-                    accept="image/*"
-                />
+            <div className="flex items-center gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="wheyProtein">Proteína (g)</Label>
+                    <Input 
+                        id="wheyProtein" 
+                        type="number" 
+                        value={wheyProtein || ''} 
+                        onChange={(e) => setWheyProtein(parseInt(e.target.value) || 0)}
+                        placeholder="ej: 25"
+                        disabled={isAnalyzingLabel}
+                        className="max-w-[120px]"
+                    />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="wheyCalories">Calorías</Label>
+                    <Input 
+                        id="wheyCalories" 
+                        type="number" 
+                        value={wheyCalories || ''} 
+                        onChange={(e) => setWheyCalories(parseInt(e.target.value) || 0)}
+                        placeholder="ej: 120"
+                        disabled={isAnalyzingLabel}
+                        className="max-w-[120px]"
+                    />
+                </div>
+                <div className="self-end">
+                    <Button variant="outline" size="icon" onClick={() => fileInputRef.current?.click()} disabled={isAnalyzingLabel}>
+                        {isAnalyzingLabel ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
+                        <span className="sr-only">Analizar etiqueta nutricional</span>
+                    </Button>
+                    <input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleFileChange}
+                        className="hidden"
+                        accept="image/*"
+                    />
+                </div>
             </div>
           </div>
 
