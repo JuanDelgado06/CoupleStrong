@@ -13,9 +13,9 @@ import {z} from 'genkit';
 import type { MealPlan, WeeklyDiet } from '@/types';
 
 const MealPlanSchema = z.object({
-    breakfast: z.string().describe('The breakfast meal for the day.'),
-    lunch: z.string().describe('The lunch meal for the day.'),
-    dinner: z.string().describe('The dinner meal for the day.'),
+    breakfast: z.string().describe('La comida de desayuno para el día.'),
+    lunch: z.string().describe('La comida de almuerzo para el día.'),
+    dinner: z.string().describe('La comida de cena para el día.'),
 });
 
 const WeeklyDietSchema = z.object({
@@ -30,10 +30,10 @@ const WeeklyDietSchema = z.object({
 
 
 const WeeklyDietInputSchema = z.object({
-  calories: z.number().describe('Target daily calories.'),
-  protein: z.number().describe('Target daily protein in grams.'),
-  carbs: z.number().describe('Target daily carbohydrates in grams.'),
-  fat: z.number().describe('Target daily fat in grams.'),
+  calories: z.number().describe('Calorías diarias objetivo.'),
+  protein: z.number().describe('Proteínas diarias objetivo en gramos.'),
+  carbs: z.number().describe('Carbohidratos diarios objetivo en gramos.'),
+  fat: z.number().describe('Grasas diarias objetivo en gramos.'),
 });
 
 export type WeeklyDietInput = z.infer<typeof WeeklyDietInputSchema>;
@@ -49,19 +49,21 @@ const dietPrompt = ai.definePrompt({
   name: 'generateWeeklyDietPrompt',
   input: {schema: WeeklyDietInputSchema},
   output: {schema: WeeklyDietSchema},
-  prompt: `You are an expert nutritionist. Create a varied and healthy 7-day meal plan based on the following macronutrient targets.
+  prompt: `Eres un nutricionista experto. Crea un plan de comidas de 7 días, variado y saludable, basado en los siguientes objetivos de macronutrientes.
 
-Provide specific, actionable meal suggestions for breakfast, lunch, and dinner for each day of the week. Do not use placeholders like "leftovers". Each meal should be unique.
+Proporciona sugerencias de comidas específicas y accionables para el desayuno, el almuerzo y la cena de cada día de la semana en español.
+Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
+No utilices marcadores de posición como "sobras". Cada comida debe ser única.
 
-Make sure the total daily intake approximately matches the user's goals.
+Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
 
-Targets:
-- Calories: {{{calories}}}
-- Protein: {{{protein}}}g
-- Carbohydrates: {{{carbs}}}g
-- Fat: {{{fat}}}g
+Objetivos:
+- Calorías: {{{calories}}}
+- Proteínas: {{{protein}}}g
+- Carbohidratos: {{{carbs}}}g
+- Grasas: {{{fat}}}g
 
-Generate the diet plan now.`,
+Genera el plan de dieta ahora.`,
 });
 
 const generateWeeklyDietFlow = ai.defineFlow(
