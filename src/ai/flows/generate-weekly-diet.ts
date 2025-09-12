@@ -58,13 +58,6 @@ Proporciona sugerencias de comidas específicas y accionables para el desayuno, 
 Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
 No utilices marcadores de posición como "sobras". Cada comida debe ser única.
 Debes devolver un plan para todos los 7 días de la semana: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Asegúrate de usar las tildes correctamente.
-
-{{#if wheyProtein}}
-{{#if wheyCalories}}
-Ten en cuenta que el usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías. Ajusta las comidas para cumplir con los objetivos generales.
-{{/if}}
-{{/if}}
-
 Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
 
 Objetivos:
@@ -72,6 +65,12 @@ Objetivos:
 - Proteínas: {{protein}}g
 - Carbohidratos: {{carbs}}g
 - Grasas: {{fat}}g
+
+{{#if wheyProtein}}
+{{#if wheyCalories}}
+Ten en cuenta que el usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías. Ajusta las comidas para cumplir con los objetivos generales.
+{{/if}}
+{{/if}}
 
 Genera el plan de dieta ahora.`,
 });
