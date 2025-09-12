@@ -33,6 +33,7 @@ const prompt = ai.definePrompt({
   name: 'analyzeNutritionLabelPrompt',
   input: {schema: AnalyzeNutritionLabelInputSchema},
   output: {schema: AnalyzeNutritionLabelOutputSchema},
+  model: 'googleai/gemini-pro-vision',
   prompt: `You are an expert at reading and interpreting nutrition labels from images.
 
 Analyze the provided image of a nutrition label and identify the amount of protein per serving and the calories per serving.
