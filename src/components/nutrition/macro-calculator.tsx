@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from '../ui/button';
 import {
   ChartConfig,
@@ -57,7 +57,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
   const [macros, setMacros] = useState({ calories: 2200, protein: 165, carbs: 220, fat: 73 });
 
-  const calculateMacros = () => {
+  const calculateMacros = useCallback(() => {
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
     const numAge = parseInt(age) || 0;
@@ -115,13 +115,16 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const newMacros = { calories, protein, carbs, fat };
     setMacros(newMacros);
     onMacrosCalculated(newMacros);
+  }, [age, weight, height, gender, activityLevel, goal, targetWeight, onMacrosCalculated]);
 
+  const handleCalculateClick = () => {
+    calculateMacros();
     // Save state to localStorage on calculation
     if (isClient) {
       const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
     }
-  };
+  }
   
   // Load state from localStorage on component mount
   useEffect(() => {
@@ -137,7 +140,6 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
       setGoal(goal || 'maintenance');
       setTargetWeight(targetWeight || '');
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Recalculate when state loads or changes
@@ -146,7 +148,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
       calculateMacros();
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isClient]);
+  }, [isClient, calculateMacros]);
 
   if (!isClient) {
     return null; // or a loading skeleton
@@ -230,7 +232,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                 </div>
               )}
             </div>
-            <Button className="w-full" onClick={calculateMacros}>Calcular</Button>
+            <Button className="w-full" onClick={handleCalculateClick}>Calcular</Button>
         </div>
         <div className="flex flex-col items-center justify-center rounded-xl bg-muted/30 p-4">
             <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
