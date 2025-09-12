@@ -42,3 +42,12 @@ export type WeeklyDiet = {
   sábado: MealPlan;
   domingo: MealPlan;
 };
+
+export type WeeklyDietInput = {
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  wheyProtein?: number;
+  wheyCalories?: number;
+};

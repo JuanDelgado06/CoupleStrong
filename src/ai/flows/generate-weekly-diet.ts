@@ -48,38 +48,23 @@ export async function generateWeeklyDiet(
   return generateWeeklyDietFlow(input);
 }
 
-const basePrompt = `Eres un nutricionista experto. Crea un plan de comidas de 7 días, variado y saludable, basado en los siguientes objetivos de macronutrientes.
-
-Proporciona sugerencias de comidas específicas y accionables para el desayuno, el almuerzo y la cena de cada día de la semana en español.
-Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
-No utilices marcadores de posición como "sobras". Cada comida debe ser única.
-Debes devolver un plan para todos los 7 días de la semana: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Asegúrate de usar las tildes correctamente.`;
-
 const dietPrompt = ai.definePrompt({
   name: 'generateWeeklyDietPrompt',
   input: {schema: WeeklyDietInputSchema},
   output: {schema: WeeklyDietSchema},
-  prompt: `${basePrompt}
+  prompt: `Eres un nutricionista experto. Crea un plan de comidas de 7 días, variado y saludable, basado en los siguientes objetivos de macronutrientes.
 
-Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
+Proporciona sugerencias de comidas específicas y accionables para el desayuno, el almuerzo y la cena de cada día de la semana en español.
+Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
+No utilices marcadores de posición como "sobras". Cada comida debe ser única.
+Debes devolver un plan para todos los 7 días de la semana: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Asegúrate de usar las tildes correctamente.
 
-Objetivos:
-- Calorías: {{{calories}}}
-- Proteínas: {{{protein}}}g
-- Carbohidratos: {{{carbs}}}g
-- Grasas: {{{fat}}}g
-
-Genera el plan de dieta ahora.`,
-});
-
-const dietWithWheyPrompt = ai.definePrompt({
-  name: 'generateWeeklyDietWithWheyPrompt',
-  input: {schema: WeeklyDietInputSchema},
-  output: {schema: WeeklyDietSchema},
-  prompt: `${basePrompt}
-
+{{#if wheyProtein}}
+{{#if wheyCalories}}
 El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías.
 Integra inteligentemente un batido de proteínas en el plan, por ejemplo, como parte del desayuno o como una merienda post-entrenamiento, y ajusta las otras comidas para cumplir con los objetivos generales.
+{{/if}}
+{{/if}}
 
 Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
 
@@ -99,12 +84,7 @@ const generateWeeklyDietFlow = ai.defineFlow(
     outputSchema: WeeklyDietSchema,
   },
   async input => {
-    let response;
-    if (input.wheyProtein && input.wheyCalories) {
-      response = await dietWithWheyPrompt(input);
-    } else {
-      response = await dietPrompt(input);
-    }
-    return response.output!;
+    const {output} = await dietPrompt(input);
+    return output!;
   }
 );

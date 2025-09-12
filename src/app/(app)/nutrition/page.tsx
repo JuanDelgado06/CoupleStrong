@@ -4,7 +4,7 @@ import { MacroCalculator } from '@/components/nutrition/macro-calculator';
 import { RecipeGenerator } from '@/components/nutrition/recipe-generator';
 import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generator';
 import { useState, useRef } from 'react';
-import type { WeeklyDiet } from '@/types';
+import type { WeeklyDiet, WeeklyDietInput } from '@/types';
 import { Button } from '@/components/ui/button';
 import { generateWeeklyDiet } from '@/ai/flows/generate-weekly-diet';
 import { analyzeNutritionLabel } from '@/ai/flows/analyze-nutrition-label';
@@ -36,11 +36,12 @@ export default function NutritionPage() {
     setIsGeneratingPlan(true);
     setPlan(null);
     try {
-      const result = await generateWeeklyDiet({ 
-        ...macros, 
-        wheyProtein: wheyProtein > 0 ? wheyProtein : undefined,
-        wheyCalories: wheyCalories > 0 ? wheyCalories : undefined
-      });
+      const input: WeeklyDietInput = { ...macros };
+      if (wheyProtein > 0 && wheyCalories > 0) {
+        input.wheyProtein = wheyProtein;
+        input.wheyCalories = wheyCalories;
+      }
+      const result = await generateWeeklyDiet(input);
       setPlan(result);
     } catch (error) {
       console.error('Failed to generate diet plan:', error);
