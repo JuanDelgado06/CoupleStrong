@@ -9,6 +9,7 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Salad } from 'lucide-react';
 import type { WeeklyDiet } from '@/types';
+import { Loader2 } from 'lucide-react';
 
 type WeeklyDietGeneratorProps = {
   plan: WeeklyDiet | null;
@@ -19,7 +20,7 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
   if (!plan) {
     return null;
   }
-
+  
   return (
     <Card>
         <CardHeader>
@@ -30,7 +31,7 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
                     Tu Plan de Dieta Semanal Sugerido
                     </CardTitle>
                     <CardDescription>
-                    Este es un plan de dieta de ejemplo basado en tus macros. Ajusta las porciones para alcanzar tus objetivos. ¡La consistencia es la clave!
+                    Este es un plan de dieta de ejemplo generado por IA basado en tus macros. ¡La consistencia es la clave!
                     </CardDescription>
                 </div>
             </div>
