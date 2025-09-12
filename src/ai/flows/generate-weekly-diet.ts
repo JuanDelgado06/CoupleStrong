@@ -31,13 +31,27 @@ const WeeklyDietSchema = z.object({
 }).transform((data) => {
     if (data.miercoles && !data.miércoles) {
         data.miércoles = data.miercoles;
-        delete data.miercoles;
     }
+    delete data.miercoles;
+    
     if (data.sabado && !data.sábado) {
         data.sábado = data.sabado;
-        delete data.sabado;
     }
-    return data as WeeklyDiet;
+    delete data.sabado;
+
+    // Cast to a type that allows for optional miércoles/sábado before the final check.
+    const transformedData = data as Partial<WeeklyDiet> & { lunes: any, martes: any, jueves: any, viernes: any, domingo: any };
+
+    // To ensure the final output matches the strict WeeklyDiet type,
+    // we must provide a fallback if a day is missing.
+    if (!transformedData.miércoles) {
+        transformedData.miércoles = { breakfast: 'Día de descanso', lunch: 'Día de descanso', dinner: 'Día de descanso' };
+    }
+    if (!transformedData.sábado) {
+        transformedData.sábado = { breakfast: 'Día de descanso', lunch: 'Día de descanso', dinner: 'Día de descanso' };
+    }
+
+    return transformedData as WeeklyDiet;
 });
 
 
