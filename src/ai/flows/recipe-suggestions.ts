@@ -29,7 +29,7 @@ const RecipeSuggestionsOutputSchema = z.object({
       name: z.string().describe('The name of the recipe.'),
       ingredients: z.string().describe('The full list of ingredients for the recipe.'),
       instructions: z.string().describe('The instructions for preparing the recipe.'),
-      macronutrient breakdown: z.string().describe('The macronutrient breakdown of the recipe')
+      'macronutrient breakdown': z.string().describe('The macronutrient breakdown of the recipe')
     })
   ).describe('A list of recipe suggestions that meet the specified criteria.')
 });
