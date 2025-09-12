@@ -12,7 +12,7 @@ type SummaryCardProps = {
 
 export function SummaryCard({ user, workout }: SummaryCardProps) {
   return (
-    <Card>
+    <Card className="border-2">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <div className="flex items-center gap-3">
           <Avatar className="h-10 w-10 border-2 border-primary">
