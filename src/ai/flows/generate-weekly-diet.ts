@@ -61,7 +61,7 @@ const dietPrompt = ai.definePrompt({
   prompt: `Eres un nutricionista experto. Tu tarea es crear un plan de comidas semanal, variado y saludable, basado en los objetivos de macronutrientes del usuario.
 
 Sigue estas reglas estrictamente:
-1.  **Estructura del Plan**: Crea un plan para los 7 días de la semana: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Usa las tildes correctamente.
+1.  **Estructura del Plan**: Crea un plan para los 7 días de la semana. Las claves del objeto JSON para los días deben ser en minúsculas y sin tildes: lunes, martes, miercoles, jueves, viernes, sabado, domingo.
 2.  **Formato de Comida**: Para cada día, proporciona sugerencias específicas para el desayuno, el almuerzo y la cena.
 3.  **Especifica Cantidades**: Para los componentes clave de cada comida (ej. pollo, arroz, avena), especifica la cantidad sugerida en gramos (ej. 150g de pechuga de pollo, 70g de avena).
 4.  **No uses Placeholders**: Cada sugerencia de comida debe ser única. No uses textos como "sobras de la cena anterior".
