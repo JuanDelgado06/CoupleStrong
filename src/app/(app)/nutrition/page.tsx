@@ -5,45 +5,21 @@ import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generato
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import type { WeeklyDiet, WeeklyDietInput } from '@/types';
-import { generateWeeklyDiet } from '@/ai/flows/generate-weekly-diet';
-import { useToast } from '@/hooks/use-toast';
-import { Loader2, Wand2 } from 'lucide-react';
+import { sampleWeeklyDiet } from '@/lib/data';
+import { Eye } from 'lucide-react';
+
 
 export default function NutritionPage() {
   const [macros, setMacros] = useState<WeeklyDietInput | null>(null);
-  const [generatedPlan, setGeneratedPlan] = useState<WeeklyDiet | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
+  const [showDiet, setShowDiet] = useState(false);
 
   const handleMacrosCalculated = (calculatedMacros: WeeklyDietInput) => {
     setMacros(calculatedMacros);
-    setGeneratedPlan(null); // Reset plan when macros change
+    setShowDiet(false); // Reset diet visibility when macros change
   };
 
-  const handleGenerateDiet = async () => {
-    if (!macros) {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Por favor, calcula tus macros primero.",
-      });
-      return;
-    }
-    setIsLoading(true);
-    setGeneratedPlan(null);
-    try {
-      const result = await generateWeeklyDiet(macros);
-      setGeneratedPlan(result);
-    } catch (error) {
-      console.error("Failed to generate diet plan:", error);
-      toast({
-        variant: "destructive",
-        title: "Falló la Generación",
-        description: "No se pudo generar el plan de dieta. Por favor, inténtalo de nuevo.",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+  const handleToggleDiet = () => {
+    setShowDiet(prev => !prev);
   };
 
   return (
@@ -61,24 +37,14 @@ export default function NutritionPage() {
 
       {macros && (
         <div className="flex justify-center">
-            <Button onClick={handleGenerateDiet} disabled={isLoading}>
-              {isLoading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Wand2 className="mr-2 h-4 w-4" />
-              )}
-              {isLoading ? 'Generando...' : 'Generar Dieta Semanal'}
+            <Button onClick={handleToggleDiet}>
+              <Eye className="mr-2 h-4 w-4" />
+              {showDiet ? 'Ocultar Dieta de Ejemplo' : 'Mostrar Dieta de Ejemplo'}
             </Button>
         </div>
       )}
 
-      {isLoading && (
-         <div className="flex justify-center items-center p-12">
-            <Loader2 className="h-12 w-12 animate-spin text-primary"/>
-        </div>
-      )}
-
-      {generatedPlan && <WeeklyDietGenerator plan={generatedPlan} />}
+      {showDiet && <WeeklyDietGenerator plan={sampleWeeklyDiet} />}
       
     </div>
   );

@@ -9,7 +9,6 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Salad } from 'lucide-react';
 import type { WeeklyDiet } from '@/types';
-import { Loader2 } from 'lucide-react';
 
 type WeeklyDietGeneratorProps = {
   plan: WeeklyDiet | null;
@@ -18,19 +17,11 @@ type WeeklyDietGeneratorProps = {
 export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
 
   if (!plan) {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Generando tu plan...</CardTitle>
-                <CardDescription>La IA está creando el plan de dieta perfecto para ti.</CardDescription>
-            </CardHeader>
-            <CardContent className="flex justify-center items-center p-12">
-                <Loader2 className="h-12 w-12 animate-spin text-primary"/>
-            </CardContent>
-        </Card>
-    );
+    return null;
   }
   
+  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
   return (
     <Card>
         <CardHeader>
@@ -38,10 +29,10 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
                 <div>
                     <CardTitle className="font-headline text-2xl flex items-center gap-2">
                     <Salad />
-                    Tu Plan de Dieta Semanal Sugerido
+                    Plan de Dieta Semanal de Ejemplo
                     </CardTitle>
                     <CardDescription>
-                    Este es un plan de dieta de ejemplo generado por IA basado en tus macros. ¡La consistencia es la clave!
+                    Este es un plan de dieta de ejemplo. Puedes ajustarlo a tus preferencias. ¡La consistencia es la clave!
                     </CardDescription>
                 </div>
             </div>
@@ -51,7 +42,7 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
             {Object.entries(plan).map(([day, meals]) => (
                 <AccordionItem value={day} key={day}>
                 <AccordionTrigger className="font-headline text-lg capitalize">
-                    {day.replace('miercoles', 'miércoles')}
+                    {capitalize(day.replace('miercoles', 'miércoles'))}
                 </AccordionTrigger>
                 <AccordionContent>
                     <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
