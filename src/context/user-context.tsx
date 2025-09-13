@@ -15,10 +15,35 @@ type UserContextType = {
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 const CURRENT_USER_ID_KEY = 'currentUserId';
+const USERS_DATA_KEY = 'usersData';
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [users, setUsers] = useState<UserProfile[]>(initialUsers);
+  const [users, setUsers] = useState<UserProfile[]>(() => {
+    try {
+      if (typeof window !== 'undefined') {
+        const savedUsers = localStorage.getItem(USERS_DATA_KEY);
+        if (savedUsers) {
+          return JSON.parse(savedUsers);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to load users from localStorage:", error);
+    }
+    return initialUsers;
+  });
+  
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem(USERS_DATA_KEY, JSON.stringify(users));
+        }
+    } catch (error) {
+        console.error("Failed to save users to localStorage:", error);
+    }
+  }, [users]);
+
 
   useEffect(() => {
     try {
