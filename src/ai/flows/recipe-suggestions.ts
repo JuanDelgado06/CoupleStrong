@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const RecipeSuggestionsInputSchema = z.object({
@@ -43,6 +44,7 @@ const prompt = ai.definePrompt({
   name: 'recipeSuggestionsPrompt',
   input: {schema: RecipeSuggestionsInputSchema},
   output: {schema: RecipeSuggestionsOutputSchema},
+  model: googleAI('gemini-1.5-flash-latest'),
   prompt: `You are a recipe generator who provides creative, delicious and healthy recipe suggestions.
 
   Consider the following macronutrient targets:
