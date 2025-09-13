@@ -136,6 +136,18 @@ const fatLossWeeklyDiet_withWhey: WeeklyDiet = {
   domingo: { breakfast: "Yogur griego con fresas.", lunch: "Pollo a la plancha con ensalada.", dinner: "Sopa de verduras." },
 };
 
+const fatLossWeeklyDiet_withWhey_2: WeeklyDiet = {
+  id: 'fl-w-2',
+  lunes: { breakfast: "Batido de proteína con agua y una pieza de fruta.", lunch: "Pechuga de pavo (150g) a la plancha con puré de calabacín.", dinner: "Ensalada de canónigos, tomate cherry y queso fresco." },
+  martes: { breakfast: "Dos tortitas de avena y claras.", lunch: "Salmón al papillote con verduras.", dinner: "Revuelto de claras con champiñones y espinacas." },
+  miércoles: { breakfast: "Yogur griego natural sin azúcar.", lunch: "Pollo al curry (con leche de coco light) y brócoli.", dinner: "Caldo de verduras y un filete de merluza. Post-entreno: Batido de proteína." },
+  jueves: { breakfast: "Batido de proteína con agua y una pieza de fruta.", lunch: "Wok de verduras con tofu.", dinner: "Crema de espárragos y un huevo cocido." },
+  viernes: { breakfast: "Dos tortitas de avena y claras.", lunch: "Ensalada de lentejas con atún.", dinner: "Pescado blanco al horno con limón. Post-entreno: Batido de proteína." },
+  sábado: { breakfast: "Yogur griego natural sin azúcar.", lunch: "Comida social controlada.", dinner: "Cena ligera, como una brocheta de pavo y pimiento." },
+  domingo: { breakfast: "Batido de proteína con agua y una pieza de fruta.", lunch: "Comida familiar, eligiendo la opción más saludable.", dinner: "Consomé o caldo." },
+};
+
+
 const maintenanceWeeklyDiet_withWhey: WeeklyDiet = {
   id: 'm-w-1',
   lunes: { breakfast: "Avena (40g) con leche y fruta.", lunch: "Garbanzos (120g) con espinacas y huevo.", dinner: "Pavo (150g) con batata. Merienda: Batido de proteína." },
@@ -165,7 +177,7 @@ export const sampleWeeklyDiets: SampleDiets = {
     withoutWhey: [muscleGainWeeklyDiet_noWhey, muscleGainWeeklyDiet_noWhey_2],
   },
   'fat-loss': {
-    withWhey: [fatLossWeeklyDiet_withWhey],
+    withWhey: [fatLossWeeklyDiet_withWhey, fatLossWeeklyDiet_withWhey_2],
     withoutWhey: [fatLossWeeklyDiet_noWhey, fatLossWeeklyDiet_noWhey_2],
   },
   'maintenance': {
