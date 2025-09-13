@@ -35,6 +35,7 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const partnerUser = users[1];
 
   return (
     <Sidebar>
@@ -69,11 +70,11 @@ export function AppSidebar() {
       <SidebarFooter className="p-4 flex-col gap-4">
         <div className="flex items-center gap-3 w-full group-data-[collapsible=icon]:justify-center">
             <Avatar className="h-10 w-10">
-                <AvatarImage src={users[1].avatarUrl} alt={users[1].name} />
-                <AvatarFallback>{users[1].name.charAt(0)}</AvatarFallback>
+                <AvatarImage src={partnerUser.avatarUrl} alt={partnerUser.name} />
+                <AvatarFallback>{partnerUser.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                <span className="font-semibold text-sidebar-foreground">{users[1].name}</span>
+                <span className="font-semibold text-sidebar-foreground">{partnerUser.name}</span>
                 <span className="text-xs text-muted-foreground">Tu Pareja</span>
             </div>
         </div>

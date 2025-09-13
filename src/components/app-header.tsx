@@ -35,6 +35,8 @@ export function AppHeader() {
   const pathname = usePathname();
   const title = getTitleFromPathname(pathname);
   const unreadNotifications = notifications.filter(n => !n.read).length;
+  const currentUser = users[0];
+  const partnerUser = users[1];
 
   return (
     <header className="flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 sticky top-0 z-30">
@@ -76,8 +78,8 @@ export function AppHeader() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={users[0].avatarUrl} alt={users[0].name} />
-                <AvatarFallback>{users[0].name.charAt(0)}</AvatarFallback>
+                <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} />
+                <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
@@ -86,11 +88,11 @@ export function AppHeader() {
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <User className="mr-2 h-4 w-4" />
-              <span>Perfil</span>
+              <span>Mi Perfil</span>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <HeartHandshake className="mr-2 h-4 w-4" />
-              <span>Perfil de Pareja</span>
+              <span>Perfil de {partnerUser.name}</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Cerrar Sesión</DropdownMenuItem>
