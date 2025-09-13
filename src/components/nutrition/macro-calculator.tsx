@@ -22,6 +22,7 @@ import {
   ChartLegendContent,
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
+import { cn } from '@/lib/utils';
 
 
 const chartConfig = {
@@ -159,9 +160,9 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   }
 
   const chartData = [
-    { name: 'protein', value: macros.protein * 4, fill: "var(--color-protein)" },
-    { name: 'carbs', value: macros.carbs * 4, fill: "var(--color-carbs)" },
-    { name: 'fat', value: macros.fat * 9, fill: "var(--color-fat)" },
+    { name: 'protein', value: macros.protein * 4, grams: macros.protein, unit: 'g', fill: "var(--color-protein)" },
+    { name: 'carbs', value: macros.carbs * 4, grams: macros.carbs, unit: 'g', fill: "var(--color-carbs)" },
+    { name: 'fat', value: macros.fat * 9, grams: macros.fat, unit: 'g', fill: "var(--color-fat)" },
   ];
 
   return (
@@ -248,8 +249,24 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                         ))}
                     </Pie>
                     <ChartLegend
-                        content={<ChartLegendContent nameKey="name" />}
-                        className="-mt-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
+                      content={({ payload }) => {
+                        return (
+                          <div className="flex flex-wrap gap-x-4 gap-y-1 justify-center">
+                            {payload?.map((entry) => {
+                              const config = chartConfig[entry.value as keyof typeof chartConfig];
+                              const data = chartData.find(d => d.name === entry.value);
+                              return (
+                                <div key={entry.value} className="flex items-center gap-1.5 text-sm">
+                                  <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: config.color }}></div>
+                                  <span>{config.label}</span>
+                                  <span className="font-medium text-muted-foreground">{data?.grams}{data?.unit}</span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        );
+                      }}
+                      className="-mt-2"
                     />
                  </PieChart>
             </ChartContainer>
