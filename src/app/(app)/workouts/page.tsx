@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useUser } from '@/context/user-context';
+import { StaticWorkoutPlanGenerator } from '@/components/workouts/static-workout-plan-generator';
 
 export default function WorkoutsPage() {
   const { currentUser } = useUser();
@@ -28,6 +29,7 @@ export default function WorkoutsPage() {
               Tus planes de fitness personalizados y tu horario actual.
             </p>
         </div>
+        <StaticWorkoutPlanGenerator />
       </div>
 
       <Card>

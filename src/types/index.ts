@@ -79,3 +79,34 @@ export type Exercise = {
   group: 'Pecho' | 'Espalda' | 'Piernas' | 'Hombros y Brazos';
   description: string;
 };
+
+// --- Static Workout Plan Types ---
+export type WorkoutExercise = {
+  name: string;
+  sets: string;
+};
+
+export type WorkoutDay = {
+  name: string;
+  exercises: WorkoutExercise[];
+};
+
+export type StaticWorkoutPlan = {
+  id: string;
+  name: string;
+  week: {
+    [key: string]: WorkoutDay;
+  };
+};
+
+export type PlanFrequency = {
+  '3'?: StaticWorkoutPlan[];
+  '4'?: StaticWorkoutPlan[];
+  '5'?: StaticWorkoutPlan[];
+};
+
+export type SampleWorkoutPlans = {
+  'muscle-gain': PlanFrequency;
+  'fat-loss': PlanFrequency;
+  'maintenance': PlanFrequency;
+};
