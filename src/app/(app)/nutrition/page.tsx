@@ -1,3 +1,4 @@
+
 'use client';
 
 import { MacroCalculator } from '@/components/nutrition/macro-calculator';
@@ -90,9 +91,9 @@ export default function NutritionPage() {
         onMacrosCalculated={handleMacrosCalculated} 
       />
 
-      {currentUser.currentDiet && getDietOptionsCount() > 1 && (
+      {currentUser.currentDiet && (
         <div className="flex justify-center gap-4 flex-wrap">
-          <Button variant="outline" onClick={handleNewDietRequest}>
+          <Button variant="outline" onClick={handleNewDietRequest} disabled={getDietOptionsCount() <= 1}>
             Ver Otra Dieta de Ejemplo
           </Button>
         </div>
