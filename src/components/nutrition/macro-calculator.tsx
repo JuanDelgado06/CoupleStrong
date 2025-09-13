@@ -132,7 +132,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
       ...newMacros,
       goal,
       wheyProtein: numWheyProtein > 0 ? numWheyProtein : undefined,
-      wheyCalories: numWheyCalories > 0 ? numWheyCalories : undefined
+      wheyCalories: numWheyCalories > 0 ? numWheyCalories : undefined,
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
@@ -214,7 +214,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                  <div className="space-y-2">
                     <Label htmlFor="gender">Género</Label>
                     <Select value={gender} onValueChange={setGender}>
-                        <SelectTrigger id="gender"><SelectValue /></SelectValue>
+                        <SelectTrigger id="gender"><SelectValue /></SelectTrigger>
                         <SelectContent>
                             <SelectItem value="male">Masculino</SelectItem>
                             <SelectItem value="female">Femenino</SelectItem>
