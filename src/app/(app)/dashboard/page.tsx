@@ -6,16 +6,17 @@ import { format } from 'date-fns';
 import { useUser } from '@/context/user-context';
 
 export default function DashboardPage() {
-    const { currentUser } = useUser();
+    const { currentUser, partnerUser } = useUser();
     
-    if (!currentUser) {
-        return <div>Cargando perfil...</div>
+    if (!currentUser || !partnerUser) {
+        return <div>Cargando perfiles...</div>
     }
 
     const today = new Date();
     const todayWorkouts = workouts.filter(w => format(w.date, 'yyyy-MM-dd') === format(today, 'yyyy-MM-dd'));
 
     const userWorkout = todayWorkouts.find(w => w.userId === currentUser.id);
+    const partnerWorkout = todayWorkouts.find(w => w.userId === partnerUser.id);
 
     return (
         <div className="flex flex-col gap-8">
@@ -27,8 +28,9 @@ export default function DashboardPage() {
                     Aquí está tu viaje de fitness de un vistazo. ¡Hagamos que hoy cuente!
                 </p>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-1">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
                 <SummaryCard user={currentUser} workout={userWorkout} />
+                <SummaryCard user={partnerUser} workout={partnerWorkout} />
             </div>
         </div>
     );
