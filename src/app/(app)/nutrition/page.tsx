@@ -93,7 +93,7 @@ export default function NutritionPage() {
 
       {currentUser.currentDiet && (
         <div className="flex justify-center gap-4 flex-wrap">
-          <Button variant="outline" onClick={handleNewDietRequest} disabled={getDietOptionsCount() <= 1}>
+          <Button variant="outline" onClick={handleNewDietRequest}>
             Ver Otra Dieta de Ejemplo
           </Button>
         </div>
