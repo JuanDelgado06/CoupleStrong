@@ -74,7 +74,7 @@ export function AppSidebar() {
             </Avatar>
             <div className="flex flex-col group-data-[collapsible=icon]:hidden">
                 <span className="font-semibold text-sidebar-foreground">{users[1].name}</span>
-                <span className="text-xs text-muted-foreground">Pareja</span>
+                <span className="text-xs text-muted-foreground">Tu Pareja</span>
             </div>
         </div>
 
