@@ -49,6 +49,8 @@ export type MacroResults = {
   carbs: number;
   fat: number;
   goal: string;
+  wheyProtein?: number;
+  wheyCalories?: number;
 };
 
 export type WeeklyDietInput = Omit<MacroResults, 'goal'>;

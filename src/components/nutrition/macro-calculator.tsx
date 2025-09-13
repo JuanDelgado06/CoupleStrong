@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
 import { MacroResults } from '@/types';
+import { Switch } from '../ui/switch';
 
 const chartConfig = {
   protein: {
@@ -53,6 +54,10 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   const [activityLevel, setActivityLevel] = useState(1.55);
   const [goal, setGoal] = useState('maintenance');
   const [targetWeight, setTargetWeight] = useState<string>('');
+  const [usesWhey, setUsesWhey] = useState(false);
+  const [wheyProtein, setWheyProtein] = useState<string>('');
+  const [wheyCalories, setWheyCalories] = useState<string>('');
+
 
   const [macros, setMacros] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
   
@@ -108,14 +113,23 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
     const newMacros = { calories, protein, carbs, fat };
     setMacros(newMacros);
-    onMacrosCalculated({...newMacros, goal});
+
+    const numWheyProtein = usesWhey ? parseFloat(wheyProtein) : undefined;
+    const numWheyCalories = usesWhey ? parseFloat(wheyCalories) : undefined;
+
+    onMacrosCalculated({
+      ...newMacros,
+      goal,
+      wheyProtein: numWheyProtein,
+      wheyCalories: numWheyCalories
+    });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [age, weight, height, gender, activityLevel, goal, targetWeight]);
+  }, [age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
 
   const handleCalculateClick = () => {
     calculateAndSetMacros();
     if (isClient) {
-      const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
+      const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories };
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
     }
   }
@@ -125,7 +139,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const savedState = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (savedState) {
       try {
-        const { age, weight, height, gender, activityLevel, goal, targetWeight } = JSON.parse(savedState);
+        const { age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories } = JSON.parse(savedState);
         setAge(age || '30');
         setWeight(weight || '70');
         setHeight(height || '175');
@@ -133,6 +147,9 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
         setActivityLevel(activityLevel || 1.55);
         setGoal(goal || 'maintenance');
         setTargetWeight(targetWeight || '');
+        setUsesWhey(usesWhey || false);
+        setWheyProtein(wheyProtein || '');
+        setWheyCalories(wheyCalories || '');
       } catch (e) {
         console.error("Failed to parse saved state from local storage", e);
         localStorage.removeItem(LOCAL_STORAGE_KEY);
@@ -206,19 +223,18 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                     </SelectContent>
                 </Select>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                  <Label htmlFor="goal">Meta</Label>
-                  <Select value={goal} onValueChange={setGoal}>
-                      <SelectTrigger id="goal"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                          <SelectItem value="fat-loss">Perder Grasa</SelectItem>
-                          <SelectItem value="maintenance">Mantenimiento</SelectItem>
-                          <SelectItem value="muscle-gain">Ganar Músculo</SelectItem>
-                      </SelectContent>
-                  </Select>
-              </div>
-              {(goal === 'muscle-gain' || goal === 'fat-loss') && (
+            <div className="space-y-2">
+                <Label htmlFor="goal">Meta</Label>
+                <Select value={goal} onValueChange={setGoal}>
+                    <SelectTrigger id="goal"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="fat-loss">Perder Grasa</SelectItem>
+                        <SelectItem value="maintenance">Mantenimiento</SelectItem>
+                        <SelectItem value="muscle-gain">Ganar Músculo</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+             {(goal === 'muscle-gain' || goal === 'fat-loss') && (
                 <div className="space-y-2">
                   <Label htmlFor="targetWeight">Peso Objetivo (kg)</Label>
                   <Input 
@@ -230,7 +246,25 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                   />
                 </div>
               )}
+            <div className="space-y-4 rounded-lg border p-4">
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="uses-whey" className="font-medium">¿Usas Proteína de Suero?</Label>
+                    <Switch id="uses-whey" checked={usesWhey} onCheckedChange={setUsesWhey} />
+                </div>
+                {usesWhey && (
+                    <div className="grid grid-cols-2 gap-4 pt-2">
+                        <div className="space-y-2">
+                            <Label htmlFor="whey-protein">Proteína (g)</Label>
+                            <Input id="whey-protein" type="number" placeholder="ej: 25" value={wheyProtein} onChange={(e) => setWheyProtein(e.target.value)} />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="whey-calories">Calorías</Label>
+                            <Input id="whey-calories" type="number" placeholder="ej: 120" value={wheyCalories} onChange={(e) => setWheyCalories(e.target.value)} />
+                        </div>
+                    </div>
+                )}
             </div>
+
             <Button className="w-full" onClick={handleCalculateClick}>Calcular</Button>
         </div>
         <div className="flex flex-col items-center justify-center rounded-xl bg-muted/30 p-4">
