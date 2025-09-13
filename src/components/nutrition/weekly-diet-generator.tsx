@@ -17,7 +17,14 @@ type WeeklyDietGeneratorProps = {
 export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
 
   if (!plan) {
-    return null;
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Plan no disponible</CardTitle>
+                <CardDescription>No se pudo encontrar un plan de dieta de ejemplo para la meta seleccionada.</CardDescription>
+            </CardHeader>
+        </Card>
+    );
   }
   
   const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -32,7 +39,7 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
                     Plan de Dieta Semanal de Ejemplo
                     </CardTitle>
                     <CardDescription>
-                    Este es un plan de dieta de ejemplo. Puedes ajustarlo a tus preferencias. ¡La consistencia es la clave!
+                    Este es un plan de dieta de ejemplo basado en tu meta. Puedes ajustarlo a tus preferencias. ¡La consistencia es la clave!
                     </CardDescription>
                 </div>
             </div>

@@ -4,23 +4,25 @@ import { MacroCalculator } from '@/components/nutrition/macro-calculator';
 import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generator';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
-import type { WeeklyDiet, WeeklyDietInput } from '@/types';
-import { sampleWeeklyDiet } from '@/lib/data';
+import type { WeeklyDiet, MacroResults } from '@/types';
+import { sampleWeeklyDiets } from '@/lib/data';
 import { Eye } from 'lucide-react';
 
 
 export default function NutritionPage() {
-  const [macros, setMacros] = useState<WeeklyDietInput | null>(null);
+  const [macros, setMacros] = useState<MacroResults | null>(null);
   const [showDiet, setShowDiet] = useState(false);
 
-  const handleMacrosCalculated = (calculatedMacros: WeeklyDietInput) => {
+  const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
     setMacros(calculatedMacros);
-    setShowDiet(false); // Reset diet visibility when macros change
+    setShowDiet(false);
   };
 
   const handleToggleDiet = () => {
     setShowDiet(prev => !prev);
   };
+
+  const selectedDiet = macros ? sampleWeeklyDiets[macros.goal as keyof typeof sampleWeeklyDiets] : null;
 
   return (
     <div className="space-y-8">
@@ -44,7 +46,7 @@ export default function NutritionPage() {
         </div>
       )}
 
-      {showDiet && <WeeklyDietGenerator plan={sampleWeeklyDiet} />}
+      {showDiet && <WeeklyDietGenerator plan={selectedDiet} />}
       
     </div>
   );

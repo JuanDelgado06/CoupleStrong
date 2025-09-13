@@ -21,7 +21,7 @@ import {
   ChartLegend,
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
-import { WeeklyDietInput } from '@/types';
+import { MacroResults } from '@/types';
 
 const chartConfig = {
   protein: {
@@ -39,7 +39,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 type MacroCalculatorProps = {
-  onMacrosCalculated: (macros: WeeklyDietInput) => void;
+  onMacrosCalculated: (macros: MacroResults) => void;
 }
 
 const LOCAL_STORAGE_KEY = 'macroCalculatorState';
@@ -108,7 +108,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
     const newMacros = { calories, protein, carbs, fat };
     setMacros(newMacros);
-    onMacrosCalculated(newMacros);
+    onMacrosCalculated({...newMacros, goal});
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [age, weight, height, gender, activityLevel, goal, targetWeight]);
 
@@ -144,7 +144,9 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     if (isClient) {
       calculateAndSetMacros();
     }
-  }, [isClient, calculateAndSetMacros]);
+  // We only want this to run once on mount after client check
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isClient]);
 
 
   if (!isClient) {

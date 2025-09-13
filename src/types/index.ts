@@ -43,11 +43,12 @@ export type WeeklyDiet = {
   domingo: MealPlan;
 };
 
-export type WeeklyDietInput = {
+export type MacroResults = {
   calories: number;
   protein: number;
   carbs: number;
   fat: number;
-  wheyProtein?: number;
-  wheyCalories?: number;
+  goal: string;
 };
+
+export type WeeklyDietInput = Omit<MacroResults, 'goal'>;
