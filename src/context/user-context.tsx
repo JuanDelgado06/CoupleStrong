@@ -9,7 +9,7 @@ type UserContextType = {
   currentUser: UserProfile | null;
   partnerUser: UserProfile | null;
   switchUser: (userId: string) => void;
-  updateUser: (userId: string, data: Partial<Pick<UserProfile, 'name'>> & { avatarUrl: string | null }) => void;
+  updateUser: (userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'>>) => void;
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -20,14 +20,16 @@ const USERS_DATA_KEY = 'usersData';
 export function UserProvider({ children }: { children: ReactNode }) {
   const [users, setUsers] = useState<UserProfile[]>(() => {
      try {
-      const savedUsersData = localStorage.getItem(USERS_DATA_KEY);
-      if (savedUsersData) {
-        const savedUsers = JSON.parse(savedUsersData);
-        // Merge saved data (like name) with initial data to keep avatars fresh on reload
-        return initialUsers.map(initialUser => {
-          const savedUser = savedUsers.find((u: UserProfile) => u.id === initialUser.id);
-          return { ...initialUser, ...savedUser };
-        });
+      if (typeof window !== 'undefined') {
+        const savedUsersData = localStorage.getItem(USERS_DATA_KEY);
+        if (savedUsersData) {
+          const savedUsers = JSON.parse(savedUsersData);
+          // Merge saved data with initial data to ensure all fields are present
+          return initialUsers.map(initialUser => {
+            const savedUser = savedUsers.find((u: UserProfile) => u.id === initialUser.id);
+            return { ...initialUser, ...savedUser };
+          });
+        }
       }
     } catch (error) {
       console.error("Failed to load user data from localStorage:", error);
@@ -39,26 +41,32 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const savedUserId = localStorage.getItem(CURRENT_USER_ID_KEY);
-      if (savedUserId && users.some(u => u.id === savedUserId)) {
-        setCurrentUserId(savedUserId);
-      } else {
-        const firstUserId = initialUsers[0]?.id;
-        setCurrentUserId(firstUserId);
-        if (firstUserId) {
-          localStorage.setItem(CURRENT_USER_ID_KEY, firstUserId);
+      if (typeof window !== 'undefined') {
+        const savedUserId = localStorage.getItem(CURRENT_USER_ID_KEY);
+        if (savedUserId && users.some(u => u.id === savedUserId)) {
+          setCurrentUserId(savedUserId);
+        } else {
+          const firstUserId = users[0]?.id;
+          if (firstUserId) {
+            setCurrentUserId(firstUserId);
+            localStorage.setItem(CURRENT_USER_ID_KEY, firstUserId);
+          }
         }
       }
     } catch (error) {
       console.error("Failed to access localStorage for user ID:", error);
-      setCurrentUserId(initialUsers[0]?.id);
+      if (users.length > 0) {
+        setCurrentUserId(users[0]?.id);
+      }
     }
   }, [users]);
 
   const switchUser = (userId: string) => {
     setCurrentUserId(userId);
     try {
+      if (typeof window !== 'undefined') {
         localStorage.setItem(CURRENT_USER_ID_KEY, userId);
+      }
     } catch (error) {
         console.error("Failed to save current user ID to localStorage:", error);
     }
@@ -67,12 +75,22 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const updateUser = useCallback((userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'>>) => {
     setUsers(prevUsers => {
       const newUsers = prevUsers.map(u => 
-        u.id === userId ? { ...u, ...data, avatarUrl: data.avatarUrl === "" ? null : data.avatarUrl } : u
+        u.id === userId ? { ...u, ...data } : u
       );
       try {
-        // Only save non-image data to localStorage to avoid storage limit issues
-        const usersToSave = newUsers.map(({ id, name, fitnessGoal }) => ({ id, name, fitnessGoal }));
-        localStorage.setItem(USERS_DATA_KEY, JSON.stringify(usersToSave));
+        if (typeof window !== 'undefined') {
+          // Create a version of users data for storing in local storage that excludes large data URLs
+          const usersForStorage = newUsers.map(u => {
+            if (u.avatarUrl && u.avatarUrl.startsWith('data:image')) {
+              // We're not storing the large data URL to avoid performance issues
+              // but we keep the rest of the updated data.
+              const { avatarUrl, ...userToStore } = u;
+              return { ...userToStore, avatarUrl: null }; // or some placeholder/flag
+            }
+            return u;
+          });
+          localStorage.setItem(USERS_DATA_KEY, JSON.stringify(usersForStorage));
+        }
       } catch (error) {
          console.error("Failed to save user data to localStorage:", error);
       }
