@@ -40,7 +40,6 @@ export default function NutritionPage() {
   };
   
   const handleToggleSampleDiet = () => {
-    if (!lastCalculatedMacros) return;
     setShowDiet(prev => !prev);
   }
 
@@ -53,8 +52,11 @@ export default function NutritionPage() {
     const dietOptions = sampleWeeklyDiets[dietKey]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
     
     if (dietOptions.length > 1) {
-      const otherDiets = dietOptions.filter(d => d.id !== currentDiet.id);
-      const newDiet = otherDiets[Math.floor(Math.random() * otherDiets.length)];
+      let newDiet;
+      do {
+        const randomIndex = Math.floor(Math.random() * dietOptions.length);
+        newDiet = dietOptions[randomIndex];
+      } while (newDiet.id === currentDiet.id);
       setCurrentDiet(newDiet);
     } else {
       toast({
