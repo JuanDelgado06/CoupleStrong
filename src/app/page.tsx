@@ -3,7 +3,7 @@
 
 import { useEffect } from 'react';
 import { db } from '@/lib/firebase';
-import { collection, getDocs, writeBatch } from 'firebase/firestore';
+import { collection, getDocs, writeBatch, doc } from 'firebase/firestore';
 import { users as initialUsers } from '@/lib/data';
 import { redirect } from 'next/navigation';
 
@@ -17,6 +17,7 @@ export default function Home() {
         console.log('No users found in Firestore, seeding initial data...');
         const batch = writeBatch(db);
         initialUsers.forEach((user) => {
+          // Aseguramos que el doc ref se cree correctamente con el id del usuario
           const docRef = doc(usersCollectionRef, user.id);
           batch.set(docRef, user);
         });

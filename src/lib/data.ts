@@ -353,7 +353,7 @@ export const sampleWorkoutPlans: SampleWorkoutPlans = {
           'Día 1': { name: 'Torso y HIIT', exercises: [ { name: 'Press de Banca', sets: '3x10' }, { name: 'Dominadas Asistidas', sets: '3x Fallo' }, { name: 'Remo en Polea', sets: '3x12' }, { name: 'HIIT en Remo: 10 min', sets: '20s on, 40s off' }, ] },
           'Día 2': { name: 'Pierna y Core', exercises: [ { name: 'Prensa de Piernas', sets: '3x15' }, { name: 'Curl Femoral', sets: '3x15' }, { name: 'Sentadilla Goblet', sets: '3x12' }, { name: 'Plancha', sets: '3x 60s' }, ] },
           'Día 3': { name: 'Cardio LISS', exercises: [ { name: 'Ciclismo o Elíptica', sets: '45 min' } ] },
-          'Día 4': { name: 'Circuito Full Body', exercises: [ { name: 'Realizar 3-4 rondas de:', sets: 'Flexiones, Zancadas, Remo, Press Hombro, Plancha' } ] },
+          'Día 4': { name: 'Circuito Full Body', exercises: [ { name: 'Realizar 3-4 rondas de:', sets: 'Flexiones, Zancadas, Remo, Hombro, Plancha' } ] },
         }
       },
     ],

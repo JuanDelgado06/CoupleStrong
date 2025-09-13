@@ -19,18 +19,26 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 const CURRENT_USER_ID_KEY = 'currentUserId';
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [users, setUsers] = useState<UserProfile[]>(initialUsers);
+  const [users, setUsers] = useState<UserProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   
   useEffect(() => {
     const usersCollectionRef = collection(db, 'users');
     const unsubscribe = onSnapshot(usersCollectionRef, (snapshot) => {
-      const usersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as UserProfile));
-      setUsers(usersData.length > 0 ? usersData : initialUsers);
+      if (snapshot.empty) {
+        // Si no hay usuarios en Firestore, usamos los datos iniciales como fallback
+        // Esto es útil para el primer arranque antes de que el "seeding" ocurra.
+        console.log("Firestore 'users' collection is empty. Using initial data.");
+        setUsers(initialUsers);
+      } else {
+        const usersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as UserProfile));
+        setUsers(usersData);
+      }
       setLoading(false);
     }, (error) => {
       console.error("Error fetching users from Firestore:", error);
+      // En caso de error, también usamos los datos iniciales para que la app no se rompa
       setUsers(initialUsers);
       setLoading(false);
     });
@@ -90,7 +98,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const value = { currentUser, partnerUser, switchUser, updateUser };
 
   if (loading) {
-    return <div>Cargando perfiles...</div>;
+    return <div className="flex h-screen w-full items-center justify-center"><p>Cargando perfiles desde Firestore...</p></div>;
   }
 
   return (
