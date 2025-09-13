@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '../ui/button';
 import {
   ChartConfig,
@@ -165,7 +165,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     const totalMacros = calculateMacros(formState);
     if (!totalMacros) return;
     
-    // 2. Prepare data for saving to Firebase (user's full profile)
+    // 2. Prepare data for saving
     const userDataToUpdate: Partial<UserProfile> = {
       macros: totalMacros, // Save the TOTAL macros
       fitnessGoal: formState.goal as UserProfile['fitnessGoal'],
@@ -179,7 +179,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       wheyCalories: formState.wheyCalories,
     };
     
-    // 3. Update the user profile in Firestore
+    // 3. Update the user profile locally
     updateUser(user.id, userDataToUpdate);
     
     // 4. Prepare data for the diet generator (macros for FOOD ONLY)
@@ -201,7 +201,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       wheyCalories: numWheyCalories,
     };
 
-    // 5. Update the local display macros for the chart
+    // 5. Update the local display macros for the chart to show FOOD macros
     setDisplayMacros({
         calories: dietGeneratorInput.calories,
         protein: dietGeneratorInput.protein,

@@ -31,7 +31,7 @@ export default function SettingsPage() {
 
   const handleSaveChanges = () => {
     setIsLoading(true);
-    // Simular una llamada a la API
+    // Simulate an API call
     setTimeout(() => {
       updateUser(currentUser.id, { name, avatarUrl });
       setIsLoading(false);
