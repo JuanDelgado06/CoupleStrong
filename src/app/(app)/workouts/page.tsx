@@ -1,5 +1,4 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { WorkoutPlanGenerator } from '@/components/workouts/workout-plan-generator';
 import { users, workouts, exercises } from '@/lib/data';
 import { Dumbbell, Target } from 'lucide-react';
 import { format } from 'date-fns';
@@ -16,10 +15,9 @@ export default function WorkoutsPage() {
         <div>
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Planes de Entrenamiento</h1>
             <p className="text-muted-foreground">
-              Tus planes de fitness personalizados. Genera uno nuevo o ve tu horario actual.
+              Tus planes de fitness personalizados y tu horario actual.
             </p>
         </div>
-        <WorkoutPlanGenerator />
       </div>
 
       <Card>
