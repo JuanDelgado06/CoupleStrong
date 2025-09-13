@@ -73,46 +73,46 @@ export const exercises: Exercise[] = [
 // --- DIETAS SIN SUPLEMENTOS ---
 const muscleGainWeeklyDiet_noWhey: WeeklyDiet = {
   id: 'mg-nw-1',
-  lunes: { breakfast: "Calentao (fríjoles, arroz y huevo frito). Arepa con queso.", lunch: "Bandeja Paisa (porción generosa de carne molida, chicharrón, chorizo).", dinner: "Carne asada (200g) con patacón y hogao." },
-  martes: { breakfast: "Arepa de huevo (2) con jugo de corozo.", lunch: "Sancocho de gallina con una buena porción de gallina y dos tipos de carbohidratos (papa, yuca).", dinner: "Sobrebarriga en salsa criolla con arroz." },
-  miércoles: { breakfast: "Tamal tolimense con chocolate y pan.", lunch: "Repetir almuerzo del Lunes (Bandeja Paisa).", dinner: "Pechuga de pollo gratinada (200g) con papas a la francesa." },
-  jueves: { breakfast: "Changua con dos huevos, calado y cilantro.", lunch: "Repetir almuerzo del Martes (Sancocho).", dinner: "Arroz atollado con pollo, cerdo y longaniza." },
-  viernes: { breakfast: "Calentao (lentejas, arroz, carne desmechada) y huevo.", lunch: "Mojarra frita (grande) con arroz con coco y ensalada.", dinner: "Mazamorra chiquita con carne y vegetales." },
-  sábado: { breakfast: "Arepa de huevo (2) y jugo de lulo.", lunch: "Comida libre (ej. Fritanga).", dinner: "Repetir cena del Viernes." },
-  domingo: { breakfast: "Tamal tolimense.", lunch: "Ajiaco Santafereño con pollo, aguacate y arroz.", dinner: "Empanadas de carne (3-4 unidades) con ají." },
+  lunes: { breakfast: "Avena (100g) con leche entera y plátano.", lunch: "Pechuga de pollo (200g) con arroz (150g) y brócoli.", dinner: "Carne de res magra (200g) con patata asada (300g)." },
+  martes: { breakfast: "Tortilla de 4 huevos con 2 rebanadas de pan integral.", lunch: "Salmón (200g) con quinoa (100g) y espárragos.", dinner: "Lentejas (plato grande) con arroz y verduras." },
+  miércoles: { breakfast: "Yogur griego (250g) con granola y un puñado de nueces.", lunch: "Repetir almuerzo del Lunes.", dinner: "Pasta (150g) con salsa boloñesa de carne magra." },
+  jueves: { breakfast: "Avena (100g) con leche y plátano.", lunch: "Repetir almuerzo del Martes.", dinner: "Dos hamburguesas caseras de ternera con pan y ensalada." },
+  viernes: { breakfast: "Tortilla de 4 huevos con pan integral.", lunch: "Atún (2 latas) con arroz y maíz.", dinner: "Pizza casera con base de pollo y muchos vegetales." },
+  sábado: { breakfast: "Yogur griego con granola y nueces.", lunch: "Comida trampa (disfruta con moderación).", dinner: "Repetir cena del Viernes." },
+  domingo: { breakfast: "Avena (100g) con leche y plátano.", lunch: "Pollo asado entero con patatas.", dinner: "Cena ligera: ensalada con queso y pavo." },
 };
 
 const muscleGainWeeklyDiet_noWhey_2: WeeklyDiet = {
   id: 'mg-nw-2',
-  lunes: { breakfast: "Arepa 'e huevo (2 unidades) con suero costeño y café con leche.", lunch: "Mondongo bien cargado con carne, papa, yuca y arroz.", dinner: "Posta cartagenera (200g) con arroz con coco y plátano en tentación." },
-  martes: { breakfast: "Cayeye (puré de guineo verde) con queso costeño rallado y huevo revuelto.", lunch: "Sancocho de costilla con dos porciones de arroz y aguacate.", dinner: "Carne desmechada (200g) con patacones y ensalada de aguacate." },
-  miércoles: { breakfast: "Calentao de lentejas con carne molida y huevo frito. Arepa.", lunch: "Repetir almuerzo de Lunes (Mondongo).", dinner: "Pechuga a la plancha (250g) con puré de papa criolla." },
-  jueves: { breakfast: "Arepa 'e huevo (2 unidades).", lunch: "Repetir almuerzo de Martes (Sancocho).", dinner: "Arroz con pollo y salchicha, con papas a la francesa." },
-  viernes: { breakfast: "Cayeye con queso y huevo.", lunch: "Bagre en salsa criolla con yuca frita y arroz.", dinner: "Noche de perros calientes colombianos (2 unidades)." },
-  sábado: { breakfast: "Empanadas de iglesia (3) con ají.", lunch: "Comida trampa (ej. Hamburguesa El Corral).", dinner: "Carne desmechada con patacones." },
-  domingo: { breakfast: "Calentao de fríjoles.", lunch: "Asado familiar (punta de anca, morcilla, chorizo).", dinner: "Arepa rellena con todo (carne, pollo, queso)." },
+  lunes: { breakfast: "Panqueques de avena y 3 huevos.", lunch: "Arroz con carne picada (200g) y aguacate.", dinner: "Lasaña de carne." },
+  martes: { breakfast: "Tostadas (3) con mantequilla de maní y plátano.", lunch: "Garbanzos con chorizo (plato hondo).", dinner: "Pechuga de pavo (250g) con puré de patata." },
+  miércoles: { breakfast: "Panqueques de avena y 3 huevos.", lunch: "Repetir almuerzo del Lunes.", dinner: "Wrap de pollo con muchas verduras y queso." },
+  jueves: { breakfast: "Tostadas (3) con mantequilla de maní.", lunch: "Repetir almuerzo del Martes.", dinner: "Merluza (250g) con patatas al vapor." },
+  viernes: { breakfast: "Panqueques de avena y 3 huevos.", lunch: "Arroz con carne picada.", dinner: "Cena libre." },
+  sábado: { breakfast: "Tostadas con mantequilla de maní.", lunch: "Comida trampa.", dinner: "Pechuga de pavo con puré." },
+  domingo: { breakfast: "Panqueques de avena y 3 huevos.", lunch: "Comida familiar (asado, etc).", dinner: "Lo que sobró del almuerzo." },
 };
 
 const muscleGainWeeklyDiet_noWhey_3: WeeklyDiet = {
   id: 'mg-nw-3',
-  lunes: { breakfast: "Arepa boyacense (2) con café con leche.", lunch: "Cazuela de fríjoles con chicharrón, carne molida, aguacate y plátano maduro.", dinner: "Lomo de cerdo (200g) en salsa de panela con yuca al vapor." },
-  martes: { breakfast: "Huevos pericos con cebolla y tomate, arepa de maíz y chocolate santafereño.", lunch: "Muchacho relleno con arroz blanco y ensalada de remolacha.", dinner: "Sopa de patacón con carne desmechada." },
-  miércoles: { breakfast: "Calentao antioqueño con arepa, queso y chocolate.", lunch: "Repetir almuerzo del Lunes (Cazuela de fríjoles).", dinner: "Pollo sudado (pierna pernil) con papa, yuca y arroz." },
-  jueves: { breakfast: "Arepa boyacense (2).", lunch: "Repetir almuerzo del Martes (Muchacho relleno).", dinner: "Pastel de yuca con carne y huevo cocido." },
-  viernes: { breakfast: "Huevos pericos con arepa.", lunch: "Bocachico frito con patacones y ensalada.", dinner: "Salchipapa especial con todo." },
-  sábado: { breakfast: "Empanadas de cambray (3).", lunch: "Comida trampa.", dinner: "Lomo de cerdo en salsa de panela." },
-  domingo: { breakfast: "Calentao antioqueño.", lunch: "Puchero santafereño (pollo, cerdo, plátano, yuca, papa).", dinner: "Las sobras del puchero." },
+  lunes: { breakfast: "Bocadillo de jamón y queso con 2 rebanadas de pan.", lunch: "Macarrones con atún y tomate.", dinner: "Solomillo de cerdo (200g) con arroz y verduras." },
+  martes: { breakfast: "Leche con cereales (tazón grande) y fruta.", lunch: "Judías pintas con arroz y carne.", dinner: "Contramuslos de pollo (3) al horno con boniato." },
+  miércoles: { breakfast: "Bocadillo de jamón y queso.", lunch: "Repetir almuerzo del Lunes.", dinner: "Salmón (200g) con cuscús." },
+  jueves: { breakfast: "Leche con cereales.", lunch: "Repetir almuerzo del Martes.", dinner: "Solomillo de cerdo con arroz." },
+  viernes: { breakfast: "Bocadillo de jamón y queso.", lunch: "Macarrones con atún.", dinner: "Cena trampa." },
+  sábado: { breakfast: "Leche con cereales.", lunch: "Comida libre.", dinner: "Contramuslos de pollo con boniato." },
+  domingo: { breakfast: "Bocadillo de jamón y queso.", lunch: "Paella.", dinner: "Cena ligera." },
 };
 
 const fatLossWeeklyDiet_noWhey: WeeklyDiet = {
   id: 'fl-nw-1',
-  lunes: { breakfast: "Huevos pericos (2 huevos) con una arepa de maíz pequeña sin mantequilla.", lunch: "Pechuga de pollo a la plancha (150g) con ensalada fresca de aguacate y tomate.", dinner: "Sopa de verduras (ahuyama, zanahoria, apio) con pollo desmenuzado." },
-  martes: { breakfast: "Yogur natural sin azúcar con porción de fruta (fresas o papaya).", lunch: "Filete de pescado blanco (tilapia/merluza) al vapor con patacón asado (no frito).", dinner: "Ensalada de atún (en agua) con lechuga, cebolla y un toque de limón." },
-  miércoles: { breakfast: "Arepa de chócolo con una tajada de quesito bajo en grasa.", lunch: "Lentejas guisadas solo con vegetales (sin embutidos).", dinner: "Caldo de costilla (solo el caldo y la carne magra)." },
-  jueves: { breakfast: "Huevos pericos (2 huevos) y café negro.", lunch: "Carne desmechada (120g) con ensalada de pepino y tomate.", dinner: "Crema de ahuyama con un chorrito de crema light." },
-  viernes: { breakfast: "Yogur natural sin azúcar con fruta.", lunch: "Salmón a la plancha (120g) con brócoli y coliflor al vapor.", dinner: "Ensalada de pollo con aguacate y maíz." },
-  sábado: { breakfast: "Arepa de chócolo con quesito.", lunch: "Pollo asado (1/4 sin piel) con ensalada.", dinner: "Pincho de pollo y vegetales a la plancha." },
-  domingo: { breakfast: "Huevos pericos con arepa pequeña.", lunch: "Ajiaco (solo el caldo, pollo y una papa).", dinner: "Sopa de verduras." },
+  lunes: { breakfast: "Tortilla de 2 huevos con espinacas.", lunch: "Pechuga de pollo (150g) a la plancha con ensalada verde.", dinner: "Crema de calabacín y un filete de merluza." },
+  martes: { breakfast: "Yogur natural con un puñado de fresas.", lunch: "Salmón (150g) al horno con espárragos trigueros.", dinner: "Revuelto de tofu con champiñones." },
+  miércoles: { breakfast: "Una rebanada de pan integral con aguacate.", lunch: "Lentejas vegetales (plato pequeño).", dinner: "Pavo a la plancha con pimientos asados." },
+  jueves: { breakfast: "Tortilla de 2 huevos.", lunch: "Ensalada de garbanzos con atún y verduras.", dinner: "Caldo depurativo y un huevo cocido." },
+  viernes: { breakfast: "Yogur natural con fresas.", lunch: "Merluza a la plancha con brócoli.", dinner: "Noche de fajitas de pollo sin tortillas (en un bol)." },
+  sábado: { breakfast: "Pan integral con aguacate.", lunch: "Comida social: elegir la opción más saludable (carne/pescado a la plancha).", dinner: "Cena ligera: brocheta de pavo y verduras." },
+  domingo: { breakfast: "Tortilla de 2 huevos.", lunch: "Pollo asado (1/4 sin piel) con ensalada.", dinner: "Crema de calabacín." },
 };
 
 const fatLossWeeklyDiet_noWhey_2: WeeklyDiet = {
@@ -139,48 +139,48 @@ const fatLossWeeklyDiet_noWhey_3: WeeklyDiet = {
 
 const maintenanceWeeklyDiet_noWhey: WeeklyDiet = {
   id: 'm-nw-1',
-  lunes: { breakfast: "Arepa de maíz con queso y chocolate.", lunch: "Fríjoles rojos con arroz y carne molida (porción moderada).", dinner: "Pechuga de pavo (150g) a la plancha con puré de papa criolla." },
-  martes: { breakfast: "Huevos pericos con arepa y café con leche.", lunch: "Arroz con pollo colombiano y ensalada.", dinner: "Pescado al horno con patacones y ensalada." },
-  miércoles: { breakfast: "Yogur con granola y fruta.", lunch: "Sopa de lentejas con una porción de arroz.", dinner: "Carne de res a la plancha (150g) con puré de ahuyama." },
-  jueves: { breakfast: "Arepa de maíz con queso y chocolate.", lunch: "Pasta en salsa de la casa con pollo.", dinner: "Bagre en salsa criolla con arroz." },
-  viernes: { breakfast: "Huevos pericos con arepa.", lunch: "Ajiaco con una porción de pollo y aguacate.", dinner: "Pollo asado con papas fritas (porción pequeña)." },
-  sábado: { breakfast: "Yogur con granola.", lunch: "Comida social.", dinner: "Cena ligera: arepa con queso y un vaso de leche." },
-  domingo: { breakfast: "Calentao del día anterior.", lunch: "Comida familiar (Sancocho, etc).", dinner: "Ensalada de aguacate con pollo." },
+  lunes: { breakfast: "Dos rebanadas de pan integral con pavo y queso fresco.", lunch: "Arroz con pollo y verduras.", dinner: "Pescado al horno con patata panadera." },
+  martes: { breakfast: "Avena (60g) con leche y fruta.", lunch: "Lentejas estofadas con verduras.", dinner: "Ensalada César con pollo a la plancha." },
+  miércoles: { breakfast: "Tortilla de 2 huevos con una rebanada de pan integral.", lunch: "Pasta con pesto y tomates cherry.", dinner: "Crema de verduras y un filete de pavo." },
+  jueves: { breakfast: "Yogur con muesli y fruta.", lunch: "Guiso de garbanzos con espinacas.", dinner: "Salmón a la plancha con quinoa." },
+  viernes: { breakfast: "Pan integral con aguacate y tomate.", lunch: "Paella de marisco (porción moderada).", dinner: "Cena libre." },
+  sábado: { breakfast: "Avena con leche y fruta.", lunch: "Comida social/libre.", dinner: "Hamburguesa casera sin exceso de salsas." },
+  domingo: { breakfast: "Tortilla de 2 huevos con pan.", lunch: "Comida familiar (asado, etc).", dinner: "Cena ligera: sopa y una pieza de fruta." },
 };
 
 const maintenanceWeeklyDiet_noWhey_2: WeeklyDiet = {
   id: 'm-nw-2',
-  lunes: { breakfast: "Dos arepas pequeñas con hogao y queso.", lunch: "Sudado de muchacho con papa, yuca y arroz.", dinner: "Filete de tilapia a la plancha con ensalada de aguacate y patacón." },
-  martes: { breakfast: "Tazón de frutas (papaya, melón, banano) con yogur y granola.", lunch: "Sopa de mondongo (porción moderada) con arroz.", dinner: "Revuelto de carne desmechada con arepa." },
-  miércoles: { breakfast: "Huevos revueltos con mazorca y arepa.", lunch: "Pechuga de pollo a la plancha con arroz y fríjol cabecita negra.", dinner: "Crema de ahuyama con crutones de pan." },
-  jueves: { breakfast: "Tostadas integrales con aguacate y huevo.", lunch: "Arroz apastelado con pollo y verduras.", dinner: "Pescado frito (bonito) con ensalada y yuca." },
-  viernes: { breakfast: "Tazón de frutas con yogur.", lunch: "Cazuela de mariscos con arroz con coco.", dinner: "Empanadas (2) con ají y jugo natural." },
-  sábado: { breakfast: "Arepa de huevo.", lunch: "Comida libre (pizza, hamburguesa...).", dinner: "Cena ligera: sándwich de pollo y vegetales." },
-  domingo: { breakfast: "Calentao.", lunch: "Comida familiar (ej. lechona, mute).", dinner: "Caldo de pollo casero con papa." },
+  lunes: { breakfast: "Tostadas con aguacate y huevo.", lunch: "Pollo al curry con arroz basmati.", dinner: "Dorada a la sal con ensalada." },
+  martes: { breakfast: "Bol de yogur, avena y frutos rojos.", lunch: "Guiso de ternera con patatas.", dinner: "Wok de verduras con fideos de arroz." },
+  miércoles: { breakfast: "Tostadas con aguacate y huevo.", lunch: "Repetir almuerzo Lunes.", dinner: "Pizza casera con base integral." },
+  jueves: { breakfast: "Bol de yogur y avena.", lunch: "Repetir almuerzo Martes.", dinner: "Ensalada de pasta con atún." },
+  viernes: { breakfast: "Tostadas con aguacate y huevo.", lunch: "Pollo al curry.", dinner: "Cena social." },
+  sábado: { breakfast: "Bol de yogur y avena.", lunch: "Comida trampa.", dinner: "Dorada a la sal." },
+  domingo: { breakfast: "Tostadas con aguacate y huevo.", lunch: "Lasaña casera.", dinner: "Sopa de pollo." },
 };
 
 const maintenanceWeeklyDiet_noWhey_3: WeeklyDiet = {
   id: 'm-nw-3',
-  lunes: { breakfast: "Changua con un huevo y calado.", lunch: "Guiso de carne de res con papa y zanahoria. Arroz.", dinner: "Ensalada de quinoa con vegetales asados y tofu." },
-  martes: { breakfast: "Batido de curuba en leche con avena.", lunch: "Pasta con salsa boloñesa casera.", dinner: "Trucha a la plancha con ensalada de tomate y cebolla." },
-  miércoles: { breakfast: "Pan de bono (2) con café con leche.", lunch: "Lentejas guisadas con chorizo (1 rodaja) y arroz.", dinner: "Pollo sudado con papa y yuca." },
-  jueves: { breakfast: "Changua con un huevo y calado.", lunch: "Arroz de lisa (porción moderada).", dinner: "Crema de champiñones con pollo desmenuzado." },
-  viernes: { breakfast: "Batido de curuba en leche.", lunch: "Fríjoles con pezuña y garra, con arroz y aguacate.", dinner: "Picada colombiana (porción pequeña)." },
-  sábado: { breakfast: "Pan de bono (2) con café.", lunch: "Comida social libre.", dinner: "Cena social libre." },
-  domingo: { breakfast: "Chocolate con queso y almojábana.", lunch: "Comida familiar (asado o similar).", dinner: "Arepa con carne desmechada." },
+  lunes: { breakfast: "Café con leche y 2 croissants.", lunch: "Filete de ternera con patatas fritas.", dinner: "Sopa de pescado." },
+  martes: { breakfast: "Zumo de naranja y tostada con mermelada.", lunch: "Canelones de carne.", dinner: "Revuelto de setas y gambas." },
+  miércoles: { breakfast: "Café con leche y croissants.", lunch: "Repetir almuerzo Lunes.", dinner: "Merluza en salsa verde." },
+  jueves: { breakfast: "Zumo y tostada.", lunch: "Repetir almuerzo Martes.", dinner: "Pechuga de pollo Villaroy." },
+  viernes: { breakfast: "Café con leche y croissants.", lunch: "Filete de ternera.", dinner: "Cena fuera." },
+  sábado: { breakfast: "Zumo y tostada.", lunch: "Barbacoa.", dinner: "Cena ligera." },
+  domingo: { breakfast: "Café con leche y croissants.", lunch: "Comida familiar.", dinner: "Sopa de pescado." },
 };
 
 
 // --- DIETAS CON SUPLEMENTOS ---
 const muscleGainWeeklyDiet_withWhey: WeeklyDiet = {
   id: 'mg-w-1',
-  lunes: { breakfast: "Calentao (fríjoles y arroz) con 2 huevos fritos.", lunch: "Bandeja paisa (porción moderada).", dinner: "Carne asada (180g) con papa salada. Post-entreno: Batido de proteína." },
-  martes: { breakfast: "Arepa de huevo (2) con jugo de corozo.", lunch: "Sancocho de gallina con buena presa y papa.", dinner: "Sobrebarriga en salsa. Post-entreno: Batido de proteína." },
-  miércoles: { breakfast: "Tamal con chocolate.", lunch: "Repetir almuerzo del Lunes.", dinner: "Pechuga gratinada con puré de papa. Post-entreno: Batido de proteína." },
-  jueves: { breakfast: "Changua con dos huevos.", lunch: "Repetir almuerzo de Martes.", dinner: "Arroz atollado con pollo y cerdo. Post-entreno: Batido de proteína." },
-  viernes: { breakfast: "Calentao de lentejas.", lunch: "Mojarra frita con arroz con coco.", dinner: "Mazamorra chiquita. Post-entreno: Batido de proteína." },
-  sábado: { breakfast: "Arepa de huevo (2).", lunch: "Comida libre.", dinner: "Carne asada con papa. Post-entreno: Batido de proteína (opcional)." },
-  domingo: { breakfast: "Tamal.", lunch: "Ajiaco Santafereño.", dinner: "Empanadas de carne (3)." },
+  lunes: { breakfast: "Avena (80g) con leche y plátano.", lunch: "Pechuga de pollo (180g) con arroz (120g).", dinner: "Carne de res magra (180g) con patata. Post-entreno: Batido de proteína." },
+  martes: { breakfast: "Tortilla de 3 huevos con pan integral.", lunch: "Salmón (180g) con quinoa.", dinner: "Lentejas con arroz. Post-entreno: Batido de proteína." },
+  miércoles: { breakfast: "Yogur griego con granola.", lunch: "Repetir almuerzo del Lunes.", dinner: "Pasta con boloñesa. Post-entreno: Batido de proteína." },
+  jueves: { breakfast: "Avena con leche.", lunch: "Repetir almuerzo del Martes.", dinner: "Hamburguesas caseras. Post-entreno: Batido de proteína." },
+  viernes: { breakfast: "Tortilla de 3 huevos.", lunch: "Atún con arroz.", dinner: "Pizza casera. Post-entreno: Batido de proteína." },
+  sábado: { breakfast: "Yogur griego.", lunch: "Comida libre.", dinner: "Repetir cena del Viernes. Post-entreno: Batido de proteína (opcional)." },
+  domingo: { breakfast: "Avena con leche.", lunch: "Pollo asado con patatas.", dinner: "Ensalada y pavo." },
 };
 
 const muscleGainWeeklyDiet_withWhey_2: WeeklyDiet = {
@@ -196,13 +196,13 @@ const muscleGainWeeklyDiet_withWhey_2: WeeklyDiet = {
 
 const muscleGainWeeklyDiet_withWhey_3: WeeklyDiet = {
   id: 'mg-w-3',
-  lunes: { breakfast: "Arepa con revuelto de 4 claras y 1 yema.", lunch: "Lomo de cerdo (200g) con arroz y fríjoles.", dinner: "Pescado azul (200g) con yuca. Post-entreno: Batido de proteína." },
-  martes: { breakfast: "Yogur griego (250g) con avena (50g).", lunch: "Pechuga de pavo (200g) con arroz integral.", dinner: "Lentejas con papa y carne. Post-entreno: Batido de proteína." },
-  miércoles: { breakfast: "Panqueques de avena y banano.", lunch: "Repetir almuerzo Lunes.", dinner: "Ternera guisada (200g) con papa. Post-entreno: Batido de proteína." },
-  jueves: { breakfast: "Yogur griego (250g) con avena.", lunch: "Repetir almuerzo Martes.", dinner: "Pasta (120g) con pollo y champiñones. Post-entreno: Batido de proteína." },
-  viernes: { breakfast: "Arepa con revuelto de claras.", lunch: "Lomo de cerdo (200g) con arroz.", dinner: "Cena libre. Post-entreno: Batido de proteína." },
-  sábado: { breakfast: "Panqueques de avena.", lunch: "Comida trampa/libre.", dinner: "Pescado azul (200g) al horno con yuca." },
-  domingo: { breakfast: "Yogur griego con avena.", lunch: "Comida familiar (sancocho, etc).", dinner: "Lentejas con papa y carne." },
+  lunes: { breakfast: "Pan integral (2 rebanadas) con revuelto de 4 claras y 1 yema.", lunch: "Solomillo de cerdo (200g) con cuscús (120g).", dinner: "Pescado azul (200g) al horno con boniato. Post-entreno: Batido de proteína." },
+  martes: { breakfast: "Yogur griego (250g) con avena (50g) y un puñado de almendras.", lunch: "Pechuga de pavo (200g) con arroz integral y verduras.", dinner: "Lentejas con patata y chorizo (1 trozo). Post-entreno: Batido de proteína." },
+  miércoles: { breakfast: "Panqueques de avena (80g) y plátano.", lunch: "Repetir almuerzo Lunes.", dinner: "Ternera guisada (200g) con patata y zanahoria. Post-entreno: Batido de proteína." },
+  jueves: { breakfast: "Yogur griego (250g) con avena y almendras.", lunch: "Repetir almuerzo Martes.", dinner: "Pasta (120g) con pollo, brócoli y salsa de queso. Post-entreno: Batido de proteína." },
+  viernes: { breakfast: "Pan integral con revuelto de claras.", lunch: "Solomillo de cerdo (200g) con cuscús.", dinner: "Cena libre. Post-entreno: Batido de proteína." },
+  sábado: { breakfast: "Panqueques de avena y plátano.", lunch: "Comida trampa/libre.", dinner: "Pescado azul (200g) al horno con boniato." },
+  domingo: { breakfast: "Yogur griego con avena y almendras.", lunch: "Comida familiar (sancocho, etc).", dinner: "Lentejas con patata y chorizo." },
 };
 
 
@@ -242,13 +242,13 @@ const fatLossWeeklyDiet_withWhey_3: WeeklyDiet = {
 
 const maintenanceWeeklyDiet_withWhey: WeeklyDiet = {
   id: 'm-w-1',
-  lunes: { breakfast: "Arepa de maíz con queso.", lunch: "Fríjoles (taza) con arroz y carne molida.", dinner: "Pavo (150g) con puré de papa criolla. Merienda: Batido de proteína." },
-  martes: { breakfast: "Huevos pericos con tostada integral.", lunch: "Arroz con pollo (porción moderada).", dinner: "Salmón con patacones." },
-  miércoles: { breakfast: "Yogur griego con granola.", lunch: "Quinoa con verduras y pollo.", dinner: "Carne de res (120g) con puré de ahuyama. Merienda: Batido de proteína." },
-  jueves: { breakfast: "Arepa de maíz con queso.", lunch: "Pasta integral con pollo.", dinner: "Bagre en salsa criolla." },
-  viernes: { breakfast: "Huevos pericos con tostada.", lunch: "Lentejas con arroz.", dinner: "Pollo asado. Merienda: Batido de proteína." },
-  sábado: { breakfast: "Yogur griego con granola.", lunch: "Comida social.", dinner: "Arepa con queso y aguacate." },
-  domingo: { breakfast: "Calentao.", lunch: "Comida familiar.", dinner: "Ensalada de aguacate y pollo." },
+  lunes: { breakfast: "Pan integral (2 rebanadas) con pavo.", lunch: "Arroz (taza) con pollo y verduras.", dinner: "Pescado al horno con patatas. Merienda: Batido de proteína." },
+  martes: { breakfast: "Avena (50g) con leche.", lunch: "Lentejas estofadas.", dinner: "Ensalada César con pollo." },
+  miércoles: { breakfast: "Tortilla de 2 huevos.", lunch: "Pasta con pesto.", dinner: "Crema de verduras con pavo. Merienda: Batido de proteína." },
+  jueves: { breakfast: "Yogur con muesli.", lunch: "Guiso de garbanzos.", dinner: "Salmón a la plancha." },
+  viernes: { breakfast: "Pan integral con aguacate.", lunch: "Paella (porción moderada).", dinner: "Cena libre. Merienda: Batido de proteína." },
+  sábado: { breakfast: "Avena con leche.", lunch: "Comida social.", dinner: "Hamburguesa casera." },
+  domingo: { breakfast: "Tortilla de 2 huevos.", lunch: "Comida familiar.", dinner: "Sopa y fruta." },
 };
 
 const maintenanceWeeklyDiet_withWhey_2: WeeklyDiet = {
@@ -413,3 +413,5 @@ export const sampleWorkoutPlans: SampleWorkoutPlans = {
     ],
   },
 };
+
+    
