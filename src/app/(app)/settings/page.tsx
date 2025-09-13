@@ -1,0 +1,86 @@
+'use client';
+
+import { useState } from 'react';
+import { useUser } from '@/context/user-context';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { Loader2 } from 'lucide-react';
+
+export default function SettingsPage() {
+  const { currentUser, updateUser } = useUser();
+  const [name, setName] = useState(currentUser?.name || '');
+  const [avatarUrl, setAvatarUrl] = useState(currentUser?.avatarUrl || '');
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  if (!currentUser) {
+    return <div>Cargando perfil...</div>;
+  }
+
+  const handleSaveChanges = () => {
+    setIsLoading(true);
+    // Simular una llamada a la API
+    setTimeout(() => {
+      updateUser(currentUser.id, { name, avatarUrl });
+      setIsLoading(false);
+      toast({
+        title: "Perfil Actualizado",
+        description: "Tus cambios han sido guardados.",
+      });
+    }, 1000);
+  };
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Ajustes del Perfil</h1>
+        <p className="text-muted-foreground">
+          Personaliza tu información de perfil.
+        </p>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Editar Perfil de {currentUser.name}</CardTitle>
+          <CardDescription>Realiza cambios en tu nombre y avatar.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex items-center gap-6">
+            <Avatar className="h-20 w-20">
+              <AvatarImage src={avatarUrl} alt={name} />
+              <AvatarFallback>{name?.[0]?.toUpperCase()}</AvatarFallback>
+            </Avatar>
+            <div className="flex-1 space-y-2">
+              <Label htmlFor="avatarUrl">URL del Avatar</Label>
+              <Input
+                id="avatarUrl"
+                value={avatarUrl}
+                onChange={(e) => setAvatarUrl(e.target.value)}
+                placeholder="https://ejemplo.com/imagen.png"
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="name">Nombre</Label>
+            <Input
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Tu nombre"
+            />
+          </div>
+          <div className="flex justify-end">
+            <Button onClick={handleSaveChanges} disabled={isLoading}>
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Guardar Cambios
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

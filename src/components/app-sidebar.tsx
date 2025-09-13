@@ -82,10 +82,12 @@ export function AppSidebar() {
         </div>
 
         <div className="flex flex-col gap-1 w-full">
-            <Button variant="ghost" className="w-full justify-start text-sidebar-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:h-10">
-                <Settings className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0"/>
-                <span className="group-data-[collapsible=icon]:hidden">Ajustes</span>
-            </Button>
+            <Link href="/settings">
+              <Button variant="ghost" className="w-full justify-start text-sidebar-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:h-10">
+                  <Settings className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0"/>
+                  <span className="group-data-[collapsible=icon]:hidden">Ajustes</span>
+              </Button>
+            </Link>
              <Button variant="ghost" className="w-full justify-start text-sidebar-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:h-10">
                 <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0"/>
                 <span className="group-data-[collapsible=icon]:hidden">Cerrar Sesión</span>

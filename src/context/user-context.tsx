@@ -1,41 +1,65 @@
 
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { users } from '@/lib/data';
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import { users as initialUsers } from '@/lib/data';
 import type { UserProfile } from '@/types';
 
 type UserContextType = {
   currentUser: UserProfile | null;
   partnerUser: UserProfile | null;
   switchUser: (userId: string) => void;
+  updateUser: (userId: string, data: Partial<UserProfile>) => void;
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'currentUserId';
+const CURRENT_USER_ID_KEY = 'currentUserId';
+const USERS_DATA_KEY = 'usersData';
 
 export function UserProvider({ children }: { children: ReactNode }) {
+  const [users, setUsers] = useState<UserProfile[]>(initialUsers);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
 
   useEffect(() => {
-    const savedUserId = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (savedUserId) {
-      setCurrentUserId(savedUserId);
-    } else {
-      setCurrentUserId(users[0].id);
+    try {
+      const savedUsersData = localStorage.getItem(USERS_DATA_KEY);
+      if (savedUsersData) {
+        setUsers(JSON.parse(savedUsersData));
+      }
+
+      const savedUserId = localStorage.getItem(CURRENT_USER_ID_KEY);
+      if (savedUserId && users.some(u => u.id === savedUserId)) {
+        setCurrentUserId(savedUserId);
+      } else {
+        setCurrentUserId(initialUsers[0].id);
+      }
+    } catch (error) {
+      console.error("Failed to access localStorage or parse data:", error);
+      setCurrentUserId(initialUsers[0].id);
+      setUsers(initialUsers);
     }
   }, []);
 
   const switchUser = (userId: string) => {
     setCurrentUserId(userId);
-    localStorage.setItem(LOCAL_STORAGE_KEY, userId);
+    localStorage.setItem(CURRENT_USER_ID_KEY, userId);
   };
+
+  const updateUser = useCallback((userId: string, data: Partial<UserProfile>) => {
+    setUsers(prevUsers => {
+      const newUsers = prevUsers.map(u => 
+        u.id === userId ? { ...u, ...data } : u
+      );
+      localStorage.setItem(USERS_DATA_KEY, JSON.stringify(newUsers));
+      return newUsers;
+    });
+  }, []);
 
   const currentUser = users.find(u => u.id === currentUserId) || null;
   const partnerUser = users.find(u => u.id !== currentUserId) || null;
   
-  const value = { currentUser, partnerUser, switchUser };
+  const value = { currentUser, partnerUser, switchUser, updateUser };
 
   return (
     <UserContext.Provider value={value}>
