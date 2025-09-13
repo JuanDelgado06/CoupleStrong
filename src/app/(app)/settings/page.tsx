@@ -13,7 +13,7 @@ import { Loader2 } from 'lucide-react';
 export default function SettingsPage() {
   const { currentUser, updateUser } = useUser();
   const [name, setName] = useState(currentUser?.name || '');
-  const [avatarUrl, setAvatarUrl] = useState(currentUser?.avatarUrl || '');
+  const [avatarUrl, setAvatarUrl] = useState(currentUser?.avatarUrl || null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -25,7 +25,7 @@ export default function SettingsPage() {
     setIsLoading(true);
     // Simular una llamada a la API
     setTimeout(() => {
-      updateUser(currentUser.id, { name, avatarUrl });
+      updateUser(currentUser.id, { name, avatarUrl: avatarUrl || '' });
       setIsLoading(false);
       toast({
         title: "Perfil Actualizado",
@@ -51,14 +51,14 @@ export default function SettingsPage() {
         <CardContent className="space-y-6">
           <div className="flex items-center gap-6">
             <Avatar className="h-20 w-20">
-              <AvatarImage src={avatarUrl} alt={name} />
+              <AvatarImage src={avatarUrl ?? undefined} alt={name} />
               <AvatarFallback>{name?.[0]?.toUpperCase()}</AvatarFallback>
             </Avatar>
             <div className="flex-1 space-y-2">
               <Label htmlFor="avatarUrl">URL del Avatar</Label>
               <Input
                 id="avatarUrl"
-                value={avatarUrl}
+                value={avatarUrl ?? ''}
                 onChange={(e) => setAvatarUrl(e.target.value)}
                 placeholder="https://ejemplo.com/imagen.png"
               />
