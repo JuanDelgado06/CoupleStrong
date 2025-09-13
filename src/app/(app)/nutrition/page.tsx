@@ -22,10 +22,9 @@ export default function NutritionPage() {
     if (!macros) return;
     
     const goal = macros.goal as keyof typeof sampleWeeklyDiets;
-    const usesWhey = macros.wheyProtein && macros.wheyProtein > 0;
+    const usesWhey = !!(macros.wheyProtein && macros.wheyProtein > 0);
     
-    const dietCategory = usesWhey ? 'withWhey' : 'withoutWhey';
-    let dietOptions = sampleWeeklyDiets[goal][dietCategory];
+    let dietOptions = sampleWeeklyDiets[goal][usesWhey ? 'withWhey' : 'withoutWhey'];
 
     if (!dietOptions || dietOptions.length === 0) {
       const fallbackCategory = usesWhey ? 'withoutWhey' : 'withWhey';
@@ -33,21 +32,14 @@ export default function NutritionPage() {
       if (!dietOptions || dietOptions.length === 0) return;
     };
     
-    let newDiet: WeeklyDiet | undefined;
-    if (dietOptions.length > 1 && currentDiet) {
-        // Filter out the current diet by comparing their unique IDs
-        const otherOptions = dietOptions.filter(d => d.id !== currentDiet.id);
-        if (otherOptions.length > 0) {
-          // If there are other options, pick one randomly
-          newDiet = otherOptions[Math.floor(Math.random() * otherOptions.length)];
-        } else {
-          // This case happens if the only other option was the current diet.
-          // We just pick any random diet from the original list.
-          newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
-        }
-    } else {
-        // If there's only one option, or no diet is currently shown, pick any.
-        newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
+    let newDiet = currentDiet;
+
+    if (dietOptions.length === 1) {
+      newDiet = dietOptions[0];
+    } else if (dietOptions.length > 1) {
+      // Exclude the current diet and pick from the rest
+      const otherOptions = dietOptions.filter(d => d.id !== currentDiet?.id);
+      newDiet = otherOptions[Math.floor(Math.random() * otherOptions.length)];
     }
     
     setCurrentDiet(newDiet);
