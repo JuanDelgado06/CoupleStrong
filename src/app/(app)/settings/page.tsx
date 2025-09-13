@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, ChangeEvent } from 'react';
+import { useState, useRef, ChangeEvent, useEffect } from 'react';
 import { useUser } from '@/context/user-context';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -17,6 +17,13 @@ export default function SettingsPage() {
   const [isLoading, setIsLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (currentUser) {
+      setName(currentUser.name || '');
+      setAvatarUrl(currentUser.avatarUrl || null);
+    }
+  }, [currentUser]);
 
   if (!currentUser) {
     return <div>Cargando perfil...</div>;
