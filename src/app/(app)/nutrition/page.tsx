@@ -11,13 +11,14 @@ import { useUser } from '@/context/user-context';
 
 export default function NutritionPage() {
   const [lastCalculatedMacros, setLastCalculatedMacros] = useState<MacroResults | null>(null);
-  const [currentDiet, setCurrentDiet] = useState<WeeklyDiet | null>(null);
   const { toast } = useToast();
-  const { currentUser } = useUser();
+  const { currentUser, updateUser } = useUser();
 
   const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
     setLastCalculatedMacros(calculatedMacros);
     
+    if (!currentUser) return;
+
     const goal = calculatedMacros.goal as keyof typeof sampleWeeklyDiets;
     const dietKey = goal.replace(' ', '-') as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(calculatedMacros.wheyProtein && calculatedMacros.wheyProtein > 0);
@@ -25,9 +26,10 @@ export default function NutritionPage() {
     
     if (dietOptions.length > 0) {
       const randomIndex = Math.floor(Math.random() * dietOptions.length);
-      setCurrentDiet(dietOptions[randomIndex]);
+      const newDiet = dietOptions[randomIndex];
+      updateUser(currentUser.id, { currentDiet: newDiet });
     } else {
-      setCurrentDiet(null);
+      updateUser(currentUser.id, { currentDiet: null });
       toast({
         variant: "destructive",
         title: "Sin dietas de ejemplo",
@@ -37,7 +39,7 @@ export default function NutritionPage() {
   };
   
   const handleNewDietRequest = () => {
-    if (!lastCalculatedMacros || !currentDiet) return;
+    if (!lastCalculatedMacros || !currentUser?.currentDiet) return;
 
     const goal = lastCalculatedMacros.goal as keyof typeof sampleWeeklyDiets;
     const dietKey = goal.replace(' ', '-') as keyof typeof sampleWeeklyDiets;
@@ -49,8 +51,8 @@ export default function NutritionPage() {
       do {
         const randomIndex = Math.floor(Math.random() * dietOptions.length);
         newDiet = dietOptions[randomIndex];
-      } while (newDiet.id === currentDiet.id);
-      setCurrentDiet(newDiet);
+      } while (newDiet.id === currentUser.currentDiet.id);
+      updateUser(currentUser.id, { currentDiet: newDiet });
     } else {
       toast({
         title: "No hay más dietas",
@@ -88,7 +90,7 @@ export default function NutritionPage() {
         onMacrosCalculated={handleMacrosCalculated} 
       />
 
-      {currentDiet && getDietOptionsCount() > 1 && (
+      {currentUser.currentDiet && getDietOptionsCount() > 1 && (
         <div className="flex justify-center gap-4 flex-wrap">
           <Button variant="outline" onClick={handleNewDietRequest}>
             Ver Otra Dieta de Ejemplo
@@ -96,9 +98,9 @@ export default function NutritionPage() {
         </div>
       )}
       
-      {currentDiet && (
+      {currentUser.currentDiet && (
         <WeeklyDietGenerator 
-          plan={currentDiet}
+          plan={currentUser.currentDiet}
           isGeneratedByAI={false}
           wheyInfo={currentUser.usesWhey && lastCalculatedMacros?.wheyProtein ? { protein: lastCalculatedMacros.wheyProtein, calories: lastCalculatedMacros.wheyCalories || 0 } : undefined}
         />
