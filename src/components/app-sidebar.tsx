@@ -24,6 +24,7 @@ import {
 import { Button } from './ui/button';
 import { users } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { useEffect, useState } from 'react';
 
 const menuItems = [
   { href: '/dashboard', label: 'Panel', icon: LayoutDashboard },
@@ -35,6 +36,12 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   return (
     <Sidebar>
@@ -66,6 +73,7 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
+      {isClient && (
       <SidebarFooter className="p-4 flex-col gap-4">
         <div className="flex items-center gap-3 w-full group-data-[collapsible=icon]:justify-center">
             <Avatar className="h-10 w-10">
@@ -89,6 +97,7 @@ export function AppSidebar() {
             </Button>
         </div>
       </SidebarFooter>
+      )}
     </Sidebar>
   );
 }
