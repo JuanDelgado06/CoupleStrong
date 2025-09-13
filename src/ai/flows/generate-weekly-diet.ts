@@ -9,13 +9,14 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'zod';
-import type { WeeklyDiet } from '@/types';
+import type {WeeklyDiet} from '@/types';
 
 const MealPlanSchema = z.object({
-    breakfast: z.string().describe('La comida de desayuno para el día.'),
-    lunch: z.string().describe('La comida de almuerzo para el día.'),
-    dinner: z.string().describe('La comida de cena para el día.'),
+  breakfast: z.string().describe('La comida de desayuno para el día.'),
+  lunch: z.string().describe('La comida de almuerzo para el día.'),
+  dinner: z.string().describe('La comida de cena para el día.'),
 });
 
 const WeeklyDietSchema = z.object({
@@ -28,16 +29,20 @@ const WeeklyDietSchema = z.object({
   domingo: MealPlanSchema,
 });
 
-
 const WeeklyDietInputSchema = z.object({
   calories: z.number().describe('Calorías diarias objetivo.'),
   protein: z.number().describe('Proteínas diarias objetivo en gramos.'),
   carbs: z.number().describe('Carbohidratos diarios objetivo en gramos.'),
   fat: z.number().describe('Grasas diarias objetivo en gramos.'),
-  wheyProtein: z.number().optional().describe('Gramos de proteína de suero que el usuario consume al día.'),
-  wheyCalories: z.number().optional().describe('Calorías que el batido de suero le aporta al usuario al día.'),
+  wheyProtein: z
+    .number()
+    .optional()
+    .describe('Gramos de proteína de suero que el usuario consume al día.'),
+  wheyCalories: z
+    .number()
+    .optional()
+    .describe('Calorías que el batido de suero le aporta al usuario al día.'),
 });
-
 
 export type WeeklyDietInput = z.infer<typeof WeeklyDietInputSchema>;
 export type WeeklyDietOutput = WeeklyDiet;
@@ -52,6 +57,7 @@ const dietPrompt = ai.definePrompt({
   name: 'generateWeeklyDietPrompt',
   input: {schema: WeeklyDietInputSchema},
   output: {schema: WeeklyDietSchema},
+  model: googleAI('gemini-1.5-flash-latest'),
   prompt: `Eres un nutricionista experto. Crea un plan de comidas de 7 días, variado y saludable, basado en los siguientes objetivos de macronutrientes.
 
 Proporciona sugerencias de comidas específicas y accionables para el desayuno, el almuerzo y la cena de cada día de la semana en español.
