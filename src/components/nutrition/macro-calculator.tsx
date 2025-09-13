@@ -122,22 +122,31 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     setIsClient(true);
     const savedState = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (savedState) {
-      const { age, weight, height, gender, activityLevel, goal, targetWeight } = JSON.parse(savedState);
-      setAge(age || '30');
-      setWeight(weight || '70');
-      setHeight(height || '175');
-      setGender(gender || 'male');
-      setActivityLevel(activityLevel || 1.55);
-      setGoal(goal || 'maintenance');
-      setTargetWeight(targetWeight || '');
+      try {
+        const { age, weight, height, gender, activityLevel, goal, targetWeight } = JSON.parse(savedState);
+        setAge(age || '30');
+        setWeight(weight || '70');
+        setHeight(height || '175');
+        setGender(gender || 'male');
+        setActivityLevel(activityLevel || 1.55);
+        setGoal(goal || 'maintenance');
+        setTargetWeight(targetWeight || '');
+      } catch (e) {
+        console.error("Failed to parse saved state from local storage", e);
+        localStorage.removeItem(LOCAL_STORAGE_KEY);
+      }
     }
   }, []);
 
   useEffect(() => {
     if (isClient) {
+      // Calculate macros once on initial load with either saved or default state
       calculateAndSetMacros();
     }
-  }, [isClient, age, weight, height, gender, activityLevel, goal, targetWeight, calculateAndSetMacros]);
+    // This effect should only run once on client-side mount, so we have a limited dependency array.
+    // calculateAndSetMacros is in the dependency array to satisfy the linter, but the values it depends on
+    // are only set once before this effect runs.
+  }, [isClient, calculateAndSetMacros]);
 
   if (!isClient) {
     return null;
