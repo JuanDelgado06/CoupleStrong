@@ -57,6 +57,17 @@ const muscleGainWeeklyDiet_noWhey_2: WeeklyDiet = {
   domingo: { breakfast: "Revuelto de 3 huevos enteros y 2 claras con aguacate y una arepa de maíz.", lunch: "Comida familiar (ej. paella, asado).", dinner: "Muslos de pollo al horno (250g) con patatas panaderas." },
 };
 
+const muscleGainWeeklyDiet_noWhey_3: WeeklyDiet = {
+  id: 'mg-nw-3',
+  lunes: { breakfast: "Gachas de avena (100g) con leche, mantequilla de cacahuete y rodajas de plátano.", lunch: "Lomo de cerdo al horno (200g) con arroz integral (150g) y judías verdes.", dinner: "Bacalao a la vizcaína (200g) con patatas cocidas." },
+  martes: { breakfast: "Sándwich de pan integral con 4 huevos revueltos, queso y pavo.", lunch: "Pollo al ajillo (200g) con cuscús (150g) y ensalada.", dinner: "Sopa de lentejas rojas con verduras y un toque de comino." },
+  miércoles: { breakfast: "Yogur griego (200g) con nueces, miel y un puñado de arándanos.", lunch: "Repetir almuerzo del lunes.", dinner: "Pasta carbonara (150g) con guanciale, huevo y queso pecorino." },
+  jueves: { breakfast: "Sándwich de pan integral con 4 huevos revueltos, queso y pavo.", lunch: "Repetir almuerzo del martes.", dinner: "Solomillo de ternera (180g) a la plancha con puré de boniato." },
+  viernes: { breakfast: "Gachas de avena (100g) con leche, mantequilla de cacahuete y plátano.", lunch: "Lomo de cerdo al horno (200g) con arroz integral (150g).", dinner: "Cena libre con amigos." },
+  sábado: { breakfast: "Yogur griego (200g) con nueces y miel.", lunch: "Comida trampa/libre.", dinner: "Bacalao a la vizcaína (200g) con patatas." },
+  domingo: { breakfast: "Sándwich de pan integral con 4 huevos revueltos y queso.", lunch: "Barbacoa o asado familiar.", dinner: "Sopa de lentejas rojas para una cena ligera." },
+};
+
 const fatLossWeeklyDiet_noWhey: WeeklyDiet = {
   id: 'fl-nw-1',
   lunes: { breakfast: "Revoltillo de 3 claras con espinacas. 1 rebanada de pan integral.", lunch: "Pechuga de pollo a la plancha (150g) con ensalada verde grande.", dinner: "Sopa de verduras con trozos de pavo." },
@@ -174,7 +185,7 @@ const maintenanceWeeklyDiet_withWhey_2: WeeklyDiet = {
 export const sampleWeeklyDiets: SampleDiets = {
   'muscle-gain': {
     withWhey: [muscleGainWeeklyDiet_withWhey, muscleGainWeeklyDiet_withWhey_2],
-    withoutWhey: [muscleGainWeeklyDiet_noWhey, muscleGainWeeklyDiet_noWhey_2],
+    withoutWhey: [muscleGainWeeklyDiet_noWhey, muscleGainWeeklyDiet_noWhey_2, muscleGainWeeklyDiet_noWhey_3],
   },
   'fat-loss': {
     withWhey: [fatLossWeeklyDiet_withWhey, fatLossWeeklyDiet_withWhey_2],
