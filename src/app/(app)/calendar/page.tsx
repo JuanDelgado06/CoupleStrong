@@ -3,19 +3,28 @@
 import { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { users, workouts } from '@/lib/data';
+import { workouts } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { isSameDay } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { es } from 'date-fns/locale';
+import { useUser } from '@/context/user-context';
 
 export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const { currentUser, partnerUser } = useUser();
+  const users = [currentUser, partnerUser].filter(Boolean);
 
   const selectedDayWorkouts = date
     ? workouts.filter((workout) => isSameDay(workout.date, date))
     : [];
+
+  if (!currentUser || !partnerUser) {
+    return <div>Cargando calendario...</div>
+  }
+  
+  const allUsers = [currentUser, partnerUser];
 
   return (
     <div className="grid gap-8 md:grid-cols-3">
@@ -36,8 +45,8 @@ export default function CalendarPage() {
                   if (dayWorkouts.length === 0)
                     return <div className="relative h-full w-full">{date.getDate()}</div>;
                   
-                  const user1Workout = dayWorkouts.some(w => w.userId === users[0].id);
-                  const user2Workout = dayWorkouts.some(w => w.userId === users[1].id);
+                  const user1Workout = dayWorkouts.some(w => w.userId === currentUser.id);
+                  const user2Workout = dayWorkouts.some(w => w.userId === partnerUser.id);
 
                   return (
                     <div className="relative h-full w-full">
@@ -64,7 +73,7 @@ export default function CalendarPage() {
           <CardContent className="space-y-4">
             {selectedDayWorkouts.length > 0 ? (
               selectedDayWorkouts.map((workout) => {
-                const user = users.find((u) => u.id === workout.userId);
+                const user = allUsers.find((u) => u?.id === workout.userId);
                 return (
                   <div
                     key={workout.id}
