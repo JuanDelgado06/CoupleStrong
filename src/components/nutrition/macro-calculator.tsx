@@ -57,46 +57,7 @@ type FormState = {
   wheyCalories: string;
 };
 
-export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorProps) {
-  const { updateUser } = useUser();
-  
-  const [formState, setFormState] = useState<FormState>({
-    weight: user.weight || '',
-    height: user.height || '',
-    gender: user.gender || 'male',
-    activityLevel: user.activityLevel || 1.55,
-    goal: user.fitnessGoal || 'maintenance',
-    targetWeight: user.targetWeight || '',
-    usesWhey: user.usesWhey || false,
-    wheyProtein: user.wheyProtein || '',
-    wheyCalories: user.wheyCalories || '',
-  });
-
-  const [macros, setMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
-
-  useEffect(() => {
-    setFormState({
-      weight: user.weight || '',
-      height: user.height || '',
-      gender: user.gender || 'male',
-      activityLevel: user.activityLevel || 1.55,
-      goal: user.fitnessGoal || 'maintenance',
-      targetWeight: user.targetWeight || '',
-      usesWhey: user.usesWhey || false,
-      wheyProtein: user.wheyProtein || '',
-      wheyCalories: user.wheyCalories || '',
-    });
-    setMacros(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
-  }, [user]);
-
-  const handleInputChange = <K extends keyof FormState>(field: K, value: FormState[K]) => {
-    setFormState(prevState => ({
-      ...prevState,
-      [field]: value,
-    }));
-  };
-  
-  const calculateMacros = useCallback((currentState: FormState) => {
+const calculateMacros = (currentState: FormState) => {
     const { weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories } = currentState;
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
@@ -104,8 +65,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     const numTargetWeight = targetWeight ? parseFloat(targetWeight) : undefined;
     
     if (numWeight === 0 || numHeight === 0) {
-      setMacros({ calories: 0, protein: 0, carbs: 0, fat: 0 });
-      return;
+      return { calories: 0, protein: 0, carbs: 0, fat: 0 };
     };
 
     let bmr;
@@ -165,14 +125,55 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       carbs: foodCarbs > 0 ? foodCarbs : 0,
       fat: foodFat,
     };
-    setMacros(newMacros);
+    
     return newMacros;
+  };
 
-  }, []);
 
+export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorProps) {
+  const { updateUser } = useUser();
+  
+  const [formState, setFormState] = useState<FormState>({
+    weight: user.weight || '',
+    height: user.height || '',
+    gender: user.gender || 'male',
+    activityLevel: user.activityLevel || 1.55,
+    goal: user.fitnessGoal || 'maintenance',
+    targetWeight: user.targetWeight || '',
+    usesWhey: user.usesWhey || false,
+    wheyProtein: user.wheyProtein || '',
+    wheyCalories: user.wheyCalories || '',
+  });
+
+  const [macros, setMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
+
+  useEffect(() => {
+    setFormState({
+      weight: user.weight || '',
+      height: user.height || '',
+      gender: user.gender || 'male',
+      activityLevel: user.activityLevel || 1.55,
+      goal: user.fitnessGoal || 'maintenance',
+      targetWeight: user.targetWeight || '',
+      usesWhey: user.usesWhey || false,
+      wheyProtein: user.wheyProtein || '',
+      wheyCalories: user.wheyCalories || '',
+    });
+    setMacros(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
+  }, [user]);
+
+  const handleInputChange = <K extends keyof FormState>(field: K, value: FormState[K]) => {
+    setFormState(prevState => ({
+      ...prevState,
+      [field]: value,
+    }));
+  };
+  
   const handleCalculateAndSave = () => {
     const calculatedMacros = calculateMacros(formState);
     if (!calculatedMacros) return;
+
+    setMacros(calculatedMacros);
     
     const fullMacroResults: MacroResults = {
       ...calculatedMacros,
@@ -197,11 +198,6 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     updateUser(user.id, userDataToUpdate);
     onMacrosCalculated(fullMacroResults);
   }
-  
-  useEffect(() => {
-    calculateMacros(formState);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formState]);
 
   const chartData = [
     { name: 'protein', value: macros.protein * 4, grams: macros.protein, unit: 'g', fill: "var(--color-protein)" },
