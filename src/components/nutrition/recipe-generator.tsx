@@ -35,6 +35,7 @@ const RecipeSchema = z.object({
   instructions: z.string().describe('The instructions for preparing the recipe.'),
   'macronutrient breakdown': z.string().describe('The macronutrient breakdown of the recipe')
 });
+type Recipe = z.infer<typeof RecipeSchema>;
 
 export function RecipeGenerator() {
   const [form, setForm] = useState<RecipeSuggestionsInput>({
@@ -47,7 +48,7 @@ export function RecipeGenerator() {
     excludedIngredients: 'nueces',
     substituteIngredients: 'lácteos:leche de avena',
   });
-  const [generatedRecipes, setGeneratedRecipes] = useState<RecipeSuggestionsOutput | null>(null);
+  const [generatedRecipes, setGeneratedRecipes] = useState<Recipe[] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const { toast } = useToast();
@@ -57,7 +58,20 @@ export function RecipeGenerator() {
     setGeneratedRecipes(null);
     try {
       const result = await generateRecipeSuggestions(form);
-      setGeneratedRecipes(result);
+      if (result && result.recipeSuggestions) {
+        // Validate and filter recipes strictly before setting the state
+        const validRecipes = result.recipeSuggestions
+          .filter(Boolean) // Remove any null/undefined entries
+          .map(recipe => {
+            const parsed = RecipeSchema.safeParse(recipe);
+            return parsed.success ? parsed.data : null;
+          })
+          .filter(Boolean) as Recipe[]; // Filter out unsuccessful parses and assert type
+
+        setGeneratedRecipes(validRecipes);
+      } else {
+        setGeneratedRecipes([]);
+      }
     } catch (error) {
       console.error('Failed to generate recipes:', error);
       toast({
@@ -160,42 +174,36 @@ export function RecipeGenerator() {
         </Card>
       )}
 
-      {generatedRecipes && generatedRecipes.recipeSuggestions && generatedRecipes.recipeSuggestions.length > 0 && (
+      {generatedRecipes && generatedRecipes.length > 0 && (
         <Card className="mt-6">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Sugerencias de Recetas</CardTitle>
           </CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
-              {generatedRecipes.recipeSuggestions.map((recipe, index) => {
-                  const parsedRecipe = RecipeSchema.safeParse(recipe);
-                  if (!parsedRecipe.success) return null;
-                  const { data } = parsedRecipe;
-
-                  return (
-                    <AccordionItem value={`item-${index}`} key={index}>
-                      <AccordionTrigger className="font-headline text-lg">
-                        {data.name}
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
-                            <div>
-                                <h4>Ingredientes</h4>
-                                <p className="whitespace-pre-wrap">{data.ingredients}</p>
-                            </div>
-                            <div>
-                                <h4>Instrucciones</h4>
-                                <p className="whitespace-pre-wrap">{data.instructions}</p>
-                            </div>
-                            <div>
-                                <h4>Macros</h4>
-                                <p className="whitespace-pre-wrap">{data['macronutrient breakdown']}</p>
-                            </div>
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  );
-              })}
+              {generatedRecipes.map((recipe, index) => (
+                  <AccordionItem value={`item-${index}`} key={index}>
+                    <AccordionTrigger className="font-headline text-lg">
+                      {recipe.name}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
+                          <div>
+                              <h4>Ingredientes</h4>
+                              <p className="whitespace-pre-wrap">{recipe.ingredients}</p>
+                          </div>
+                          <div>
+                              <h4>Instrucciones</h4>
+                              <p className="whitespace-pre-wrap">{recipe.instructions}</p>
+                          </div>
+                          <div>
+                              <h4>Macros</h4>
+                              <p className="whitespace-pre-wrap">{recipe['macronutrient breakdown']}</p>
+                          </div>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
             </Accordion>
           </CardContent>
         </Card>
