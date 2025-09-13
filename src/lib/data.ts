@@ -90,6 +90,17 @@ const fatLossWeeklyDiet_noWhey_2: WeeklyDiet = {
   domingo: { breakfast: "Batido verde con espinacas, manzana y jengibre.", lunch: "Paella de marisco (porción controlada).", dinner: "Caldo de verduras depurativo." },
 };
 
+const fatLossWeeklyDiet_noWhey_3: WeeklyDiet = {
+  id: 'fl-nw-3',
+  lunes: { breakfast: "Kéfir natural con semillas de lino y frambuesas.", lunch: "Ensalada de quinoa con aguacate, tomate y pollo desmenuzado (120g).", dinner: "Calabacines rellenos de carne picada de pavo y verduras." },
+  martes: { breakfast: "Tostada de pan de centeno con hummus y rodajas de pepino.", lunch: "Crema de puerros y calabacín. Segundo: Sepia a la plancha con ajo y perejil.", dinner: "Revuelto de dos huevos con espárragos trigueros y champiñones." },
+  miércoles: { breakfast: "Yogur natural con un puñado de nueces.", lunch: "Alubias blancas con verduras, sin embutidos.", dinner: "Filete de panga al horno con limón y hierbas, acompañado de brócoli al vapor." },
+  jueves: { breakfast: "Batido de frutos rojos con bebida de almendras sin azúcar.", lunch: "Pechuga de pollo al curry (con leche de coco light) y espinacas.", dinner: "Sopa juliana y un huevo duro." },
+  viernes: { breakfast: "Kéfir natural con semillas de lino y frambuesas.", lunch: "Ensalada de lentejas pardinas con zanahoria, pimiento y cebolleta.", dinner: "Brochetas de pavo y verduras (pimiento, cebolla, calabacín)." },
+  sábado: { breakfast: "Tostada de pan de centeno con hummus y rodajas de pepino.", lunch: "Comida social (elegir opción a la plancha o ensalada).", dinner: "Cena ligera: Gazpacho y una porción de queso fresco." },
+  domingo: { breakfast: "Yogur natural con un puñado de nueces.", lunch: "Pollo asado (muslo, sin piel) con ensalada verde.", dinner: "Caldo depurativo de verduras." },
+};
+
 const maintenanceWeeklyDiet_noWhey: WeeklyDiet = {
   id: 'm-nw-1',
   lunes: { breakfast: "Avena (50g) con leche, plátano y almendras.", lunch: "Garbanzos cocidos (150g) con espinacas y huevo duro.", dinner: "Pechuga de pavo (150g) con batata asada y ensalada." },
@@ -112,6 +123,18 @@ const maintenanceWeeklyDiet_noWhey_2: WeeklyDiet = {
   domingo: { breakfast: "Avena cocida (40g) con leche, canela y manzana en trozos.", lunch: "Comida familiar (ej. cocido, paella).", dinner: "Caldo de pollo casero con fideos y pollo desmenuzado." },
 };
 
+const maintenanceWeeklyDiet_noWhey_3: WeeklyDiet = {
+  id: 'm-nw-3',
+  lunes: { breakfast: "Tortilla de dos huevos con queso fresco y una tostada integral.", lunch: "Guiso de ternera con patatas y zanahorias.", dinner: "Ensalada de cuscús con verduras asadas y garbanzos." },
+  martes: { breakfast: "Batido de yogur, espinacas, mango y jengibre.", lunch: "Macarrones integrales con boloñesa de lentejas rojas.", dinner: "Dorada a la sal con ensalada de tomate." },
+  miércoles: { breakfast: "Pan de centeno con requesón, miel y nueces.", lunch: "Judías verdes salteadas con jamón y patata cocida.", dinner: "Muslos de pollo al horno con hierbas provenzales y boniato." },
+  jueves: { breakfast: "Tortilla de dos huevos con queso fresco y una tostada integral.", lunch: "Paella de verduras (porción moderada).", dinner: "Crema de champiñones y picatostes." },
+  viernes: { breakfast: "Batido de yogur, espinacas, mango y jengibre.", lunch: "Lentejas a la riojana (versión ligera, con chorizo de pavo).", dinner: "Tacos de pescado con col lombarda, aguacate y salsa de yogur." },
+  sábado: { breakfast: "Pan de centeno con requesón, miel y nueces.", lunch: "Comida social libre.", dinner: "Cena social libre." },
+  domingo: { breakfast: "Chocolate con churros (ocasional).", lunch: "Comida familiar (asado o similar).", dinner: "Sándwich vegetal con pan integral." },
+};
+
+
 // --- DIETAS CON SUPLEMENTOS ---
 const muscleGainWeeklyDiet_withWhey: WeeklyDiet = {
   id: 'mg-w-1',
@@ -133,6 +156,17 @@ const muscleGainWeeklyDiet_withWhey_2: WeeklyDiet = {
   viernes: { breakfast: "Avena (80g) con leche y un cazo de proteína en polvo.", lunch: "Arroz basmati (150g) con magro de cerdo.", dinner: "Cena libre. Merienda: yogur griego." },
   sábado: { breakfast: "Tortitas de avena con plátano y sirope.", lunch: "Comida trampa.", dinner: "Salmón a la plancha (200g) con puré de patata. Post-entreno: Batido de proteína." },
   domingo: { breakfast: "Revuelto de 4 huevos con jamón y tostadas.", lunch: "Asado familiar.", dinner: "Lo que sobró del almuerzo." },
+};
+
+const muscleGainWeeklyDiet_withWhey_3: WeeklyDiet = {
+  id: 'mg-w-3',
+  lunes: { breakfast: "Pan integral (2 rebanadas) con revuelto de 4 claras y 1 yema.", lunch: "Solomillo de cerdo (200g) con cuscús (120g).", dinner: "Pescado azul (200g) al horno con boniato. Post-entreno: Batido de proteína." },
+  martes: { breakfast: "Tazón de yogur griego (250g) con avena (50g) y miel.", lunch: "Pechuga de pavo (200g) con arroz integral (120g).", dinner: "Lentejas con verduras y taquitos de pavo. Post-entreno: Batido de proteína." },
+  miércoles: { breakfast: "Panqueques de avena y plátano (2 unidades).", lunch: "Repetir almuerzo Lunes.", dinner: "Ternera guisada (200g) con patatas. Post-entreno: Batido de proteína." },
+  jueves: { breakfast: "Tazón de yogur griego (250g) con avena (50g) y miel.", lunch: "Repetir almuerzo Martes.", dinner: "Pasta (120g) con salmón y salsa de eneldo. Post-entreno: Batido de proteína." },
+  viernes: { breakfast: "Pan integral (2 rebanadas) con revuelto de 4 claras y 1 yema.", lunch: "Solomillo de cerdo (200g) con cuscús (120g).", dinner: "Cena libre. Post-entreno: Batido de proteína." },
+  sábado: { breakfast: "Panqueques de avena y plátano (2 unidades).", lunch: "Comida trampa/libre.", dinner: "Pescado azul (200g) al horno con boniato." },
+  domingo: { breakfast: "Tazón de yogur griego (250g) con avena (50g) y miel.", lunch: "Comida familiar (paella, etc).", dinner: "Lentejas con verduras y taquitos de pavo." },
 };
 
 
@@ -158,6 +192,17 @@ const fatLossWeeklyDiet_withWhey_2: WeeklyDiet = {
   domingo: { breakfast: "Batido de proteína con agua y una pieza de fruta.", lunch: "Comida familiar, eligiendo la opción más saludable.", dinner: "Consomé o caldo." },
 };
 
+const fatLossWeeklyDiet_withWhey_3: WeeklyDiet = {
+  id: 'fl-w-3',
+  lunes: { breakfast: "Tortilla de 3 claras y espinacas.", lunch: "Ensalada completa con 100g de pollo a la plancha.", dinner: "Pescado blanco (150g) al horno con judías verdes. Merienda: Batido de proteína." },
+  martes: { breakfast: "Yogur natural 0% con frutos rojos.", lunch: "Lentejas vegetales (plato pequeño).", dinner: "Revuelto de tofu (150g) con champiñones. Merienda: Batido de proteína." },
+  miércoles: { breakfast: "Tortilla de 3 claras y espinacas.", lunch: "Crema de verduras y filete de pavo (120g).", dinner: "Salmón a la plancha (120g) con ensalada. Merienda: Batido de proteína." },
+  jueves: { breakfast: "Yogur natural 0% con frutos rojos.", lunch: "Wok de pollo y verduras con muy poco aceite.", dinner: "Ensalada de garbanzos (80g) con pimiento y atún al natural. Merienda: Batido de proteína." },
+  viernes: { breakfast: "Tortilla de 3 claras y espinacas.", lunch: "Ensalada completa con 100g de gambas cocidas.", dinner: "Hamburguesa de pavo casera sin pan. Merienda: Batido de proteína." },
+  sábado: { breakfast: "Yogur natural 0% con frutos rojos.", lunch: "Comida libre controlada.", dinner: "Brochetas de pollo y pimiento." },
+  domingo: { breakfast: "Tortilla de 3 claras y espinacas.", lunch: "Pollo asado sin piel con ensalada.", dinner: "Caldo de verduras con pollo desmenuzado." },
+};
+
 
 const maintenanceWeeklyDiet_withWhey: WeeklyDiet = {
   id: 'm-w-1',
@@ -181,18 +226,29 @@ const maintenanceWeeklyDiet_withWhey_2: WeeklyDiet = {
   domingo: { breakfast: "Revuelto de 2 huevos con tostada integral.", lunch: "Comida familiar.", dinner: "Sopa de pollo y fideos." },
 };
 
+const maintenanceWeeklyDiet_withWhey_3: WeeklyDiet = {
+  id: 'm-w-3',
+  lunes: { breakfast: "Avena (50g) cocida con leche y canela.", lunch: "Pechuga de pollo (150g) a la plancha con arroz integral y ensalada.", dinner: "Salmón (150g) al horno con espárragos trigueros. Post-entreno: Batido de proteína." },
+  martes: { breakfast: "Tostadas integrales con tomate y jamón.", lunch: "Lentejas guisadas con verduras.", dinner: "Tortilla de 3 huevos con atún y pimientos." },
+  miércoles: { breakfast: "Yogur griego con un puñado de almendras y miel.", lunch: "Solomillo de cerdo (150g) a la plancha con puré de manzana.", dinner: "Wok de verduras con gambas y fideos de arroz. Post-entreno: Batido de proteína." },
+  jueves: { breakfast: "Avena (50g) cocida con leche y canela.", lunch: "Quinoa con pollo desmenuzado, aguacate y tomate.", dinner: "Merluza en salsa verde con guisantes." },
+  viernes: { breakfast: "Tostadas integrales con tomate y jamón.", lunch: "Ternera guisada con patatas.", dinner: "Cena libre. Post-entreno: Batido de proteína." },
+  sábado: { breakfast: "Yogur griego con un puñado de almendras y miel.", lunch: "Comida social (pizza, hamburguesa, etc.).", dinner: "Ensalada de pasta fría con atún, maíz y aceitunas." },
+  domingo: { breakfast: "Avena (50g) cocida con leche y canela.", lunch: "Paella o comida familiar.", dinner: "Crema de calabacín y un yogur." },
+};
+
 
 export const sampleWeeklyDiets: SampleDiets = {
   'muscle-gain': {
-    withWhey: [muscleGainWeeklyDiet_withWhey, muscleGainWeeklyDiet_withWhey_2],
+    withWhey: [muscleGainWeeklyDiet_withWhey, muscleGainWeeklyDiet_withWhey_2, muscleGainWeeklyDiet_withWhey_3],
     withoutWhey: [muscleGainWeeklyDiet_noWhey, muscleGainWeeklyDiet_noWhey_2, muscleGainWeeklyDiet_noWhey_3],
   },
   'fat-loss': {
-    withWhey: [fatLossWeeklyDiet_withWhey, fatLossWeeklyDiet_withWhey_2],
-    withoutWhey: [fatLossWeeklyDiet_noWhey, fatLossWeeklyDiet_noWhey_2],
+    withWhey: [fatLossWeeklyDiet_withWhey, fatLossWeeklyDiet_withWhey_2, fatLossWeeklyDiet_withWhey_3],
+    withoutWhey: [fatLossWeeklyDiet_noWhey, fatLossWeeklyDiet_noWhey_2, fatLossWeeklyDiet_noWhey_3],
   },
   'maintenance': {
-    withWhey: [maintenanceWeeklyDiet_withWhey, maintenanceWeeklyDiet_withWhey_2],
-    withoutWhey: [maintenanceWeeklyDiet_noWhey, maintenanceWeeklyDiet_noWhey_2],
+    withWhey: [maintenanceWeeklyDiet_withWhey, maintenanceWeeklyDiet_withWhey_2, maintenanceWeeklyDiet_withWhey_3],
+    withoutWhey: [maintenanceWeeklyDiet_noWhey, maintenanceWeeklyDiet_noWhey_2, maintenanceWeeklyDiet_noWhey_3],
   },
 };
