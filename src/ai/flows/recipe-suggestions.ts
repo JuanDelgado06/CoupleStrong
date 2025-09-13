@@ -67,6 +67,10 @@ const recipeSuggestionsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
+    
+    // DEBUG: Log the raw output from the AI
+    console.log('Respuesta cruda de la IA:', JSON.stringify(output, null, 2));
+
     if (!output?.recipeSuggestions) {
       return { recipeSuggestions: [] };
     }
