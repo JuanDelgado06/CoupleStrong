@@ -33,16 +33,6 @@ export type MealPlan = {
   dinner: string;
 }
 
-export type WeeklyDiet = {
-  lunes: MealPlan;
-  martes: MealPlan;
-  miércoles: MealPlan;
-  jueves: MealPlan;
-  viernes: MealPlan;
-  sábado: MealPlan;
-  domingo: MealPlan;
-};
-
 export type WeeklyDietInput = {
   calories: number;
   protein: number;
