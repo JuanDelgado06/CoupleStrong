@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from '../ui/button';
 import {
   ChartConfig,
@@ -53,34 +53,26 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   const [goal, setGoal] = useState('maintenance');
   const [targetWeight, setTargetWeight] = useState<string>('');
 
-  const [macros, setMacros] = useState({ calories: 2200, protein: 165, carbs: 220, fat: 73 });
+  const [macros, setMacros] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
   
-  const calculateAndSetMacros = (
-    currentWeight: string,
-    currentHeight: string,
-    currentAge: string,
-    currentGender: string,
-    currentActivityLevel: number,
-    currentGoal: string,
-    currentTargetWeight?: string
-  ) => {
-    const numWeight = parseFloat(currentWeight) || 0;
-    const numHeight = parseFloat(currentHeight) || 0;
-    const numAge = parseInt(currentAge) || 0;
-    const numTargetWeight = currentTargetWeight ? parseFloat(currentTargetWeight) : undefined;
+  const calculateAndSetMacros = useCallback(() => {
+    const numWeight = parseFloat(weight) || 0;
+    const numHeight = parseFloat(height) || 0;
+    const numAge = parseInt(age) || 0;
+    const numTargetWeight = targetWeight ? parseFloat(targetWeight) : undefined;
     
     if (numWeight === 0 || numHeight === 0 || numAge === 0) return;
 
     let bmr;
-    if (currentGender === 'male') {
+    if (gender === 'male') {
       bmr = 88.362 + (13.397 * numWeight) + (4.799 * numHeight) - (5.677 * numAge);
     } else {
       bmr = 447.593 + (9.247 * numWeight) + (3.098 * numHeight) - (4.330 * numAge);
     }
 
-    let tdee = bmr * currentActivityLevel;
+    let tdee = bmr * activityLevel;
 
-    switch (currentGoal) {
+    switch (goal) {
       case 'fat-loss':
         if (numTargetWeight && numTargetWeight < numWeight) {
           const deficit = Math.min(300 + (numWeight - numTargetWeight) * 10, 500);
@@ -102,9 +94,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     }
     
     let proteinMultiplier = 1.8;
-    if (currentGoal === 'muscle-gain') {
-      proteinMultiplier = 2.2;
-    } else if (currentGoal === 'fat-loss') {
+    if (goal === 'muscle-gain' || goal === 'fat-loss') {
       proteinMultiplier = 2.2;
     }
 
@@ -118,12 +108,10 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const newMacros = { calories, protein, carbs, fat };
     setMacros(newMacros);
     onMacrosCalculated(newMacros);
-
-    return newMacros;
-  };
+  }, [age, weight, height, gender, activityLevel, goal, targetWeight, onMacrosCalculated]);
 
   const handleCalculateClick = () => {
-    calculateAndSetMacros(weight, height, age, gender, activityLevel, goal, targetWeight);
+    calculateAndSetMacros();
     if (isClient) {
       const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
@@ -147,10 +135,9 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
   useEffect(() => {
     if (isClient) {
-      calculateAndSetMacros(weight, height, age, gender, activityLevel, goal, targetWeight);
+      calculateAndSetMacros();
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isClient]);
+  }, [isClient, age, weight, height, gender, activityLevel, goal, targetWeight, calculateAndSetMacros]);
 
   if (!isClient) {
     return null;
@@ -240,7 +227,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
             <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
                  <PieChart>
                     <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-                    <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={90}>
+                    <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={90} strokeWidth={2}>
                          {chartData.map((entry) => (
                             <Cell key={`cell-${entry.name}`} fill={entry.fill} />
                         ))}
