@@ -100,7 +100,7 @@ export default function NutritionPage() {
         <WeeklyDietGenerator 
           plan={currentDiet}
           isGeneratedByAI={false}
-          wheyInfo={lastCalculatedMacros && lastCalculatedMacros.wheyProtein ? { protein: lastCalculatedMacros.wheyProtein, calories: lastCalculatedMacros.wheyCalories || 0 } : undefined}
+          wheyInfo={currentUser.usesWhey && lastCalculatedMacros?.wheyProtein ? { protein: lastCalculatedMacros.wheyProtein, calories: lastCalculatedMacros.wheyCalories || 0 } : undefined}
         />
       )}
       
