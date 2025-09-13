@@ -23,15 +23,15 @@ const RecipeSuggestionsInputSchema = z.object({
 });
 export type RecipeSuggestionsInput = z.infer<typeof RecipeSuggestionsInputSchema>;
 
+const RecipeSchema = z.object({
+  name: z.string().describe('The name of the recipe.'),
+  ingredients: z.string().describe('The full list of ingredients for the recipe.'),
+  instructions: z.string().describe('The instructions for preparing the recipe.'),
+  'macronutrient breakdown': z.string().describe('The macronutrient breakdown of the recipe')
+});
+
 const RecipeSuggestionsOutputSchema = z.object({
-  recipeSuggestions: z.array(
-    z.object({
-      name: z.string().describe('The name of the recipe.'),
-      ingredients: z.string().describe('The full list of ingredients for the recipe.'),
-      instructions: z.string().describe('The instructions for preparing the recipe.'),
-      'macronutrient breakdown': z.string().describe('The macronutrient breakdown of the recipe')
-    })
-  ).describe('A list of recipe suggestions that meet the specified criteria.')
+  recipeSuggestions: z.array(RecipeSchema).describe('A list of recipe suggestions that meet the specified criteria.')
 });
 export type RecipeSuggestionsOutput = z.infer<typeof RecipeSuggestionsOutputSchema>;
 
@@ -67,6 +67,19 @@ const recipeSuggestionsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output?.recipeSuggestions) {
+      return { recipeSuggestions: [] };
+    }
+
+    // Safely parse each suggestion to ensure it conforms to the schema.
+    const validSuggestions = output.recipeSuggestions.reduce((acc: z.infer<typeof RecipeSchema>[], recipe) => {
+      const parsed = RecipeSchema.safeParse(recipe);
+      if (parsed.success) {
+        acc.push(parsed.data);
+      }
+      return acc;
+    }, []);
+
+    return { recipeSuggestions: validSuggestions };
   }
 );

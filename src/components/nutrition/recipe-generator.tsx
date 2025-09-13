@@ -50,7 +50,6 @@ export function RecipeGenerator() {
     try {
       const result = await generateRecipeSuggestions(form);
       setGeneratedRecipes(result);
-      setIsOpen(false);
     } catch (error) {
       console.error('Failed to generate recipes:', error);
       toast({
@@ -60,6 +59,7 @@ export function RecipeGenerator() {
       });
     } finally {
       setIsLoading(false);
+      setIsOpen(false);
     }
   };
 
@@ -152,7 +152,7 @@ export function RecipeGenerator() {
         </Card>
       )}
 
-      {generatedRecipes && generatedRecipes.recipeSuggestions && (
+      {generatedRecipes && generatedRecipes.recipeSuggestions && generatedRecipes.recipeSuggestions.length > 0 && (
         <Card className="mt-6">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Sugerencias de Recetas</CardTitle>
@@ -160,29 +160,27 @@ export function RecipeGenerator() {
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
               {generatedRecipes.recipeSuggestions.map((recipe, index) => (
-                recipe && (
-                  <AccordionItem value={`item-${index}`} key={index}>
-                    <AccordionTrigger className="font-headline text-lg">
-                      {recipe?.name || 'Receta Sugerida'}
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
-                          <div>
-                              <h4>Ingredientes</h4>
-                              <p className="whitespace-pre-wrap">{recipe?.ingredients || 'No disponible'}</p>
-                          </div>
-                          <div>
-                              <h4>Instrucciones</h4>
-                              <p className="whitespace-pre-wrap">{recipe?.instructions || 'No disponible'}</p>
-                          </div>
-                          <div>
-                              <h4>Macros</h4>
-                              <p className="whitespace-pre-wrap">{recipe?.['macronutrient breakdown'] || 'No disponible'}</p>
-                          </div>
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                )
+                <AccordionItem value={`item-${index}`} key={index}>
+                  <AccordionTrigger className="font-headline text-lg">
+                    {recipe.name}
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
+                        <div>
+                            <h4>Ingredientes</h4>
+                            <p className="whitespace-pre-wrap">{recipe.ingredients}</p>
+                        </div>
+                        <div>
+                            <h4>Instrucciones</h4>
+                            <p className="whitespace-pre-wrap">{recipe.instructions}</p>
+                        </div>
+                        <div>
+                            <h4>Macros</h4>
+                            <p className="whitespace-pre-wrap">{recipe['macronutrient breakdown']}</p>
+                        </div>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
             </Accordion>
           </CardContent>
