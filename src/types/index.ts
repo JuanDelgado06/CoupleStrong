@@ -66,3 +66,10 @@ export type SampleDiets = {
   'fat-loss': DietCollection;
   'maintenance': DietCollection;
 };
+
+export type Exercise = {
+  id: string;
+  name: string;
+  group: 'Pecho' | 'Espalda' | 'Piernas' | 'Hombros y Brazos';
+  description: string;
+};

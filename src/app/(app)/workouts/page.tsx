@@ -1,12 +1,14 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { WorkoutPlanGenerator } from '@/components/workouts/workout-plan-generator';
-import { users, workouts } from '@/lib/data';
-import { Dumbbell } from 'lucide-react';
+import { users, workouts, exercises } from '@/lib/data';
+import { Dumbbell, Target } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function WorkoutsPage() {
   const upcomingWorkouts = workouts.filter(w => w.date >= new Date() && !w.completed);
+  const exerciseGroups = [...new Set(exercises.map(e => e.group))];
   
   return (
     <div className="space-y-8">
@@ -50,6 +52,40 @@ export default function WorkoutsPage() {
           ))}
         </CardContent>
       </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Biblioteca de Ejercicios</CardTitle>
+          <CardDescription>Explora diferentes ejercicios para construir tus rutinas.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Tabs defaultValue={exerciseGroups[0]} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
+              {exerciseGroups.map(group => (
+                <TabsTrigger key={group} value={group}>{group}</TabsTrigger>
+              ))}
+            </TabsList>
+            {exerciseGroups.map(group => (
+              <TabsContent key={group} value={group}>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-4">
+                  {exercises.filter(e => e.group === group).map(exercise => (
+                    <div key={exercise.id} className="p-4 border rounded-lg flex items-start gap-4">
+                       <div className="bg-muted rounded-md p-2 text-muted-foreground mt-1">
+                        <Target className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="font-semibold">{exercise.name}</p>
+                        <p className="text-sm text-muted-foreground">{exercise.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </TabsContent>
+            ))}
+          </Tabs>
+        </CardContent>
+      </Card>
+
     </div>
   );
 }
