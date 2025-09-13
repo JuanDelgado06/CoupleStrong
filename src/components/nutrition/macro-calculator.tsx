@@ -48,12 +48,12 @@ type MacroCalculatorProps = {
 export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorProps) {
   const { updateUser } = useUser();
   const LOCAL_STORAGE_KEY = `macroCalculatorState_${user.id}`;
-  const [isClient, setIsClient] = useState(false);
-  const [weight, setWeight] = useState<string>('70');
-  const [height, setHeight] = useState<string>('175');
+  
+  const [weight, setWeight] = useState<string>(user.macros?.calories > 0 ? '' : '70');
+  const [height, setHeight] = useState<string>(user.macros?.calories > 0 ? '' : '175');
   const [gender, setGender] = useState('male');
   const [activityLevel, setActivityLevel] = useState(1.55);
-  const [goal, setGoal] = useState('maintenance');
+  const [goal, setGoal] = useState(user.fitnessGoal || 'maintenance');
   const [targetWeight, setTargetWeight] = useState<string>('');
   const [usesWhey, setUsesWhey] = useState(false);
   const [wheyProtein, setWheyProtein] = useState<string>('');
@@ -62,13 +62,16 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
 
   const [macros, setMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
   
-  const calculateAndSetMacros = useCallback(() => {
+  const calculateMacros = useCallback(() => {
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
     const numAge = 30; // Default age
     const numTargetWeight = targetWeight ? parseFloat(targetWeight) : undefined;
     
-    if (numWeight === 0 || numHeight === 0) return;
+    if (numWeight === 0 || numHeight === 0) {
+      setMacros({ calories: 0, protein: 0, carbs: 0, fat: 0 });
+      return;
+    };
 
     let bmr;
     if (gender === 'male') {
@@ -80,7 +83,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     let tdee = bmr * activityLevel;
 
     switch (goal) {
-      case 'fat-loss':
+      case 'fat loss':
         if (numTargetWeight && numTargetWeight < numWeight) {
           const deficit = Math.min(300 + (numWeight - numTargetWeight) * 10, 500);
           tdee -= deficit;
@@ -88,7 +91,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
           tdee -= 500;
         }
         break;
-      case 'muscle-gain':
+      case 'muscle gain':
         if (numTargetWeight && numTargetWeight > numWeight) {
           const surplus = Math.min(300 + (numTargetWeight - numWeight) * 10, 500);
           tdee += surplus;
@@ -101,7 +104,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     }
     
     let proteinMultiplier = 1.8;
-    if (goal === 'muscle-gain' || goal === 'fat-loss') {
+    if (goal === 'muscle gain' || goal === 'fat loss') {
       proteinMultiplier = 2.2;
     }
 
@@ -129,28 +132,25 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     };
     setMacros(newMacros);
 
+  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
+
+
+  const handleCalculateAndSave = () => {
     const fullMacroResults: MacroResults = {
-      ...newMacros,
+      ...macros,
       goal,
-      wheyProtein: numWheyProtein > 0 ? numWheyProtein : undefined,
-      wheyCalories: numWheyCalories > 0 ? numWheyCalories : undefined,
+      wheyProtein: usesWhey ? parseFloat(wheyProtein) || 0 : undefined,
+      wheyCalories: usesWhey ? parseFloat(wheyCalories) || 0 : undefined,
     };
-
-    updateUser(user.id, { macros: newMacros });
+    
+    updateUser(user.id, { macros });
     onMacrosCalculated(fullMacroResults);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories, user.id, updateUser]);
-
-  const handleCalculateClick = () => {
-    calculateAndSetMacros();
-    if (isClient) {
-      const stateToSave = { weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories };
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
-    }
+    
+    const stateToSave = { weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories };
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
   }
   
   useEffect(() => {
-    setIsClient(true);
     const savedState = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (savedState) {
       try {
@@ -172,17 +172,10 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
   }, [LOCAL_STORAGE_KEY]);
 
   useEffect(() => {
-    if (isClient) {
-      calculateAndSetMacros();
-    }
-  // We only want this to run once on mount after client check
+    calculateMacros();
+  // We only want this to run when these specific values change.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isClient, LOCAL_STORAGE_KEY]);
-
-
-  if (!isClient) {
-    return null;
-  }
+  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
 
   const chartData = [
     { name: 'protein', value: macros.protein * 4, grams: macros.protein, unit: 'g', fill: "var(--color-protein)" },
@@ -238,13 +231,13 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
                 <Select value={goal} onValueChange={setGoal}>
                     <SelectTrigger id="goal"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="fat-loss">Perder Grasa</SelectItem>
+                        <SelectItem value="fat loss">Perder Grasa</SelectItem>
                         <SelectItem value="maintenance">Mantenimiento</SelectItem>
-                        <SelectItem value="muscle-gain">Ganar Músculo</SelectItem>
+                        <SelectItem value="muscle gain">Ganar Músculo</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
-             {(goal === 'muscle-gain' || goal === 'fat-loss') && (
+             {(goal === 'muscle gain' || goal === 'fat loss') && (
                 <div className="space-y-2">
                   <Label htmlFor="targetWeight">Peso Objetivo (kg)</Label>
                   <Input 
@@ -275,7 +268,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
                 )}
             </div>
 
-            <Button className="w-full" onClick={handleCalculateClick}>Calcular y Guardar Macros</Button>
+            <Button className="w-full" onClick={handleCalculateAndSave}>Calcular y Guardar Macros</Button>
         </div>
         <div className="flex flex-col items-center justify-center rounded-xl bg-muted/30 p-4">
             <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
@@ -317,5 +310,3 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     </Card>
   );
 }
-
-    
