@@ -21,6 +21,7 @@ import {
   ChartLegend,
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
+import { WeeklyDietInput } from '@/types';
 
 const chartConfig = {
   protein: {
@@ -38,7 +39,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 type MacroCalculatorProps = {
-  onMacrosCalculated: (macros: { calories: number; protein: number; carbs: number; fat: number; }) => void;
+  onMacrosCalculated: (macros: WeeklyDietInput) => void;
 }
 
 const LOCAL_STORAGE_KEY = 'macroCalculatorState';
@@ -55,7 +56,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
   const [macros, setMacros] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
   
-  const calculateMacros = () => {
+  const calculateAndSetMacros = useCallback(() => {
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
     const numAge = parseInt(age) || 0;
@@ -108,10 +109,11 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const newMacros = { calories, protein, carbs, fat };
     setMacros(newMacros);
     onMacrosCalculated(newMacros);
-  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [age, weight, height, gender, activityLevel, goal, targetWeight]);
 
   const handleCalculateClick = () => {
-    calculateMacros();
+    calculateAndSetMacros();
     if (isClient) {
       const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
@@ -140,10 +142,10 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
   useEffect(() => {
     if (isClient) {
-      calculateMacros();
+      calculateAndSetMacros();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isClient]);
+  }, [isClient, calculateAndSetMacros]);
+
 
   if (!isClient) {
     return null;

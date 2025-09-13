@@ -18,7 +18,17 @@ type WeeklyDietGeneratorProps = {
 export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
 
   if (!plan) {
-    return null;
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Generando tu plan...</CardTitle>
+                <CardDescription>La IA está creando el plan de dieta perfecto para ti.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex justify-center items-center p-12">
+                <Loader2 className="h-12 w-12 animate-spin text-primary"/>
+            </CardContent>
+        </Card>
+    );
   }
   
   return (
@@ -37,11 +47,11 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
             </div>
         </CardHeader>
         <CardContent>
-            <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
-            {Object.entries(plan).map(([day, meals], index) => (
-                <AccordionItem value={`item-${index}`} key={index}>
+            <Accordion type="single" collapsible className="w-full" defaultValue="lunes">
+            {Object.entries(plan).map(([day, meals]) => (
+                <AccordionItem value={day} key={day}>
                 <AccordionTrigger className="font-headline text-lg capitalize">
-                    {day}
+                    {day.replace('miercoles', 'miércoles')}
                 </AccordionTrigger>
                 <AccordionContent>
                     <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
