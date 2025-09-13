@@ -45,35 +45,59 @@ type MacroCalculatorProps = {
   onMacrosCalculated: (macros: MacroResults) => void;
 }
 
+type FormState = {
+  weight: string;
+  height: string;
+  gender: 'male' | 'female';
+  activityLevel: number;
+  goal: string;
+  targetWeight: string;
+  usesWhey: boolean;
+  wheyProtein: string;
+  wheyCalories: string;
+};
+
 export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorProps) {
   const { updateUser } = useUser();
   
-  const [weight, setWeight] = useState(user.weight || '');
-  const [height, setHeight] = useState(user.height || '');
-  const [gender, setGender] = useState(user.gender || 'male');
-  const [activityLevel, setActivityLevel] = useState(user.activityLevel || 1.55);
-  const [goal, setGoal] = useState(user.fitnessGoal || 'maintenance');
-  const [targetWeight, setTargetWeight] = useState(user.targetWeight || '');
-  const [usesWhey, setUsesWhey] = useState(user.usesWhey || false);
-  const [wheyProtein, setWheyProtein] = useState(user.wheyProtein || '');
-  const [wheyCalories, setWheyCalories] = useState(user.wheyCalories || '');
+  const [formState, setFormState] = useState<FormState>({
+    weight: user.weight || '',
+    height: user.height || '',
+    gender: user.gender || 'male',
+    activityLevel: user.activityLevel || 1.55,
+    goal: user.fitnessGoal || 'maintenance',
+    targetWeight: user.targetWeight || '',
+    usesWhey: user.usesWhey || false,
+    wheyProtein: user.wheyProtein || '',
+    wheyCalories: user.wheyCalories || '',
+  });
 
   const [macros, setMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
 
   useEffect(() => {
-    setWeight(user.weight || '');
-    setHeight(user.height || '');
-    setGender(user.gender || 'male');
-    setActivityLevel(user.activityLevel || 1.55);
-    setGoal(user.fitnessGoal || 'maintenance');
-    setTargetWeight(user.targetWeight || '');
-    setUsesWhey(user.usesWhey || false);
-    setWheyProtein(user.wheyProtein || '');
-    setWheyCalories(user.wheyCalories || '');
+    setFormState({
+      weight: user.weight || '',
+      height: user.height || '',
+      gender: user.gender || 'male',
+      activityLevel: user.activityLevel || 1.55,
+      goal: user.fitnessGoal || 'maintenance',
+      targetWeight: user.targetWeight || '',
+      usesWhey: user.usesWhey || false,
+      wheyProtein: user.wheyProtein || '',
+      wheyCalories: user.wheyCalories || '',
+    });
     setMacros(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
   }, [user]);
+
+  const handleInputChange = <K extends keyof FormState>(field: K, value: FormState[K]) => {
+    setFormState(prevState => ({
+      ...prevState,
+      [field]: value,
+    }));
+  };
   
-  const calculateMacros = useCallback(() => {
+  const calculateMacros = useCallback((currentState: FormState) => {
+    const { weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories } = currentState;
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
     const numAge = 30; // Default age
@@ -142,29 +166,32 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       fat: foodFat,
     };
     setMacros(newMacros);
+    return newMacros;
 
-  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
-
+  }, []);
 
   const handleCalculateAndSave = () => {
+    const calculatedMacros = calculateMacros(formState);
+    if (!calculatedMacros) return;
+    
     const fullMacroResults: MacroResults = {
-      ...macros,
-      goal,
-      wheyProtein: usesWhey ? parseFloat(wheyProtein) || 0 : undefined,
-      wheyCalories: usesWhey ? parseFloat(wheyCalories) || 0 : undefined,
+      ...calculatedMacros,
+      goal: formState.goal,
+      wheyProtein: formState.usesWhey ? parseFloat(formState.wheyProtein) || 0 : undefined,
+      wheyCalories: formState.usesWhey ? parseFloat(formState.wheyCalories) || 0 : undefined,
     };
     
     const userDataToUpdate: Partial<UserProfile> = {
-      macros,
-      fitnessGoal: goal as UserProfile['fitnessGoal'],
-      weight,
-      height,
-      gender: gender as UserProfile['gender'],
-      activityLevel,
-      targetWeight,
-      usesWhey,
-      wheyProtein,
-      wheyCalories,
+      macros: calculatedMacros,
+      fitnessGoal: formState.goal as UserProfile['fitnessGoal'],
+      weight: formState.weight,
+      height: formState.height,
+      gender: formState.gender as UserProfile['gender'],
+      activityLevel: formState.activityLevel,
+      targetWeight: formState.targetWeight,
+      usesWhey: formState.usesWhey,
+      wheyProtein: formState.wheyProtein,
+      wheyCalories: formState.wheyCalories,
     };
     
     updateUser(user.id, userDataToUpdate);
@@ -172,30 +199,15 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
   }
   
   useEffect(() => {
-    calculateMacros();
-  // We only want this to run when these specific values change.
+    calculateMacros(formState);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
+  }, [formState]);
 
   const chartData = [
     { name: 'protein', value: macros.protein * 4, grams: macros.protein, unit: 'g', fill: "var(--color-protein)" },
     { name: 'carbs', value: macros.carbs * 4, grams: macros.carbs, unit: 'g', fill: "var(--color-carbs)" },
     { name: 'fat', value: macros.fat * 9, grams: macros.fat, unit: 'g', fill: "var(--color-fat)" },
   ];
-
-  const handleInputChange = <K extends keyof UserProfile>(field: K, value: UserProfile[K]) => {
-     switch (field) {
-      case 'weight': setWeight(value as string); break;
-      case 'height': setHeight(value as string); break;
-      case 'gender': setGender(value as 'male' | 'female'); break;
-      case 'activityLevel': setActivityLevel(value as number); break;
-      case 'fitnessGoal': setGoal(value as string); break;
-      case 'targetWeight': setTargetWeight(value as string); break;
-      case 'usesWhey': setUsesWhey(value as boolean); break;
-      case 'wheyProtein': setWheyProtein(value as string); break;
-      case 'wheyCalories': setWheyCalories(value as string); break;
-    }
-  }
 
   return (
     <Card>
@@ -211,15 +223,15 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <Label htmlFor="weight">Peso (kg)</Label>
-                    <Input id="weight" type="number" value={weight} onChange={(e) => handleInputChange('weight', e.target.value)} />
+                    <Input id="weight" type="number" value={formState.weight} onChange={(e) => handleInputChange('weight', e.target.value)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="height">Altura (cm)</Label>
-                    <Input id="height" type="number" value={height} onChange={(e) => handleInputChange('height', e.target.value)} />
+                    <Input id="height" type="number" value={formState.height} onChange={(e) => handleInputChange('height', e.target.value)} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="gender">Género</Label>
-                    <Select value={gender} onValueChange={(v) => handleInputChange('gender', v as UserProfile['gender'])}>
+                    <Select value={formState.gender} onValueChange={(v) => handleInputChange('gender', v as UserProfile['gender'])}>
                         <SelectTrigger id="gender"><SelectValue /></SelectTrigger>
                         <SelectContent>
                             <SelectItem value="male">Masculino</SelectItem>
@@ -230,7 +242,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
             </div>
             <div className="space-y-2">
                 <Label htmlFor="activity">Nivel de Actividad</Label>
-                <Select value={String(activityLevel)} onValueChange={(val) => handleInputChange('activityLevel', parseFloat(val))}>
+                <Select value={String(formState.activityLevel)} onValueChange={(val) => handleInputChange('activityLevel', parseFloat(val))}>
                     <SelectTrigger id="activity"><SelectValue /></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="1.2">Sedentario</SelectItem>
@@ -242,7 +254,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
             </div>
             <div className="space-y-2">
                 <Label htmlFor="goal">Meta</Label>
-                <Select value={goal} onValueChange={(v) => handleInputChange('fitnessGoal', v as UserProfile['fitnessGoal'])}>
+                <Select value={formState.goal} onValueChange={(v) => handleInputChange('goal', v as UserProfile['fitnessGoal'])}>
                     <SelectTrigger id="goal"><SelectValue /></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="fat loss">Perder Grasa</SelectItem>
@@ -251,14 +263,14 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
                     </SelectContent>
                 </Select>
             </div>
-             {(goal === 'muscle gain' || goal === 'fat loss') && (
+             {(formState.goal === 'muscle gain' || formState.goal === 'fat loss') && (
                 <div className="space-y-2">
                   <Label htmlFor="targetWeight">Peso Objetivo (kg)</Label>
                   <Input 
                     id="targetWeight" 
                     type="number" 
                     placeholder="ej: 80"
-                    value={targetWeight} 
+                    value={formState.targetWeight} 
                     onChange={(e) => handleInputChange('targetWeight', e.target.value)} 
                   />
                 </div>
@@ -266,17 +278,17 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
             <div className="space-y-4 rounded-lg border p-4">
                 <div className="flex items-center justify-between">
                     <Label htmlFor="uses-whey" className="font-medium">¿Usas Proteína de Suero?</Label>
-                    <Switch id="uses-whey" checked={usesWhey} onCheckedChange={(c) => handleInputChange('usesWhey', c)} />
+                    <Switch id="uses-whey" checked={formState.usesWhey} onCheckedChange={(c) => handleInputChange('usesWhey', c)} />
                 </div>
-                {usesWhey && (
+                {formState.usesWhey && (
                     <div className="grid grid-cols-2 gap-4 pt-2">
                         <div className="space-y-2">
                             <Label htmlFor="whey-protein">Proteína (g)</Label>
-                            <Input id="whey-protein" type="number" placeholder="ej: 25" value={wheyProtein} onChange={(e) => handleInputChange('wheyProtein', e.target.value)} />
+                            <Input id="whey-protein" type="number" placeholder="ej: 25" value={formState.wheyProtein} onChange={(e) => handleInputChange('wheyProtein', e.target.value)} />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="whey-calories">Calorías</Label>
-                            <Input id="whey-calories" type="number" placeholder="ej: 120" value={wheyCalories} onChange={(e) => handleInputChange('wheyCalories', e.target.value)} />
+                            <Input id="whey-calories" type="number" placeholder="ej: 120" value={formState.wheyCalories} onChange={(e) => handleInputChange('wheyCalories', e.target.value)} />
                         </div>
                     </div>
                 )}
