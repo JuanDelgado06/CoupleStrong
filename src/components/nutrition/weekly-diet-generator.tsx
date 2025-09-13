@@ -7,23 +7,25 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { AlertCircle, Salad } from 'lucide-react';
+import { AlertCircle, Salad, Wand2 } from 'lucide-react';
 import type { WeeklyDiet } from '@/types';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 type WeeklyDietGeneratorProps = {
   plan: WeeklyDiet | null;
   wheyInfo?: { protein: number; calories: number };
+  isGeneratedByAI?: boolean;
 };
 
-export function WeeklyDietGenerator({ plan, wheyInfo }: WeeklyDietGeneratorProps) {
+export function WeeklyDietGenerator({ plan, wheyInfo, isGeneratedByAI = false }: WeeklyDietGeneratorProps) {
   if (!plan) {
     return null;
   }
 
   const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  const days = Object.entries(plan).filter(([key]) => key !== 'id');
+  // Filtramos la propiedad 'id' para que no se muestre como un día más
+  const days = Object.entries(plan).filter(([key]) => key !== 'id' && typeof (plan as any)[key] === 'object');
 
   return (
     <Card>
@@ -31,11 +33,14 @@ export function WeeklyDietGenerator({ plan, wheyInfo }: WeeklyDietGeneratorProps
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <CardTitle className="font-headline text-2xl flex items-center gap-2">
-              <Salad />
-              Ejemplo de Plan de Dieta Semanal
+              {isGeneratedByAI ? <Wand2 /> : <Salad />}
+              {isGeneratedByAI ? 'Tu Plan de Dieta Personalizado' : 'Ejemplo de Plan de Dieta Semanal'}
             </CardTitle>
             <CardDescription>
-              Este es un plan de ejemplo basado en tu meta. ¡Puedes ajustarlo a tus preferencias!
+              {isGeneratedByAI 
+                ? "Este plan ha sido generado por IA específicamente para tus macros."
+                : "Este es un plan de ejemplo basado en tu meta. ¡Puedes ajustarlo a tus preferencias!"
+              }
             </CardDescription>
           </div>
         </div>
@@ -46,7 +51,7 @@ export function WeeklyDietGenerator({ plan, wheyInfo }: WeeklyDietGeneratorProps
             <AlertCircle className="h-4 w-4" />
             <AlertTitle>Nota sobre Suplementos</AlertTitle>
             <AlertDescription>
-              Este plan de dieta ha sido seleccionado porque asume que ya consumes un suplemento que aporta <b>{wheyInfo.protein}g de proteína</b> y <b>{wheyInfo.calories} calorías</b>. Las comidas están ajustadas para complementar tu suplemento.
+              Este plan de dieta {isGeneratedByAI ? 'ha sido ajustado' : 'ha sido seleccionado'} considerando que ya consumes un suplemento que aporta <b>{wheyInfo.protein}g de proteína</b> y <b>{wheyInfo.calories} calorías</b>. Las comidas están ajustadas para complementar tu suplemento.
             </AlertDescription>
           </Alert>
         )}
