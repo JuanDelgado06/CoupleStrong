@@ -135,7 +135,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     wheyCalories: user.wheyCalories || '0',
   });
 
-  const [displayMacros, setDisplayMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
+  const [displayMacros, setDisplayMacros] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
 
   useEffect(() => {
     setFormState({
@@ -149,7 +149,24 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       wheyProtein: user.wheyProtein || '0',
       wheyCalories: user.wheyCalories || '0',
     });
-    setDisplayMacros(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
+
+    // Calculate and set macros for display (food only)
+    const totalMacros = user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 };
+    const numWheyProtein = user.usesWhey ? (parseFloat(user.wheyProtein || '0') || 0) : 0;
+    const numWheyCalories = user.usesWhey ? (parseFloat(user.wheyCalories || '0') || 0) : 0;
+    
+    const foodCalories = totalMacros.calories - numWheyCalories;
+    const foodProtein = totalMacros.protein - numWheyProtein;
+    const foodFat = totalMacros.fat;
+    const foodCarbs = Math.round((foodCalories - (foodProtein * 4) - (foodFat * 9)) / 4);
+
+    setDisplayMacros({
+        calories: foodCalories > 0 ? foodCalories : 0,
+        protein: foodProtein > 0 ? foodProtein : 0,
+        carbs: foodCarbs > 0 ? foodCarbs : 0,
+        fat: foodFat > 0 ? foodFat : 0,
+    });
+
   }, [user]);
 
 
@@ -161,13 +178,13 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
   };
   
   const handleCalculateAndSave = () => {
-    // 1. Calculate TOTAL target macros (without whey subtraction)
+    // 1. Calculate TOTAL target macros based on the current form state
     const totalMacros = calculateMacros(formState);
     if (!totalMacros) return;
     
-    // 2. Prepare data for saving
+    // 2. Prepare data for saving (this includes the TOTAL macros)
     const userDataToUpdate: Partial<UserProfile> = {
-      macros: totalMacros, // Save the TOTAL macros
+      macros: totalMacros,
       fitnessGoal: formState.goal as UserProfile['fitnessGoal'],
       weight: formState.weight,
       height: formState.height,
@@ -179,7 +196,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       wheyCalories: formState.wheyCalories,
     };
     
-    // 3. Update the user profile locally
+    // 3. Update the user profile locally and in localStorage
     updateUser(user.id, userDataToUpdate);
     
     // 4. Prepare data for the diet generator (macros for FOOD ONLY)
