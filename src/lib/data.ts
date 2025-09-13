@@ -7,14 +7,22 @@ export const users: UserProfile[] = [
     name: 'Juan', 
     avatarUrl: 'https://picsum.photos/seed/user1/200/200', 
     fitnessGoal: 'muscle gain',
-    macros: { calories: 2500, protein: 180, carbs: 250, fat: 80 }
+    macros: { calories: 2500, protein: 180, carbs: 250, fat: 80 },
+    weight: "70",
+    height: "175",
+    gender: "male",
+    activityLevel: 1.55,
   },
   { 
     id: 'user-2', 
     name: 'Mi Amorcito', 
     avatarUrl: 'https://picsum.photos/seed/user2/200/200', 
     fitnessGoal: 'fat loss',
-    macros: { calories: 1800, protein: 150, carbs: 150, fat: 60 }
+    macros: { calories: 1800, protein: 150, carbs: 150, fat: 60 },
+    weight: "60",
+    height: "165",
+    gender: "female",
+    activityLevel: 1.375,
   },
 ];
 

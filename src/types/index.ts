@@ -8,7 +8,15 @@ export type UserProfile = {
     protein: number;
     carbs: number;
     fat: number;
-  }
+  };
+  weight?: string;
+  height?: string;
+  gender?: 'male' | 'female';
+  activityLevel?: number;
+  targetWeight?: string;
+  usesWhey?: boolean;
+  wheyProtein?: string;
+  wheyCalories?: string;
 };
 
 export type Workout = {

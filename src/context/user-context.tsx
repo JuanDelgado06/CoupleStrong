@@ -2,64 +2,66 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import type { UserProfile } from '@/types';
+import { db } from '@/lib/firebase';
+import { collection, doc, onSnapshot, updateDoc } from 'firebase/firestore';
 import { users as initialUsers } from '@/lib/data';
-import type { UserProfile, MacroResults } from '@/types';
 
 type UserContextType = {
   currentUser: UserProfile | null;
   partnerUser: UserProfile | null;
   switchUser: (userId: string) => void;
-  updateUser: (userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'> & { macros?: Partial<UserProfile['macros']> }>) => void;
+  updateUser: (userId: string, data: Partial<UserProfile>) => void;
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 const CURRENT_USER_ID_KEY = 'currentUserId';
-const USERS_DATA_KEY = 'usersData';
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [users, setUsers] = useState<UserProfile[]>(() => {
-     try {
-      if (typeof window !== 'undefined') {
-        const savedUsersData = localStorage.getItem(USERS_DATA_KEY);
-        if (savedUsersData) {
-          const savedUsers = JSON.parse(savedUsersData);
-          // Merge saved data with initial data to ensure all fields are present
-          return initialUsers.map(initialUser => {
-            const savedUser = savedUsers.find((u: UserProfile) => u.id === initialUser.id);
-            return { ...initialUser, ...savedUser };
-          });
-        }
-      }
-    } catch (error) {
-      console.error("Failed to load user data from localStorage:", error);
-    }
-    return initialUsers;
-  });
-
+  const [users, setUsers] = useState<UserProfile[]>(initialUsers);
+  const [loading, setLoading] = useState(true);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  
+  useEffect(() => {
+    const usersCollectionRef = collection(db, 'users');
+    const unsubscribe = onSnapshot(usersCollectionRef, (snapshot) => {
+      const usersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as UserProfile));
+      setUsers(usersData.length > 0 ? usersData : initialUsers);
+      setLoading(false);
+    }, (error) => {
+      console.error("Error fetching users from Firestore:", error);
+      setUsers(initialUsers);
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
 
   useEffect(() => {
-    try {
-      if (typeof window !== 'undefined') {
-        const savedUserId = localStorage.getItem(CURRENT_USER_ID_KEY);
-        if (savedUserId && users.some(u => u.id === savedUserId)) {
-          setCurrentUserId(savedUserId);
-        } else {
-          const firstUserId = users[0]?.id;
-          if (firstUserId) {
-            setCurrentUserId(firstUserId);
-            localStorage.setItem(CURRENT_USER_ID_KEY, firstUserId);
-          }
+    if (!loading) {
+        try {
+            if (typeof window !== 'undefined') {
+                const savedUserId = localStorage.getItem(CURRENT_USER_ID_KEY);
+                if (savedUserId && users.some(u => u.id === savedUserId)) {
+                    setCurrentUserId(savedUserId);
+                } else {
+                    const firstUserId = users[0]?.id;
+                    if (firstUserId) {
+                        setCurrentUserId(firstUserId);
+                        localStorage.setItem(CURRENT_USER_ID_KEY, firstUserId);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error("Failed to access localStorage for user ID:", error);
+            if (users.length > 0) {
+                setCurrentUserId(users[0]?.id);
+            }
         }
-      }
-    } catch (error) {
-      console.error("Failed to access localStorage for user ID:", error);
-      if (users.length > 0) {
-        setCurrentUserId(users[0]?.id);
-      }
     }
-  }, [users]);
+  }, [users, loading]);
 
   const switchUser = (userId: string) => {
     setCurrentUserId(userId);
@@ -72,32 +74,24 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const updateUser = useCallback((userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'> & { macros?: Partial<UserProfile['macros']> }>) => {
-    setUsers(prevUsers => {
-      const newUsers = prevUsers.map(u => 
-        u.id === userId 
-        ? { 
-            ...u, 
-            ...data,
-            macros: data.macros ? { ...u.macros, ...data.macros } : u.macros
-          } 
-        : u
-      );
-      try {
-        if (typeof window !== 'undefined') {
-          localStorage.setItem(USERS_DATA_KEY, JSON.stringify(newUsers));
-        }
-      } catch (error) {
-         console.error("Failed to save user data to localStorage:", error);
-      }
-      return newUsers;
-    });
+  const updateUser = useCallback(async (userId: string, data: Partial<UserProfile>) => {
+    if (!userId) return;
+    const userDocRef = doc(db, 'users', userId);
+    try {
+      await updateDoc(userDocRef, data);
+    } catch (error) {
+      console.error("Error updating user in Firestore:", error);
+    }
   }, []);
 
   const currentUser = users.find(u => u.id === currentUserId) || null;
   const partnerUser = users.find(u => u.id !== currentUserId) || null;
   
   const value = { currentUser, partnerUser, switchUser, updateUser };
+
+  if (loading) {
+    return <div>Cargando perfiles...</div>;
+  }
 
   return (
     <UserContext.Provider value={value}>
