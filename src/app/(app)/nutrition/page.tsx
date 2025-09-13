@@ -58,7 +58,6 @@ export default function NutritionPage() {
   const handleShowSampleDiet = () => {
     if (!macros) return;
     
-    // Si ya estamos mostrando una dieta, la ocultamos y reseteamos
     if (showDiet) {
         setShowDiet(false);
         setCurrentDiet(null);
@@ -70,8 +69,11 @@ export default function NutritionPage() {
     const dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
     
     if (dietOptions.length > 0) {
-      const newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
-      setCurrentDiet(newDiet);
+      // Si no hay dieta actual, o la actual es de IA, seleccionamos una nueva de las de ejemplo
+      if (!currentDiet || currentDiet.id.startsWith('ai-')) {
+        const newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
+        setCurrentDiet(newDiet);
+      }
       setShowDiet(true);
     } else {
        toast({
