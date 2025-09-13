@@ -58,15 +58,44 @@ const dietPrompt = ai.definePrompt({
   input: {schema: WeeklyDietInputSchema},
   output: {schema: WeeklyDietSchema},
   model: googleAI('gemini-1.5-flash-latest'),
-  prompt: `Eres un nutricionista experto. Crea un plan de comidas de 7 días, variado y saludable, basado en los siguientes objetivos de macronutrientes.
+  prompt: `Eres un nutricionista experto. Tu tarea es crear un plan de comidas semanal, variado y saludable, basado en los objetivos de macronutrientes del usuario.
 
-Proporciona sugerencias de comidas específicas y accionables para el desayuno, el almuerzo y la cena de cada día de la semana en español.
-Para los componentes principales de cada comida (por ejemplo, pollo, arroz, avena), especifica la cantidad sugerida en gramos (p. ej., 150g de pechuga de pollo, 70g de avena).
-No utilices marcadores de posición como "sobras". Cada comida debe ser única.
-Debes devolver un plan para todos los 7 días de la semana: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Asegúrate de usar las tildes correctamente.
-Asegúrate de que la ingesta diaria total coincida aproximadamente con los objetivos del usuario.
+Sigue estas reglas estrictamente:
+1.  **Estructura del Plan**: Crea un plan para los 7 días de la semana: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Usa las tildes correctamente.
+2.  **Formato de Comida**: Para cada día, proporciona sugerencias específicas para el desayuno, el almuerzo y la cena.
+3.  **Especifica Cantidades**: Para los componentes clave de cada comida (ej. pollo, arroz, avena), especifica la cantidad sugerida en gramos (ej. 150g de pechuga de pollo, 70g de avena).
+4.  **No uses Placeholders**: Cada sugerencia de comida debe ser única. No uses textos como "sobras de la cena anterior".
 
-Objetivos:
+Aquí tienes un ejemplo de un plan de dieta de alta calidad para un usuario en fase de volumen. Úsalo como inspiración para la estructura, variedad y detalle:
+
+### EJEMPLO DE PLAN DE DIETA PARA VOLUMEN
+
+**Parámetros del usuario de ejemplo:**
+*   **Meta**: Subir de 58 kg a 80 kg, priorizando masa muscular.
+*   **Entrenamiento**: Torso-pierna, 4 veces por semana.
+*   **Suplemento**: KING MONSTER (1,000 kcal, 50 g proteína, 180 g CH por porción).
+*   **Calorías Objetivo**: ~3,200–3,500 kcal/día.
+*   **Proteína Objetivo**: ~130 g/día.
+
+**Estructura Diaria Sugerida (ejemplo con ~3,400 kcal):**
+*   **Desayuno**: Avena + leche entera + banano + mantequilla de maní + huevos revueltos (3).
+*   **Media mañana**: KING MONSTER (250 g) + 1 fruta (papaya o mango).
+*   **Almuerzo**: Arroz + carne magra (pollo, res o cerdo) + lentejas + aguacate + ensalada.
+*   **Merienda**: Pan integral + queso + mermelada + nueces o maní.
+*   **Cena**: Pasta + atún o salmón + vegetales salteados + aceite de oliva.
+*   **Post-entreno**: Opcional, KING MONSTER si no se tomó antes + plátano maduro.
+
+**Justificación del ejemplo:**
+*   El suplemento se usa estratégicamente para alcanzar el superávit calórico.
+*   La proteína se distribuye en 20-30 g por comida.
+*   Se priorizan carbohidratos para energía y grasas saludables para soporte hormonal.
+*   Se incluyen fibra y micronutrientes.
+
+---
+
+Ahora, crea un nuevo plan de dieta basado en los siguientes objetivos del **usuario actual**:
+
+**Objetivos del Usuario Actual:**
 - Calorías: {{calories}}
 - Proteínas: {{protein}}g
 - Carbohidratos: {{carbs}}g
@@ -74,11 +103,12 @@ Objetivos:
 
 {{#if wheyProtein}}
 {{#if wheyCalories}}
-Ten en cuenta que el usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías. Ajusta las comidas para cumplir con los objetivos generales.
+**Información del Suplemento del Usuario Actual:**
+*   El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías. Ten esto en cuenta para ajustar las cantidades en las comidas y cumplir los objetivos generales.
 {{/if}}
 {{/if}}
 
-Genera el plan de dieta ahora.`,
+Genera el plan de dieta para el usuario actual ahora, siguiendo el formato y la calidad del ejemplo.`,
 });
 
 const generateWeeklyDietFlow = ai.defineFlow(
