@@ -162,7 +162,7 @@ export function RecipeGenerator() {
               {generatedRecipes.recipeSuggestions.map((recipe, index) => (
                 <AccordionItem value={`item-${index}`} key={index}>
                   <AccordionTrigger className="font-headline text-lg">
-                    {recipe.name}
+                    {recipe?.name || 'Receta Sugerida'}
                   </AccordionTrigger>
                   <AccordionContent>
                     <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
