@@ -16,14 +16,16 @@ export default function NutritionPage() {
 
   const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
     setMacros(calculatedMacros);
-    setShowDiet(false);
+    setShowDiet(false); // Oculta la dieta anterior si se recalculan los macros
     
-    // Pre-select a sample diet when macros are calculated
     const goal = calculatedMacros.goal as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(calculatedMacros.wheyProtein && calculatedMacros.wheyProtein > 0);
     const dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
+    
     if (dietOptions.length > 0) {
-      setCurrentDiet(dietOptions[0]);
+      // Selecciona una dieta aleatoria al calcular
+      const randomIndex = Math.floor(Math.random() * dietOptions.length);
+      setCurrentDiet(dietOptions[randomIndex]);
     } else {
       setCurrentDiet(null);
     }
