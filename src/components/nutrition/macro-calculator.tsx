@@ -55,7 +55,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
   const [macros, setMacros] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
   
-  const calculateAndSetMacros = useCallback(() => {
+  const calculateMacros = () => {
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
     const numAge = parseInt(age) || 0;
@@ -108,10 +108,10 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const newMacros = { calories, protein, carbs, fat };
     setMacros(newMacros);
     onMacrosCalculated(newMacros);
-  }, [age, weight, height, gender, activityLevel, goal, targetWeight, onMacrosCalculated]);
+  };
 
   const handleCalculateClick = () => {
-    calculateAndSetMacros();
+    calculateMacros();
     if (isClient) {
       const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight };
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
@@ -140,13 +140,10 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
 
   useEffect(() => {
     if (isClient) {
-      // Calculate macros once on initial load with either saved or default state
-      calculateAndSetMacros();
+      calculateMacros();
     }
-    // This effect should only run once on client-side mount, so we have a limited dependency array.
-    // calculateAndSetMacros is in the dependency array to satisfy the linter, but the values it depends on
-    // are only set once before this effect runs.
-  }, [isClient, calculateAndSetMacros]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isClient]);
 
   if (!isClient) {
     return null;
