@@ -9,7 +9,7 @@ type UserContextType = {
   currentUser: UserProfile | null;
   partnerUser: UserProfile | null;
   switchUser: (userId: string) => void;
-  updateUser: (userId: string, data: Partial<UserProfile>) => void;
+  updateUser: (userId: string, data: Partial<Pick<UserProfile, 'name'>> & { avatarUrl: string | null }) => void;
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -46,12 +46,16 @@ export function UserProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(CURRENT_USER_ID_KEY, userId);
   };
 
-  const updateUser = useCallback((userId: string, data: Partial<UserProfile>) => {
+  const updateUser = useCallback((userId: string, data: Partial<Pick<UserProfile, 'name'>> & { avatarUrl: string | null }) => {
     setUsers(prevUsers => {
       const newUsers = prevUsers.map(u => 
         u.id === userId ? { ...u, ...data, avatarUrl: data.avatarUrl || null } : u
       );
-      localStorage.setItem(USERS_DATA_KEY, JSON.stringify(newUsers));
+      try {
+        localStorage.setItem(USERS_DATA_KEY, JSON.stringify(newUsers));
+      } catch (error) {
+         console.error("Failed to save user data to localStorage:", error);
+      }
       return newUsers;
     });
   }, []);
