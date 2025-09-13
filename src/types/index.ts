@@ -3,6 +3,12 @@ export type UserProfile = {
   name: string;
   avatarUrl: string | null;
   fitnessGoal: 'muscle gain' | 'fat loss' | 'maintenance';
+  macros: {
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+  }
 };
 
 export type Workout = {

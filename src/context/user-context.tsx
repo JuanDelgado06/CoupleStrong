@@ -3,13 +3,13 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import { users as initialUsers } from '@/lib/data';
-import type { UserProfile } from '@/types';
+import type { UserProfile, MacroResults } from '@/types';
 
 type UserContextType = {
   currentUser: UserProfile | null;
   partnerUser: UserProfile | null;
   switchUser: (userId: string) => void;
-  updateUser: (userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'>>) => void;
+  updateUser: (userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'> & { macros?: Partial<UserProfile['macros']> }>) => void;
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -72,24 +72,20 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const updateUser = useCallback((userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'>>) => {
+  const updateUser = useCallback((userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'> & { macros?: Partial<UserProfile['macros']> }>) => {
     setUsers(prevUsers => {
       const newUsers = prevUsers.map(u => 
-        u.id === userId ? { ...u, ...data } : u
+        u.id === userId 
+        ? { 
+            ...u, 
+            ...data,
+            macros: data.macros ? { ...u.macros, ...data.macros } : u.macros
+          } 
+        : u
       );
       try {
         if (typeof window !== 'undefined') {
-          // Create a version of users data for storing in local storage that excludes large data URLs
-          const usersForStorage = newUsers.map(u => {
-            if (u.avatarUrl && u.avatarUrl.startsWith('data:image')) {
-              // We're not storing the large data URL to avoid performance issues
-              // but we keep the rest of the updated data.
-              const { avatarUrl, ...userToStore } = u;
-              return { ...userToStore, avatarUrl: null }; // or some placeholder/flag
-            }
-            return u;
-          });
-          localStorage.setItem(USERS_DATA_KEY, JSON.stringify(usersForStorage));
+          localStorage.setItem(USERS_DATA_KEY, JSON.stringify(newUsers));
         }
       } catch (error) {
          console.error("Failed to save user data to localStorage:", error);

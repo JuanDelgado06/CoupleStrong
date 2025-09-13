@@ -10,15 +10,15 @@ import { useToast } from '@/hooks/use-toast';
 import { useUser } from '@/context/user-context';
 
 export default function NutritionPage() {
-  const [macros, setMacros] = useState<MacroResults | null>(null);
+  const [lastCalculatedMacros, setLastCalculatedMacros] = useState<MacroResults | null>(null);
   const [showDiet, setShowDiet] = useState(false);
   const [currentDiet, setCurrentDiet] = useState<WeeklyDiet | null>(null);
   const { toast } = useToast();
   const { currentUser } = useUser();
 
   const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
-    setMacros(calculatedMacros);
-    setShowDiet(false);
+    setLastCalculatedMacros(calculatedMacros);
+    setShowDiet(false); // Ocultar dieta anterior al recalcular
     
     const goal = calculatedMacros.goal as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(calculatedMacros.wheyProtein && calculatedMacros.wheyProtein > 0);
@@ -33,7 +33,7 @@ export default function NutritionPage() {
   };
   
   const handleShowSampleDiet = () => {
-    if (!macros) return;
+    if (!lastCalculatedMacros) return;
 
     if (showDiet) {
         setShowDiet(false);
@@ -52,10 +52,10 @@ export default function NutritionPage() {
   }
 
   const handleNewDietRequest = () => {
-    if (!macros || !currentDiet) return;
+    if (!lastCalculatedMacros || !currentDiet) return;
 
-    const goal = macros.goal as keyof typeof sampleWeeklyDiets;
-    const usesWhey = !!(macros.wheyProtein && macros.wheyProtein > 0);
+    const goal = lastCalculatedMacros.goal as keyof typeof sampleWeeklyDiets;
+    const usesWhey = !!(lastCalculatedMacros.wheyProtein && lastCalculatedMacros.wheyProtein > 0);
     const dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
     
     if (dietOptions.length > 1) {
@@ -71,9 +71,9 @@ export default function NutritionPage() {
   };
 
   const getDietOptionsCount = () => {
-    if (!macros) return 0;
-    const goal = macros.goal as keyof typeof sampleWeeklyDiets;
-    const usesWhey = !!(macros.wheyProtein && macros.wheyProtein > 0);
+    if (!lastCalculatedMacros) return 0;
+    const goal = lastCalculatedMacros.goal as keyof typeof sampleWeeklyDiets;
+    const usesWhey = !!(lastCalculatedMacros.wheyProtein && lastCalculatedMacros.wheyProtein > 0);
     return (sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || []).length;
   }
   
@@ -98,7 +98,7 @@ export default function NutritionPage() {
         onMacrosCalculated={handleMacrosCalculated} 
       />
 
-      {macros && (
+      {lastCalculatedMacros && (
         <div className="flex justify-center gap-4 flex-wrap">
             <Button onClick={handleShowSampleDiet} variant="secondary">
                 {showDiet ? "Ocultar Dieta de Ejemplo" : "Mostrar Dieta de Ejemplo"}
@@ -115,7 +115,7 @@ export default function NutritionPage() {
         <WeeklyDietGenerator 
           plan={currentDiet}
           isGeneratedByAI={false}
-          wheyInfo={macros && macros.wheyProtein ? { protein: macros.wheyProtein, calories: macros.wheyCalories || 0 } : undefined}
+          wheyInfo={lastCalculatedMacros && lastCalculatedMacros.wheyProtein ? { protein: lastCalculatedMacros.wheyProtein, calories: lastCalculatedMacros.wheyCalories || 0 } : undefined}
         />
       )}
       

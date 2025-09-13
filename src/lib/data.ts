@@ -2,8 +2,20 @@ import { UserProfile, Workout, Notification, WeeklyDiet, SampleDiets, Exercise }
 import { sub, add } from 'date-fns';
 
 export const users: UserProfile[] = [
-  { id: 'user-1', name: 'Juan', avatarUrl: 'https://picsum.photos/seed/user1/200/200', fitnessGoal: 'muscle gain' },
-  { id: 'user-2', name: 'Mi Amorcito', avatarUrl: 'https://picsum.photos/seed/user2/200/200', fitnessGoal: 'fat loss' },
+  { 
+    id: 'user-1', 
+    name: 'Juan', 
+    avatarUrl: 'https://picsum.photos/seed/user1/200/200', 
+    fitnessGoal: 'muscle gain',
+    macros: { calories: 2500, protein: 180, carbs: 250, fat: 80 }
+  },
+  { 
+    id: 'user-2', 
+    name: 'Mi Amorcito', 
+    avatarUrl: 'https://picsum.photos/seed/user2/200/200', 
+    fitnessGoal: 'fat loss',
+    macros: { calories: 1800, protein: 150, carbs: 150, fat: 60 }
+  },
 ];
 
 export const workouts: Workout[] = [

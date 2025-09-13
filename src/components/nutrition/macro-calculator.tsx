@@ -23,6 +23,7 @@ import {
 import { Pie, PieChart, Cell } from "recharts"
 import { MacroResults, UserProfile } from '@/types';
 import { Switch } from '../ui/switch';
+import { useUser } from '@/context/user-context';
 
 const chartConfig = {
   protein: {
@@ -45,6 +46,7 @@ type MacroCalculatorProps = {
 }
 
 export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorProps) {
+  const { updateUser } = useUser();
   const LOCAL_STORAGE_KEY = `macroCalculatorState_${user.id}`;
   const [isClient, setIsClient] = useState(false);
   const [weight, setWeight] = useState<string>('70');
@@ -58,7 +60,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
   const [wheyCalories, setWheyCalories] = useState<string>('');
 
 
-  const [macros, setMacros] = useState({ calories: 0, protein: 0, carbs: 0, fat: 0 });
+  const [macros, setMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
   
   const calculateAndSetMacros = useCallback(() => {
     const numWeight = parseFloat(weight) || 0;
@@ -127,14 +129,17 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     };
     setMacros(newMacros);
 
-    onMacrosCalculated({
+    const fullMacroResults: MacroResults = {
       ...newMacros,
       goal,
       wheyProtein: numWheyProtein > 0 ? numWheyProtein : undefined,
       wheyCalories: numWheyCalories > 0 ? numWheyCalories : undefined,
-    });
+    };
+
+    updateUser(user.id, { macros: newMacros });
+    onMacrosCalculated(fullMacroResults);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
+  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories, user.id, updateUser]);
 
   const handleCalculateClick = () => {
     calculateAndSetMacros();
@@ -270,7 +275,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
                 )}
             </div>
 
-            <Button className="w-full" onClick={handleCalculateClick}>Calcular</Button>
+            <Button className="w-full" onClick={handleCalculateClick}>Calcular y Guardar Macros</Button>
         </div>
         <div className="flex flex-col items-center justify-center rounded-xl bg-muted/30 p-4">
             <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">

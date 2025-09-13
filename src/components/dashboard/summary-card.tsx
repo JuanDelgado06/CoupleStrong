@@ -15,6 +15,8 @@ type SummaryCardProps = {
 };
 
 export function SummaryCard({ user, workout }: SummaryCardProps) {
+  const macros = user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 };
+  
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -64,19 +66,19 @@ export function SummaryCard({ user, workout }: SummaryCardProps) {
             <p className="text-sm font-medium text-muted-foreground">Nutrición</p>
             <div className="flex items-baseline justify-between rounded-lg border p-4">
                 <div className="text-center">
-                    <p className="font-bold text-2xl">1800</p>
+                    <p className="font-bold text-2xl">{macros.calories}</p>
                     <p className="text-xs text-muted-foreground">Calorías</p>
                 </div>
                 <div className="text-center">
-                    <p className="font-bold text-2xl">150g</p>
+                    <p className="font-bold text-2xl">{macros.protein}g</p>
                     <p className="text-xs text-muted-foreground">Proteína</p>
                 </div>
                 <div className="text-center">
-                    <p className="font-bold text-2xl">180g</p>
+                    <p className="font-bold text-2xl">{macros.carbs}g</p>
                     <p className="text-xs text-muted-foreground">Carbs</p>
                 </div>
                  <div className="text-center">
-                    <p className="font-bold text-2xl">60g</p>
+                    <p className="font-bold text-2xl">{macros.fat}g</p>
                     <p className="text-xs text-muted-foreground">Grasa</p>
                 </div>
             </div>
