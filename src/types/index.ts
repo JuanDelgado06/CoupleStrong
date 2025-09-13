@@ -34,6 +34,7 @@ export type MealPlan = {
 };
 
 export type WeeklyDiet = {
+  id: string;
   lunes: MealPlan;
   martes: MealPlan;
   miércoles: MealPlan;

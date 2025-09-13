@@ -35,9 +35,16 @@ export default function NutritionPage() {
     
     let newDiet: WeeklyDiet | undefined;
     if (dietOptions.length > 1 && currentDiet) {
-        // If there are multiple options, try to pick a different one.
-        const otherOptions = dietOptions.filter(d => d !== currentDiet);
-        newDiet = otherOptions[Math.floor(Math.random() * otherOptions.length)];
+        // Filter out the current diet by comparing their unique IDs
+        const otherOptions = dietOptions.filter(d => d.id !== currentDiet.id);
+        if (otherOptions.length > 0) {
+          // If there are other options, pick one randomly
+          newDiet = otherOptions[Math.floor(Math.random() * otherOptions.length)];
+        } else {
+          // This case happens if the only other option was the current diet.
+          // We just pick any random diet from the original list.
+          newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
+        }
     } else {
         // If there's only one option, or no diet is currently shown, pick any.
         newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
