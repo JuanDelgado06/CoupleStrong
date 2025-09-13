@@ -7,17 +7,19 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Salad } from 'lucide-react';
+import { AlertCircle, Salad } from 'lucide-react';
 import type { WeeklyDiet } from '@/types';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 type WeeklyDietGeneratorProps = {
   plan: WeeklyDiet | null;
+  wheyInfo?: { protein: number; calories: number };
 };
 
-export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
+export function WeeklyDietGenerator({ plan, wheyInfo }: WeeklyDietGeneratorProps) {
 
   if (!plan) {
-    return null; // Don't render anything if there's no plan
+    return null;
   }
   
   const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -29,15 +31,24 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
                 <div>
                     <CardTitle className="font-headline text-2xl flex items-center gap-2">
                     <Salad />
-                    Tu Plan de Dieta Semanal Generado
+                    Ejemplo de Plan de Dieta Semanal
                     </CardTitle>
                     <CardDescription>
-                    Este es un plan de dieta generado por IA basado en tus macros. ¡Puedes ajustarlo a tus preferencias!
+                    Este es un plan de ejemplo basado en tu meta. ¡Puedes ajustarlo a tus preferencias!
                     </CardDescription>
                 </div>
             </div>
         </CardHeader>
         <CardContent>
+            {wheyInfo && wheyInfo.protein > 0 && (
+              <Alert className="mb-6">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Nota sobre Suplementos</AlertTitle>
+                <AlertDescription>
+                  Este plan de dieta ya tiene en cuenta tu batido de proteína que aporta <b>{wheyInfo.protein}g de proteína</b> y <b>{wheyInfo.calories} calorías</b>. Las comidas están ajustadas para complementar tu suplemento.
+                </AlertDescription>
+              </Alert>
+            )}
             <Accordion type="single" collapsible className="w-full" defaultValue="lunes">
             {Object.entries(plan).map(([day, meals]) => (
                 <AccordionItem value={day} key={day}>
