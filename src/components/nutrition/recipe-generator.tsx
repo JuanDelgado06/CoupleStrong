@@ -27,6 +27,14 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { z } from 'zod';
+
+const RecipeSchema = z.object({
+  name: z.string().describe('The name of the recipe.'),
+  ingredients: z.string().describe('The full list of ingredients for the recipe.'),
+  instructions: z.string().describe('The instructions for preparing the recipe.'),
+  'macronutrient breakdown': z.string().describe('The macronutrient breakdown of the recipe')
+});
 
 export function RecipeGenerator() {
   const [form, setForm] = useState<RecipeSuggestionsInput>({
@@ -159,29 +167,35 @@ export function RecipeGenerator() {
           </CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
-              {generatedRecipes.recipeSuggestions.map((recipe, index) => (
-                <AccordionItem value={`item-${index}`} key={index}>
-                  <AccordionTrigger className="font-headline text-lg">
-                    {recipe.name}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
-                        <div>
-                            <h4>Ingredientes</h4>
-                            <p className="whitespace-pre-wrap">{recipe.ingredients}</p>
+              {generatedRecipes.recipeSuggestions.map((recipe, index) => {
+                  const parsedRecipe = RecipeSchema.safeParse(recipe);
+                  if (!parsedRecipe.success) return null;
+                  const { data } = parsedRecipe;
+
+                  return (
+                    <AccordionItem value={`item-${index}`} key={index}>
+                      <AccordionTrigger className="font-headline text-lg">
+                        {data.name}
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
+                            <div>
+                                <h4>Ingredientes</h4>
+                                <p className="whitespace-pre-wrap">{data.ingredients}</p>
+                            </div>
+                            <div>
+                                <h4>Instrucciones</h4>
+                                <p className="whitespace-pre-wrap">{data.instructions}</p>
+                            </div>
+                            <div>
+                                <h4>Macros</h4>
+                                <p className="whitespace-pre-wrap">{data['macronutrient breakdown']}</p>
+                            </div>
                         </div>
-                        <div>
-                            <h4>Instrucciones</h4>
-                            <p className="whitespace-pre-wrap">{recipe.instructions}</p>
-                        </div>
-                        <div>
-                            <h4>Macros</h4>
-                            <p className="whitespace-pre-wrap">{recipe['macronutrient breakdown']}</p>
-                        </div>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
+                      </AccordionContent>
+                    </AccordionItem>
+                  );
+              })}
             </Accordion>
           </CardContent>
         </Card>
