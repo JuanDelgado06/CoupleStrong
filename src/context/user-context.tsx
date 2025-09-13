@@ -18,41 +18,61 @@ const CURRENT_USER_ID_KEY = 'currentUserId';
 const USERS_DATA_KEY = 'usersData';
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [users, setUsers] = useState<UserProfile[]>(initialUsers);
+  const [users, setUsers] = useState<UserProfile[]>(() => {
+     try {
+      const savedUsersData = localStorage.getItem(USERS_DATA_KEY);
+      if (savedUsersData) {
+        const savedUsers = JSON.parse(savedUsersData);
+        // Merge saved data (like name) with initial data to keep avatars fresh on reload
+        return initialUsers.map(initialUser => {
+          const savedUser = savedUsers.find((u: UserProfile) => u.id === initialUser.id);
+          return { ...initialUser, ...savedUser };
+        });
+      }
+    } catch (error) {
+      console.error("Failed to load user data from localStorage:", error);
+    }
+    return initialUsers;
+  });
+
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
 
   useEffect(() => {
     try {
-      const savedUsersData = localStorage.getItem(USERS_DATA_KEY);
-      if (savedUsersData) {
-        setUsers(JSON.parse(savedUsersData));
-      }
-
       const savedUserId = localStorage.getItem(CURRENT_USER_ID_KEY);
       if (savedUserId && users.some(u => u.id === savedUserId)) {
         setCurrentUserId(savedUserId);
       } else {
-        setCurrentUserId(initialUsers[0].id);
+        const firstUserId = initialUsers[0]?.id;
+        setCurrentUserId(firstUserId);
+        if (firstUserId) {
+          localStorage.setItem(CURRENT_USER_ID_KEY, firstUserId);
+        }
       }
     } catch (error) {
-      console.error("Failed to access localStorage or parse data:", error);
-      setCurrentUserId(initialUsers[0].id);
-      setUsers(initialUsers);
+      console.error("Failed to access localStorage for user ID:", error);
+      setCurrentUserId(initialUsers[0]?.id);
     }
-  }, []);
+  }, [users]);
 
   const switchUser = (userId: string) => {
     setCurrentUserId(userId);
-    localStorage.setItem(CURRENT_USER_ID_KEY, userId);
+    try {
+        localStorage.setItem(CURRENT_USER_ID_KEY, userId);
+    } catch (error) {
+        console.error("Failed to save current user ID to localStorage:", error);
+    }
   };
 
-  const updateUser = useCallback((userId: string, data: Partial<Pick<UserProfile, 'name'>> & { avatarUrl: string | null }) => {
+  const updateUser = useCallback((userId: string, data: Partial<Pick<UserProfile, 'name' | 'avatarUrl'>>) => {
     setUsers(prevUsers => {
       const newUsers = prevUsers.map(u => 
-        u.id === userId ? { ...u, ...data, avatarUrl: data.avatarUrl || null } : u
+        u.id === userId ? { ...u, ...data, avatarUrl: data.avatarUrl === "" ? null : data.avatarUrl } : u
       );
       try {
-        localStorage.setItem(USERS_DATA_KEY, JSON.stringify(newUsers));
+        // Only save non-image data to localStorage to avoid storage limit issues
+        const usersToSave = newUsers.map(({ id, name, fitnessGoal }) => ({ id, name, fitnessGoal }));
+        localStorage.setItem(USERS_DATA_KEY, JSON.stringify(usersToSave));
       } catch (error) {
          console.error("Failed to save user data to localStorage:", error);
       }
