@@ -30,18 +30,18 @@ const WeeklyDietSchema = z.object({
 });
 
 const WeeklyDietInputSchema = z.object({
-  calories: z.number().describe('Calorías diarias objetivo.'),
-  protein: z.number().describe('Proteínas diarias objetivo en gramos.'),
-  carbs: z.number().describe('Carbohidratos diarios objetivo en gramos.'),
-  fat: z.number().describe('Grasas diarias objetivo en gramos.'),
+  calories: z.number().describe('Calorías diarias objetivo a obtener de la comida.'),
+  protein: z.number().describe('Proteínas diarias objetivo en gramos a obtener de la comida.'),
+  carbs: z.number().describe('Carbohidratos diarios objetivo en gramos a obtener de la comida.'),
+  fat: z.number().describe('Grasas diarias objetivo en gramos a obtener de la comida.'),
   wheyProtein: z
     .number()
     .optional()
-    .describe('Gramos de proteína de suero que el usuario consume al día.'),
+    .describe('Gramos de proteína de suero que el usuario ya consume al día.'),
   wheyCalories: z
     .number()
     .optional()
-    .describe('Calorías que el batido de suero le aporta al usuario al día.'),
+    .describe('Calorías que el batido de suero ya le aporta al usuario al día.'),
 });
 
 export type WeeklyDietInput = z.infer<typeof WeeklyDietInputSchema>;
@@ -63,39 +63,17 @@ const dietPrompt = ai.definePrompt({
 Sigue estas reglas estrictamente:
 1.  **Estructura del Plan**: Crea un plan para los 7 días de la semana. Las claves del objeto JSON para los días deben ser en minúsculas y con tildes: lunes, martes, miércoles, jueves, viernes, sábado, domingo.
 2.  **Formato de Comida**: Para cada día, proporciona sugerencias específicas para el desayuno, el almuerzo y la cena.
-3.  **Especifica Cantidades**: Para los componentes clave de cada comida (ej. pollo, arroz, avena), especifica la cantidad sugerida en gramos (ej. 150g de pechuga de pollo, 70g de avena).
-4.  **No uses Placeholders**: Cada sugerencia de comida debe ser única. No uses textos como "sobras de la cena anterior".
-
-Aquí tienes un ejemplo de un plan de dieta de alta calidad para un usuario en fase de volumen. Úsalo como inspiración para la estructura, variedad y detalle:
-
-### EJEMPLO DE PLAN DE DIETA PARA VOLUMEN
-
-**Parámetros del usuario de ejemplo:**
-*   **Meta**: Subir de 58 kg a 80 kg, priorizando masa muscular.
-*   **Entrenamiento**: Torso-pierna, 4 veces por semana.
-*   **Suplemento**: KING MONSTER (1,000 kcal, 50 g proteína, 180 g CH por porción).
-*   **Calorías Objetivo**: ~3,200–3,500 kcal/día.
-*   **Proteína Objetivo**: ~130 g/día.
-
-**Estructura Diaria Sugerida (ejemplo con ~3,400 kcal):**
-*   **Desayuno**: Avena + leche entera + banano + mantequilla de maní + huevos revueltos (3).
-*   **Media mañana**: KING MONSTER (250 g) + 1 fruta (papaya o mango).
-*   **Almuerzo**: Arroz + carne magra (pollo, res o cerdo) + lentejas + aguacate + ensalada.
-*   **Merienda**: Pan integral + queso + mermelada + nueces o maní.
-*   **Cena**: Pasta + atún o salmón + vegetales salteados + aceite de oliva.
-*   **Post-entreno**: Opcional, KING MONSTER si no se tomó antes + plátano maduro.
-
-**Justificación del ejemplo:**
-*   El suplemento se usa estratégicamente para alcanzar el superávit calórico.
-*   La proteína se distribuye en 20-30 g por comida.
-*   Se priorizan carbohidratos para energía y grasas saludables para soporte hormonal.
-*   Se incluyen fibra y micronutrientes.
+3.  **Especifica Cantidades**: Para los componentes clave de cada comida (ej. pollo, arroz, avena), especifica la cantidad sugerida en gramos (ej. 150g de pechuga de pollo, 70g de avena) para CUMPLIR con los macros objetivo.
+4.  **No uses Placeholders**: Cada sugerencia de comida debe ser única y detallada. No uses textos como "sobras de la cena anterior".
+5.  **Variedad**: Asegúrate de que el plan sea variado a lo largo de la semana.
 
 ---
 
-Ahora, crea un nuevo plan de dieta basado en los siguientes objetivos del **usuario actual**:
+Ahora, crea un nuevo plan de dieta basado en los siguientes objetivos del **usuario actual**.
 
-**Objetivos del Usuario Actual:**
+**Importante:** Los macros objetivo a continuación son los que el usuario debe obtener **SOLO DE LA COMIDA**.
+
+**Objetivos de Macronutrientes (solo de comida):**
 - Calorías: {{calories}}
 - Proteínas: {{protein}}g
 - Carbohidratos: {{carbs}}g
@@ -103,12 +81,12 @@ Ahora, crea un nuevo plan de dieta basado en los siguientes objetivos del **usua
 
 {{#if wheyProtein}}
 {{#if wheyCalories}}
-**Información del Suplemento del Usuario Actual:**
-*   El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías. Ten esto en cuenta para ajustar las cantidades en las comidas y cumplir los objetivos generales.
+**Información del Suplemento del Usuario (YA DESCONTADO):**
+*   El usuario consume un suplemento que le aporta {{wheyProtein}}g de proteína y {{wheyCalories}} calorías. **NO** necesitas tener esto en cuenta para tus cálculos, ya que los objetivos de arriba ya están ajustados. Solo menciónalo en alguna de las comidas como un complemento (ej. "Batido de proteína post-entreno").
 {{/if}}
 {{/if}}
 
-Genera el plan de dieta para el usuario actual ahora, siguiendo el formato y la calidad del ejemplo.`,
+Genera el plan de dieta para el usuario actual ahora, siguiendo el formato y la calidad requeridos.`,
 });
 
 const generateWeeklyDietFlow = ai.defineFlow(
