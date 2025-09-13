@@ -57,8 +57,9 @@ type FormState = {
   wheyCalories: string;
 };
 
+// Calculates TOTAL macros, without subtracting whey.
 const calculateMacros = (currentState: FormState) => {
-    const { weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories } = currentState;
+    const { weight, height, gender, activityLevel, goal, targetWeight } = currentState;
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
     const numAge = 30; // Default age
@@ -103,30 +104,19 @@ const calculateMacros = (currentState: FormState) => {
       proteinMultiplier = 2.2;
     }
 
+    const totalCalories = Math.round(tdee);
     const totalProtein = Math.round(numWeight * proteinMultiplier);
-    const totalFat = Math.round((tdee * 0.25) / 9);
+    const totalFat = Math.round((totalCalories * 0.25) / 9);
     const proteinCalories = totalProtein * 4;
     const fatCalories = totalFat * 9;
-    const totalCarbs = Math.round((tdee - proteinCalories - fatCalories) / 4);
-    const totalCalories = Math.round(tdee);
+    const totalCarbs = Math.round((totalCalories - proteinCalories - fatCalories) / 4);
 
-    const numWheyProtein = usesWhey ? (parseFloat(wheyProtein) || 0) : 0;
-    const numWheyCalories = usesWhey ? (parseFloat(wheyCalories) || 0) : 0;
-    
-    const foodCalories = totalCalories - numWheyCalories;
-    const foodProtein = totalProtein - numWheyProtein;
-    const foodFat = totalFat; // Assuming whey protein doesn't significantly alter fat intake
-    const foodCarbs = Math.round((foodCalories - (foodProtein * 4) - (foodFat * 9)) / 4);
-
-
-    const newMacros = {
-      calories: foodCalories,
-      protein: foodProtein,
-      carbs: foodCarbs > 0 ? foodCarbs : 0,
-      fat: foodFat,
+    return {
+      calories: totalCalories > 0 ? totalCalories : 0,
+      protein: totalProtein > 0 ? totalProtein : 0,
+      carbs: totalCarbs > 0 ? totalCarbs : 0,
+      fat: totalFat > 0 ? totalFat : 0,
     };
-    
-    return newMacros;
   };
 
 
@@ -134,33 +124,34 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
   const { updateUser } = useUser();
   
   const [formState, setFormState] = useState<FormState>({
-    weight: user.weight || '',
-    height: user.height || '',
+    weight: user.weight || '0',
+    height: user.height || '0',
     gender: user.gender || 'male',
     activityLevel: user.activityLevel || 1.55,
     goal: user.fitnessGoal || 'maintenance',
     targetWeight: user.targetWeight || '',
     usesWhey: user.usesWhey || false,
-    wheyProtein: user.wheyProtein || '',
-    wheyCalories: user.wheyCalories || '',
+    wheyProtein: user.wheyProtein || '0',
+    wheyCalories: user.wheyCalories || '0',
   });
 
-  const [macros, setMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
+  const [displayMacros, setDisplayMacros] = useState(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
 
   useEffect(() => {
     setFormState({
-      weight: user.weight || '',
-      height: user.height || '',
+      weight: user.weight || '0',
+      height: user.height || '0',
       gender: user.gender || 'male',
       activityLevel: user.activityLevel || 1.55,
       goal: user.fitnessGoal || 'maintenance',
       targetWeight: user.targetWeight || '',
       usesWhey: user.usesWhey || false,
-      wheyProtein: user.wheyProtein || '',
-      wheyCalories: user.wheyCalories || '',
+      wheyProtein: user.wheyProtein || '0',
+      wheyCalories: user.wheyCalories || '0',
     });
-    setMacros(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
+    setDisplayMacros(user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 });
   }, [user]);
+
 
   const handleInputChange = <K extends keyof FormState>(field: K, value: FormState[K]) => {
     setFormState(prevState => ({
@@ -170,20 +161,13 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
   };
   
   const handleCalculateAndSave = () => {
-    const calculatedMacros = calculateMacros(formState);
-    if (!calculatedMacros) return;
-
-    setMacros(calculatedMacros);
+    // 1. Calculate TOTAL target macros (without whey subtraction)
+    const totalMacros = calculateMacros(formState);
+    if (!totalMacros) return;
     
-    const fullMacroResults: MacroResults = {
-      ...calculatedMacros,
-      goal: formState.goal,
-      wheyProtein: formState.usesWhey ? parseFloat(formState.wheyProtein) || 0 : undefined,
-      wheyCalories: formState.usesWhey ? parseFloat(formState.wheyCalories) || 0 : undefined,
-    };
-    
+    // 2. Prepare data for saving to Firebase (user's full profile)
     const userDataToUpdate: Partial<UserProfile> = {
-      macros: calculatedMacros,
+      macros: totalMacros, // Save the TOTAL macros
       fitnessGoal: formState.goal as UserProfile['fitnessGoal'],
       weight: formState.weight,
       height: formState.height,
@@ -195,14 +179,44 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       wheyCalories: formState.wheyCalories,
     };
     
+    // 3. Update the user profile in Firestore
     updateUser(user.id, userDataToUpdate);
-    onMacrosCalculated(fullMacroResults);
+    
+    // 4. Prepare data for the diet generator (macros for FOOD ONLY)
+    const numWheyProtein = formState.usesWhey ? (parseFloat(formState.wheyProtein) || 0) : 0;
+    const numWheyCalories = formState.usesWhey ? (parseFloat(formState.wheyCalories) || 0) : 0;
+    
+    const foodCalories = totalMacros.calories - numWheyCalories;
+    const foodProtein = totalMacros.protein - numWheyProtein;
+    const foodFat = totalMacros.fat;
+    const foodCarbs = Math.round((foodCalories - (foodProtein * 4) - (foodFat * 9)) / 4);
+
+    const dietGeneratorInput: MacroResults = {
+      calories: foodCalories > 0 ? foodCalories : 0,
+      protein: foodProtein > 0 ? foodProtein : 0,
+      carbs: foodCarbs > 0 ? foodCarbs : 0,
+      fat: foodFat > 0 ? foodFat : 0,
+      goal: formState.goal,
+      wheyProtein: numWheyProtein,
+      wheyCalories: numWheyCalories,
+    };
+
+    // 5. Update the local display macros for the chart
+    setDisplayMacros({
+        calories: dietGeneratorInput.calories,
+        protein: dietGeneratorInput.protein,
+        carbs: dietGeneratorInput.carbs,
+        fat: dietGeneratorInput.fat,
+    });
+
+    // 6. Notify the parent component to generate a diet plan
+    onMacrosCalculated(dietGeneratorInput);
   }
 
   const chartData = [
-    { name: 'protein', value: macros.protein * 4, grams: macros.protein, unit: 'g', fill: "var(--color-protein)" },
-    { name: 'carbs', value: macros.carbs * 4, grams: macros.carbs, unit: 'g', fill: "var(--color-carbs)" },
-    { name: 'fat', value: macros.fat * 9, grams: macros.fat, unit: 'g', fill: "var(--color-fat)" },
+    { name: 'protein', value: displayMacros.protein * 4, grams: displayMacros.protein, unit: 'g', fill: "var(--color-protein)" },
+    { name: 'carbs', value: displayMacros.carbs * 4, grams: displayMacros.carbs, unit: 'g', fill: "var(--color-carbs)" },
+    { name: 'fat', value: displayMacros.fat * 9, grams: displayMacros.fat, unit: 'g', fill: "var(--color-fat)" },
   ];
 
   return (
@@ -324,7 +338,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
                  </PieChart>
             </ChartContainer>
             <div className="text-center mt-4">
-                <p className="text-3xl font-bold font-headline">{macros.calories} kcal</p>
+                <p className="text-3xl font-bold font-headline">{displayMacros.calories} kcal</p>
                 <p className="text-muted-foreground">Calorías (de comida)</p>
             </div>
         </div>
