@@ -1,7 +1,6 @@
 'use client';
 
 import { MacroCalculator } from '@/components/nutrition/macro-calculator';
-import { RecipeGenerator } from '@/components/nutrition/recipe-generator';
 import { useState } from 'react';
 
 export default function NutritionPage() {
@@ -13,11 +12,10 @@ export default function NutritionPage() {
         <div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Centro de Nutrición</h1>
           <p className="text-muted-foreground">
-            Alimenta tus metas con elecciones nutricionales inteligentes y recetas deliciosas.
+            Alimenta tus metas con elecciones nutricionales inteligentes.
           </p>
         </div>
         <div className="flex gap-2">
-            <RecipeGenerator />
         </div>
       </div>
 
