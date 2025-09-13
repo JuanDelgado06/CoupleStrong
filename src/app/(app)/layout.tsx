@@ -1,6 +1,18 @@
+'use client';
+
 import { AppHeader } from '@/components/app-header';
-import { AppSidebar } from '@/components/app-sidebar';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
+import dynamic from 'next/dynamic';
+import { AppSidebarSkeleton } from '@/components/app-sidebar-skeleton';
+
+const AppSidebar = dynamic(
+  () => import('@/components/app-sidebar').then(mod => mod.AppSidebar),
+  {
+    ssr: false,
+    loading: () => <AppSidebarSkeleton />,
+  }
+);
+
 
 export default function AppLayout({
   children,
