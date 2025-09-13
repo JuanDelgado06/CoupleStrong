@@ -72,7 +72,7 @@ export default function CalendarPage() {
                   >
                     <div className="flex items-center gap-3">
                         <Avatar className="h-8 w-8">
-                            <AvatarImage src={user?.avatarUrl} alt={user?.name} />
+                            <AvatarImage src={user?.avatarUrl ?? undefined} alt={user?.name} />
                             <AvatarFallback>{user?.name[0]}</AvatarFallback>
                         </Avatar>
                         <div>

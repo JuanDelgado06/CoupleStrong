@@ -49,7 +49,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const updateUser = useCallback((userId: string, data: Partial<UserProfile>) => {
     setUsers(prevUsers => {
       const newUsers = prevUsers.map(u => 
-        u.id === userId ? { ...u, ...data } : u
+        u.id === userId ? { ...u, ...data, avatarUrl: data.avatarUrl || null } : u
       );
       localStorage.setItem(USERS_DATA_KEY, JSON.stringify(newUsers));
       return newUsers;

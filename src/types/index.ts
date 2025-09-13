@@ -1,7 +1,7 @@
 export type UserProfile = {
   id: string;
   name: string;
-  avatarUrl: string;
+  avatarUrl: string | null;
   fitnessGoal: 'muscle gain' | 'fat loss' | 'maintenance';
 };
 

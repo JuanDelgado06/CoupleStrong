@@ -29,6 +29,7 @@ const getTitleFromPathname = (pathname: string) => {
   if (pathname.startsWith('/nutrition')) return 'Nutrición';
   if (pathname.startsWith('/progress')) return 'Progreso';
   if (pathname.startsWith('/calendar')) return 'Calendario';
+  if (pathname.startsWith('/settings')) return 'Ajustes';
   return 'CoupleStrong';
 };
 
@@ -89,7 +90,7 @@ export function AppHeader() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} />
+                <AvatarImage src={currentUser.avatarUrl ?? undefined} alt={currentUser.name} />
                 <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
               </Avatar>
             </Button>

@@ -72,7 +72,7 @@ export function AppSidebar() {
       <SidebarFooter className="p-4 flex-col gap-4">
         <div className="flex items-center gap-3 w-full group-data-[collapsible=icon]:justify-center">
             <Avatar className="h-10 w-10">
-                <AvatarImage src={partnerUser.avatarUrl} alt={partnerUser.name} />
+                <AvatarImage src={partnerUser.avatarUrl ?? undefined} alt={partnerUser.name} />
                 <AvatarFallback>{partnerUser.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col group-data-[collapsible=icon]:hidden">

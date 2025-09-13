@@ -25,7 +25,7 @@ export default function SettingsPage() {
     setIsLoading(true);
     // Simular una llamada a la API
     setTimeout(() => {
-      updateUser(currentUser.id, { name, avatarUrl: avatarUrl || '' });
+      updateUser(currentUser.id, { name, avatarUrl: avatarUrl || null });
       setIsLoading(false);
       toast({
         title: "Perfil Actualizado",

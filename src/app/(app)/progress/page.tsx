@@ -28,7 +28,7 @@ export default function ProgressPage() {
           <Card key={currentUser.id}>
             <CardHeader className="flex flex-row items-center gap-3 space-y-0">
                <Avatar className="h-10 w-10 border-2 border-primary">
-                  <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} />
+                  <AvatarImage src={currentUser.avatarUrl ?? undefined} alt={currentUser.name} />
                   <AvatarFallback>{currentUser.name[0]}</AvatarFallback>
                 </Avatar>
               <CardTitle className="text-2xl">Progreso de {currentUser.name}</CardTitle>
