@@ -104,24 +104,35 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
       proteinMultiplier = 2.2;
     }
 
-    const protein = Math.round(numWeight * proteinMultiplier);
-    const fat = Math.round((tdee * 0.25) / 9);
-    const proteinCalories = protein * 4;
-    const fatCalories = fat * 9;
-    const carbs = Math.round((tdee - proteinCalories - fatCalories) / 4);
-    const calories = Math.round(tdee);
+    const totalProtein = Math.round(numWeight * proteinMultiplier);
+    const totalFat = Math.round((tdee * 0.25) / 9);
+    const proteinCalories = totalProtein * 4;
+    const fatCalories = totalFat * 9;
+    const totalCarbs = Math.round((tdee - proteinCalories - fatCalories) / 4);
+    const totalCalories = Math.round(tdee);
 
-    const newMacros = { calories, protein, carbs, fat };
+    const numWheyProtein = usesWhey ? (parseFloat(wheyProtein) || 0) : 0;
+    const numWheyCalories = usesWhey ? (parseFloat(wheyCalories) || 0) : 0;
+    
+    const foodCalories = totalCalories - numWheyCalories;
+    const foodProtein = totalProtein - numWheyProtein;
+    const foodFat = totalFat; // Assuming whey protein doesn't significantly alter fat intake
+    const foodCarbs = Math.round((foodCalories - (foodProtein * 4) - (foodFat * 9)) / 4);
+
+
+    const newMacros = {
+      calories: foodCalories,
+      protein: foodProtein,
+      carbs: foodCarbs > 0 ? foodCarbs : 0,
+      fat: foodFat,
+    };
     setMacros(newMacros);
-
-    const numWheyProtein = usesWhey ? parseFloat(wheyProtein) : undefined;
-    const numWheyCalories = usesWhey ? parseFloat(wheyCalories) : undefined;
 
     onMacrosCalculated({
       ...newMacros,
       goal,
-      wheyProtein: numWheyProtein,
-      wheyCalories: numWheyCalories
+      wheyProtein: numWheyProtein > 0 ? numWheyProtein : undefined,
+      wheyCalories: numWheyCalories > 0 ? numWheyCalories : undefined
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
@@ -203,7 +214,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
                  <div className="space-y-2">
                     <Label htmlFor="gender">Género</Label>
                     <Select value={gender} onValueChange={setGender}>
-                        <SelectTrigger id="gender"><SelectValue /></SelectTrigger>
+                        <SelectTrigger id="gender"><SelectValue /></SelectValue>
                         <SelectContent>
                             <SelectItem value="male">Masculino</SelectItem>
                             <SelectItem value="female">Femenino</SelectItem>
@@ -300,7 +311,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
             </ChartContainer>
             <div className="text-center mt-4">
                 <p className="text-3xl font-bold font-headline">{macros.calories} kcal</p>
-                <p className="text-muted-foreground">Calorías Totales</p>
+                <p className="text-muted-foreground">Calorías (de comida)</p>
             </div>
         </div>
       </CardContent>

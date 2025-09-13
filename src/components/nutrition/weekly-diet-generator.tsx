@@ -7,14 +7,17 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Salad } from 'lucide-react';
+import { Salad, Info } from 'lucide-react';
 import type { WeeklyDiet } from '@/types';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 type WeeklyDietGeneratorProps = {
   plan: WeeklyDiet | null;
+  wheyProtein?: number;
+  wheyCalories?: number;
 };
 
-export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
+export function WeeklyDietGenerator({ plan, wheyProtein, wheyCalories }: WeeklyDietGeneratorProps) {
 
   if (!plan) {
     return (
@@ -28,6 +31,7 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
   }
   
   const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const showSupplementInfo = wheyProtein && wheyCalories && wheyProtein > 0 && wheyCalories > 0;
 
   return (
     <Card>
@@ -43,6 +47,15 @@ export function WeeklyDietGenerator({ plan }: WeeklyDietGeneratorProps) {
                     </CardDescription>
                 </div>
             </div>
+             {showSupplementInfo && (
+                <Alert className="mt-4">
+                    <Info className="h-4 w-4" />
+                    <AlertTitle>Nota sobre Suplementos</AlertTitle>
+                    <AlertDescription>
+                        Este plan de dieta ya ha sido ajustado. Se ha descontado tu batido de <b>{wheyCalories} kcal</b> y <b>{wheyProtein}g de proteína</b> de los totales diarios. ¡No olvides tomarlo!
+                    </AlertDescription>
+                </Alert>
+             )}
         </CardHeader>
         <CardContent>
             <Accordion type="single" collapsible className="w-full" defaultValue="lunes">

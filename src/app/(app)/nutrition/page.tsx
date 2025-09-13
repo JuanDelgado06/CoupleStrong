@@ -46,7 +46,7 @@ export default function NutritionPage() {
         </div>
       )}
 
-      {showDiet && <WeeklyDietGenerator plan={selectedDiet} />}
+      {showDiet && <WeeklyDietGenerator plan={selectedDiet} wheyProtein={macros?.wheyProtein} wheyCalories={macros?.wheyCalories} />}
       
     </div>
   );
