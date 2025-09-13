@@ -54,3 +54,14 @@ export type MacroResults = {
 };
 
 export type WeeklyDietInput = Omit<MacroResults, 'goal'>;
+
+export type DietCollection = {
+  withWhey: WeeklyDiet[];
+  withoutWhey: WeeklyDiet[];
+}
+
+export type SampleDiets = {
+  'muscle-gain': DietCollection;
+  'fat-loss': DietCollection;
+  'maintenance': DietCollection;
+};

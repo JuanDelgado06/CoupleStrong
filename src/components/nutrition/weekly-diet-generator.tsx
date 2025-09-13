@@ -45,7 +45,7 @@ export function WeeklyDietGenerator({ plan, wheyInfo }: WeeklyDietGeneratorProps
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Nota sobre Suplementos</AlertTitle>
                 <AlertDescription>
-                  Este plan de dieta ya tiene en cuenta tu batido de proteína que aporta <b>{wheyInfo.protein}g de proteína</b> y <b>{wheyInfo.calories} calorías</b>. Las comidas están ajustadas para complementar tu suplemento.
+                  Este plan de dieta ha sido seleccionado porque asume que ya consumes un suplemento que aporta <b>{wheyInfo.protein}g de proteína</b> y <b>{wheyInfo.calories} calorías</b>. Las comidas están ajustadas para complementar tu suplemento.
                 </AlertDescription>
               </Alert>
             )}

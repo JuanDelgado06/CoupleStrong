@@ -20,9 +20,23 @@ export default function NutritionPage() {
   
   const getNewSampleDiet = () => {
     if (!macros) return;
+    
     const goal = macros.goal as keyof typeof sampleWeeklyDiets;
-    const dietOptions = sampleWeeklyDiets[goal];
-    if (!dietOptions || dietOptions.length === 0) return;
+    const usesWhey = macros.wheyProtein && macros.wheyProtein > 0;
+    
+    const dietCategory = usesWhey ? 'withWhey' : 'withoutWhey';
+    const dietOptions = sampleWeeklyDiets[goal][dietCategory];
+
+    if (!dietOptions || dietOptions.length === 0) {
+      // Fallback to the other category if one is empty
+      const fallbackCategory = usesWhey ? 'withoutWhey' : 'withWhey';
+      const fallbackOptions = sampleWeeklyDiets[goal][fallbackCategory];
+      if (!fallbackOptions || fallbackOptions.length === 0) return;
+      
+      setCurrentDiet(fallbackOptions[0]);
+      setShowDiet(true);
+      return;
+    };
 
     let newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
     // Asegurarse de no mostrar la misma dieta dos veces seguidas si hay más de una opción
