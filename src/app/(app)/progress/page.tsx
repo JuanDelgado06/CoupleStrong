@@ -1,33 +1,42 @@
+'use client';
+
 import { ProgressChart } from '@/components/progress/progress-chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { users, progressData } from '@/lib/data';
+import { progressData } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useUser } from '@/context/user-context';
 
 export default function ProgressPage() {
+  const { currentUser } = useUser();
+
+  if (!currentUser) {
+    return <div>Cargando perfil...</div>;
+  }
+  
+  const userProgress = progressData[currentUser.id as keyof typeof progressData];
+
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Nuestro Progreso</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Tu Progreso</h1>
         <p className="text-muted-foreground">
-          Visualizando nuestro viaje, un paso a la vez.
+          Visualizando tu viaje, un paso a la vez.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {users.map((user) => (
-          <Card key={user.id}>
+      <div className="grid gap-6">
+          <Card key={currentUser.id}>
             <CardHeader className="flex flex-row items-center gap-3 space-y-0">
                <Avatar className="h-10 w-10 border-2 border-primary">
-                  <AvatarImage src={user.avatarUrl} alt={user.name} />
-                  <AvatarFallback>{user.name[0]}</AvatarFallback>
+                  <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} />
+                  <AvatarFallback>{currentUser.name[0]}</AvatarFallback>
                 </Avatar>
-              <CardTitle className="text-2xl">Progreso de {user.name}</CardTitle>
+              <CardTitle className="text-2xl">Progreso de {currentUser.name}</CardTitle>
             </CardHeader>
             <CardContent>
-              <ProgressChart user={user} data={progressData[user.id]} />
+              <ProgressChart user={currentUser} data={userProgress} />
             </CardContent>
           </Card>
-        ))}
       </div>
     </div>
   );

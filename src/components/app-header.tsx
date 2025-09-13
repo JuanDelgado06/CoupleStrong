@@ -21,6 +21,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { useUser } from '@/context/user-context';
 
 const getTitleFromPathname = (pathname: string) => {
   if (pathname === '/dashboard') return 'Panel';
@@ -34,9 +35,19 @@ const getTitleFromPathname = (pathname: string) => {
 export function AppHeader() {
   const pathname = usePathname();
   const title = getTitleFromPathname(pathname);
+  const { currentUser, partnerUser, switchUser } = useUser();
   const unreadNotifications = notifications.filter(n => !n.read).length;
-  const currentUser = users[0];
-  const partnerUser = users[1];
+
+  if (!currentUser || !partnerUser) {
+    return (
+        <header className="flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 sticky top-0 z-30">
+            <div className="md:hidden">
+                <SidebarTrigger />
+            </div>
+            <h1 className="text-xl md:text-2xl font-semibold">{title}</h1>
+        </header>
+    )
+  }
 
   return (
     <header className="flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 sticky top-0 z-30">
@@ -84,13 +95,13 @@ export function AppHeader() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
+            <DropdownMenuLabel>Cambiar Perfil</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => switchUser(currentUser.id)}>
               <User className="mr-2 h-4 w-4" />
-              <span>Mi Perfil</span>
+              <span>Mi Perfil ({currentUser.name})</span>
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => switchUser(partnerUser.id)}>
               <HeartHandshake className="mr-2 h-4 w-4" />
               <span>Perfil de {partnerUser.name}</span>
             </DropdownMenuItem>

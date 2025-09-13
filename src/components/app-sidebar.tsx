@@ -22,8 +22,8 @@ import {
   LogOut,
 } from 'lucide-react';
 import { Button } from './ui/button';
-import { users } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { useUser } from '@/context/user-context';
 
 const menuItems = [
   { href: '/dashboard', label: 'Panel', icon: LayoutDashboard },
@@ -35,7 +35,9 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const partnerUser = users[1];
+  const { partnerUser } = useUser();
+
+  if (!partnerUser) return null;
 
   return (
     <Sidebar>

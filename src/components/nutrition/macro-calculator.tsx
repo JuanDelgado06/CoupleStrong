@@ -21,7 +21,7 @@ import {
   ChartLegend,
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
-import { MacroResults } from '@/types';
+import { MacroResults, UserProfile } from '@/types';
 import { Switch } from '../ui/switch';
 
 const chartConfig = {
@@ -40,12 +40,12 @@ const chartConfig = {
 } satisfies ChartConfig
 
 type MacroCalculatorProps = {
+  user: UserProfile;
   onMacrosCalculated: (macros: MacroResults) => void;
 }
 
-const LOCAL_STORAGE_KEY = 'macroCalculatorState';
-
-export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
+export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorProps) {
+  const LOCAL_STORAGE_KEY = `macroCalculatorState_${user.id}`;
   const [isClient, setIsClient] = useState(false);
   const [weight, setWeight] = useState<string>('70');
   const [height, setHeight] = useState<string>('175');
@@ -164,7 +164,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
         localStorage.removeItem(LOCAL_STORAGE_KEY);
       }
     }
-  }, []);
+  }, [LOCAL_STORAGE_KEY]);
 
   useEffect(() => {
     if (isClient) {
@@ -172,7 +172,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     }
   // We only want this to run once on mount after client check
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isClient]);
+  }, [isClient, LOCAL_STORAGE_KEY]);
 
 
   if (!isClient) {

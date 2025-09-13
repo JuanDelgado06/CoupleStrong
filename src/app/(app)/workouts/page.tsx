@@ -1,13 +1,23 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { users, workouts, exercises } from '@/lib/data';
+import { workouts, exercises } from '@/lib/data';
 import { Dumbbell, Target } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useUser } from '@/context/user-context';
 
 export default function WorkoutsPage() {
+  const { currentUser } = useUser();
   const upcomingWorkouts = workouts.filter(w => w.date >= new Date() && !w.completed);
   const exerciseGroups = [...new Set(exercises.map(e => e.group))];
+
+  if (!currentUser) {
+    return <div>Cargando perfil...</div>;
+  }
+
+  const userUpcomingWorkouts = upcomingWorkouts.filter(w => w.userId === currentUser.id);
   
   return (
     <div className="space-y-8">
@@ -22,32 +32,27 @@ export default function WorkoutsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Plan de la Semana Actual</CardTitle>
+          <CardTitle>Plan de la Semana Actual de {currentUser.name}</CardTitle>
           <CardDescription>Aquí están los entrenamientos programados para esta semana.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {users.map(user => (
-            <div key={user.id}>
-              <h3 className="font-headline text-xl mb-2">Horario de {user.name}</h3>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {upcomingWorkouts.filter(w => w.userId === user.id).length > 0 ? (
-                  upcomingWorkouts.filter(w => w.userId === user.id).map(workout => (
-                    <div key={workout.id} className="p-4 border rounded-lg flex items-start gap-4">
-                      <div className="bg-accent rounded-md p-2 text-accent-foreground mt-1">
-                        <Dumbbell className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <p className="font-semibold">{workout.activity}</p>
-                        <p className="text-sm text-muted-foreground">{format(workout.date, 'eeee, MMM d', { locale: es })}</p>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-muted-foreground col-span-full">No hay próximos entrenamientos programados para {user.name}.</p>
-                )}
-              </div>
-            </div>
-          ))}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {userUpcomingWorkouts.length > 0 ? (
+              userUpcomingWorkouts.map(workout => (
+                <div key={workout.id} className="p-4 border rounded-lg flex items-start gap-4">
+                  <div className="bg-accent rounded-md p-2 text-accent-foreground mt-1">
+                    <Dumbbell className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="font-semibold">{workout.activity}</p>
+                    <p className="text-sm text-muted-foreground">{format(workout.date, 'eeee, MMM d', { locale: es })}</p>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p className="text-muted-foreground col-span-full">No hay próximos entrenamientos programados para {currentUser.name}.</p>
+            )}
+          </div>
         </CardContent>
       </Card>
 
