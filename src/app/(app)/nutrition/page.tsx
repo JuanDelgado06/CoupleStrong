@@ -18,45 +18,39 @@ export default function NutritionPage() {
 
   const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
     setLastCalculatedMacros(calculatedMacros);
-    setShowDiet(false); // Ocultar dieta anterior al recalcular
     
     const goal = calculatedMacros.goal as keyof typeof sampleWeeklyDiets;
+    const dietKey = goal.replace(' ', '-') as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(calculatedMacros.wheyProtein && calculatedMacros.wheyProtein > 0);
-    const dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
+    const dietOptions = sampleWeeklyDiets[dietKey]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
     
     if (dietOptions.length > 0) {
       const randomIndex = Math.floor(Math.random() * dietOptions.length);
       setCurrentDiet(dietOptions[randomIndex]);
+      setShowDiet(true); // Mostrar dieta automáticamente
     } else {
       setCurrentDiet(null);
-    }
-  };
-  
-  const handleShowSampleDiet = () => {
-    if (!lastCalculatedMacros) return;
-
-    if (showDiet) {
-        setShowDiet(false);
-        return;
-    }
-
-    if (currentDiet) {
-      setShowDiet(true);
-    } else {
-       toast({
+      setShowDiet(false);
+      toast({
         variant: "destructive",
         title: "Sin dietas de ejemplo",
         description: "No se encontraron dietas de ejemplo para esta configuración.",
       });
     }
+  };
+  
+  const handleToggleSampleDiet = () => {
+    if (!lastCalculatedMacros) return;
+    setShowDiet(prev => !prev);
   }
 
   const handleNewDietRequest = () => {
     if (!lastCalculatedMacros || !currentDiet) return;
 
     const goal = lastCalculatedMacros.goal as keyof typeof sampleWeeklyDiets;
+    const dietKey = goal.replace(' ', '-') as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(lastCalculatedMacros.wheyProtein && lastCalculatedMacros.wheyProtein > 0);
-    const dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
+    const dietOptions = sampleWeeklyDiets[dietKey]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
     
     if (dietOptions.length > 1) {
       const otherDiets = dietOptions.filter(d => d.id !== currentDiet.id);
@@ -73,8 +67,9 @@ export default function NutritionPage() {
   const getDietOptionsCount = () => {
     if (!lastCalculatedMacros) return 0;
     const goal = lastCalculatedMacros.goal as keyof typeof sampleWeeklyDiets;
+    const dietKey = goal.replace(' ', '-') as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(lastCalculatedMacros.wheyProtein && lastCalculatedMacros.wheyProtein > 0);
-    return (sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || []).length;
+    return (sampleWeeklyDiets[dietKey]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || []).length;
   }
   
   if (!currentUser) {
@@ -100,7 +95,7 @@ export default function NutritionPage() {
 
       {lastCalculatedMacros && (
         <div className="flex justify-center gap-4 flex-wrap">
-            <Button onClick={handleShowSampleDiet} variant="secondary">
+            <Button onClick={handleToggleSampleDiet} variant="secondary">
                 {showDiet ? "Ocultar Dieta de Ejemplo" : "Mostrar Dieta de Ejemplo"}
             </Button>
             {showDiet && getDietOptionsCount() > 1 && (
