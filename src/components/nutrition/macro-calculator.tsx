@@ -19,11 +19,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   ChartLegend,
-  ChartLegendContent,
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
-import { cn } from '@/lib/utils';
-
 
 const chartConfig = {
   protein: {
