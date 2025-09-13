@@ -14,7 +14,7 @@ export default function NutritionPage() {
 
   const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
     setMacros(calculatedMacros);
-    setShowDiet(false); // Oculta la dieta anterior si se recalculan los macros
+    setShowDiet(false);
     setCurrentDiet(null);
   };
   
@@ -28,19 +28,23 @@ export default function NutritionPage() {
     let dietOptions = sampleWeeklyDiets[goal][dietCategory];
 
     if (!dietOptions || dietOptions.length === 0) {
-      // Fallback to the other category if one is empty
       const fallbackCategory = usesWhey ? 'withoutWhey' : 'withWhey';
       dietOptions = sampleWeeklyDiets[goal][fallbackCategory];
       if (!dietOptions || dietOptions.length === 0) return;
     };
-
-    let newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
-    // Make sure we don't show the same diet twice in a row if there are multiple options
-    if (dietOptions.length > 1 && newDiet === currentDiet) {
-      newDiet = dietOptions.find(d => d !== currentDiet) || newDiet;
+    
+    let newDiet: WeeklyDiet | undefined;
+    if (dietOptions.length > 1 && currentDiet) {
+        // If there are multiple options, try to pick a different one.
+        const otherOptions = dietOptions.filter(d => d !== currentDiet);
+        newDiet = otherOptions[Math.floor(Math.random() * otherOptions.length)];
+    } else {
+        // If there's only one option, or no diet is currently shown, pick any.
+        newDiet = dietOptions[Math.floor(Math.random() * dietOptions.length)];
     }
     
     setCurrentDiet(newDiet);
+
     if (!showDiet) {
         setShowDiet(true);
     }
