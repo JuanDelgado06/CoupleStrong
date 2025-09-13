@@ -3,7 +3,7 @@
 import { MacroCalculator } from '@/components/nutrition/macro-calculator';
 import { WeeklyDietGenerator } from '@/components/nutrition/weekly-diet-generator';
 import { Button } from '@/components/ui/button';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { MacroResults, WeeklyDiet } from '@/types';
 import { sampleWeeklyDiets } from '@/lib/data';
 
@@ -11,19 +11,14 @@ export default function NutritionPage() {
   const [macros, setMacros] = useState<MacroResults | null>(null);
   const [showDiet, setShowDiet] = useState(false);
   const [currentDiet, setCurrentDiet] = useState<WeeklyDiet | null>(null);
-  const [availableDiets, setAvailableDiets] = useState<WeeklyDiet[]>([]);
 
-
-  const selectInitialDiet = (calculatedMacros: MacroResults) => {
+  const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
+    setMacros(calculatedMacros);
+    setShowDiet(false); // Ocultar dieta anterior al recalcular
+    
     const goal = calculatedMacros.goal as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(calculatedMacros.wheyProtein && calculatedMacros.wheyProtein > 0);
-    
-    let dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
-    if (dietOptions.length === 0) {
-      dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withoutWhey' : 'withWhey'] || [];
-    }
-
-    setAvailableDiets(dietOptions);
+    const dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
 
     if (dietOptions.length > 0) {
       setCurrentDiet(dietOptions[Math.floor(Math.random() * dietOptions.length)]);
@@ -32,26 +27,28 @@ export default function NutritionPage() {
     }
   };
 
-  const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
-    setMacros(calculatedMacros);
-    setShowDiet(false);
-    selectInitialDiet(calculatedMacros);
-  };
-
   const handleNewDietRequest = () => {
-    if (availableDiets.length > 1) {
-      const otherDiets = availableDiets.filter(d => d.id !== currentDiet?.id);
-      if (otherDiets.length > 0) {
-        setCurrentDiet(otherDiets[Math.floor(Math.random() * otherDiets.length)]);
-      } else {
-        // This can happen if filter results in empty array, though logic should prevent it
-        setCurrentDiet(availableDiets[Math.floor(Math.random() * availableDiets.length)]);
-      }
+    if (!macros || !currentDiet) return;
+
+    const goal = macros.goal as keyof typeof sampleWeeklyDiets;
+    const usesWhey = !!(macros.wheyProtein && macros.wheyProtein > 0);
+    const dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
+    
+    if (dietOptions.length > 1) {
+      const otherDiets = dietOptions.filter(d => d.id !== currentDiet.id);
+      setCurrentDiet(otherDiets[Math.floor(Math.random() * otherDiets.length)]);
     }
   };
 
   const toggleShowDiet = () => {
     setShowDiet(prev => !prev);
+  }
+
+  const getDietOptionsCount = () => {
+    if (!macros) return 0;
+    const goal = macros.goal as keyof typeof sampleWeeklyDiets;
+    const usesWhey = !!(macros.wheyProtein && macros.wheyProtein > 0);
+    return (sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || []).length;
   }
 
   return (
@@ -72,7 +69,7 @@ export default function NutritionPage() {
             <Button onClick={toggleShowDiet} disabled={!currentDiet}>
                 {showDiet ? "Ocultar Dieta de Ejemplo" : "Mostrar Dieta de Ejemplo"}
             </Button>
-            {showDiet && availableDiets.length > 1 && (
+            {showDiet && getDietOptionsCount() > 1 && (
               <Button variant="outline" onClick={handleNewDietRequest}>
                 Ver Otra Dieta de Ejemplo
               </Button>
