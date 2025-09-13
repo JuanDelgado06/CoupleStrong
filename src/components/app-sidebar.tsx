@@ -20,6 +20,7 @@ import {
   Heart,
   Settings,
   LogOut,
+  User,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
@@ -35,9 +36,9 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { partnerUser } = useUser();
+  const { currentUser, partnerUser } = useUser();
 
-  if (!partnerUser) return null;
+  if (!currentUser || !partnerUser) return null;
 
   return (
     <Sidebar>
@@ -70,18 +71,26 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="p-4 flex-col gap-4">
-        <div className="flex items-center gap-3 w-full group-data-[collapsible=icon]:justify-center">
-            <Avatar className="h-10 w-10">
-                <AvatarImage src={partnerUser.avatarUrl ?? undefined} alt={partnerUser.name} />
-                <AvatarFallback>{partnerUser.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                <span className="font-semibold text-sidebar-foreground">{partnerUser.name}</span>
-                <span className="text-xs text-muted-foreground">Tu Pareja</span>
+        <Link href="/settings" className="w-full">
+            <div className="flex items-center gap-3 w-full group-data-[collapsible=icon]:justify-center p-2 rounded-md hover:bg-sidebar-accent transition-colors">
+                <Avatar className="h-10 w-10">
+                    <AvatarImage src={partnerUser.avatarUrl ?? undefined} alt={partnerUser.name} />
+                    <AvatarFallback>{partnerUser.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+                    <span className="font-semibold text-sidebar-foreground">{partnerUser.name}</span>
+                    <span className="text-xs text-muted-foreground">Tu Pareja</span>
+                </div>
             </div>
-        </div>
+        </Link>
 
         <div className="flex flex-col gap-1 w-full">
+            <Link href="/settings">
+              <Button variant="ghost" className="w-full justify-start text-sidebar-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:h-10">
+                  <User className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0"/>
+                  <span className="group-data-[collapsible=icon]:hidden">Mi Perfil</span>
+              </Button>
+            </Link>
             <Link href="/settings">
               <Button variant="ghost" className="w-full justify-start text-sidebar-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:h-10">
                   <Settings className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0"/>
