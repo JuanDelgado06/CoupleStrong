@@ -79,6 +79,7 @@ const recipeSuggestionsFlow = ai.defineFlow(
 
     // Safely parse each suggestion to ensure it conforms to the schema.
     const validSuggestions = output.recipeSuggestions.reduce((acc: z.infer<typeof RecipeSchema>[], recipe) => {
+      // safeParse will not throw an error on failure.
       const parsed = RecipeSchema.safeParse(recipe);
       if (parsed.success) {
         acc.push(parsed.data);
