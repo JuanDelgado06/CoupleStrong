@@ -11,7 +11,6 @@ import { useUser } from '@/context/user-context';
 
 export default function NutritionPage() {
   const [lastCalculatedMacros, setLastCalculatedMacros] = useState<MacroResults | null>(null);
-  const [showDiet, setShowDiet] = useState(false);
   const [currentDiet, setCurrentDiet] = useState<WeeklyDiet | null>(null);
   const { toast } = useToast();
   const { currentUser } = useUser();
@@ -27,10 +26,8 @@ export default function NutritionPage() {
     if (dietOptions.length > 0) {
       const randomIndex = Math.floor(Math.random() * dietOptions.length);
       setCurrentDiet(dietOptions[randomIndex]);
-      setShowDiet(true); // Mostrar dieta automáticamente
     } else {
       setCurrentDiet(null);
-      setShowDiet(false);
       toast({
         variant: "destructive",
         title: "Sin dietas de ejemplo",
@@ -39,10 +36,6 @@ export default function NutritionPage() {
     }
   };
   
-  const handleToggleSampleDiet = () => {
-    setShowDiet(prev => !prev);
-  }
-
   const handleNewDietRequest = () => {
     if (!lastCalculatedMacros || !currentDiet) return;
 
@@ -95,20 +88,15 @@ export default function NutritionPage() {
         onMacrosCalculated={handleMacrosCalculated} 
       />
 
-      {lastCalculatedMacros && (
+      {currentDiet && getDietOptionsCount() > 1 && (
         <div className="flex justify-center gap-4 flex-wrap">
-            <Button onClick={handleToggleSampleDiet} variant="secondary">
-                {showDiet ? "Ocultar Dieta de Ejemplo" : "Mostrar Dieta de Ejemplo"}
-            </Button>
-            {showDiet && getDietOptionsCount() > 1 && (
-              <Button variant="outline" onClick={handleNewDietRequest}>
-                Ver Otra Dieta de Ejemplo
-              </Button>
-            )}
+          <Button variant="outline" onClick={handleNewDietRequest}>
+            Ver Otra Dieta de Ejemplo
+          </Button>
         </div>
       )}
       
-      {showDiet && currentDiet && (
+      {currentDiet && (
         <WeeklyDietGenerator 
           plan={currentDiet}
           isGeneratedByAI={false}
