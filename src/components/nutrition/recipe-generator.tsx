@@ -18,7 +18,7 @@ import {
   RecipeSuggestionsInput,
   RecipeSuggestionsOutput,
 } from '@/ai/flows/recipe-suggestions';
-import { Loader2, UtensilsCrossed, Wand2 } from 'lucide-react';
+import { Loader2, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import {
   Accordion,
@@ -152,7 +152,7 @@ export function RecipeGenerator() {
         </Card>
       )}
 
-      {generatedRecipes && (
+      {generatedRecipes && generatedRecipes.recipeSuggestions && (
         <Card className="mt-6">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Sugerencias de Recetas</CardTitle>
@@ -163,21 +163,21 @@ export function RecipeGenerator() {
                 recipe && (
                   <AccordionItem value={`item-${index}`} key={index}>
                     <AccordionTrigger className="font-headline text-lg">
-                      {recipe.name || 'Receta Sugerida'}
+                      {recipe?.name || 'Receta Sugerida'}
                     </AccordionTrigger>
                     <AccordionContent>
                       <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
                           <div>
                               <h4>Ingredientes</h4>
-                              <p className="whitespace-pre-wrap">{recipe.ingredients}</p>
+                              <p className="whitespace-pre-wrap">{recipe?.ingredients || 'No disponible'}</p>
                           </div>
                           <div>
                               <h4>Instrucciones</h4>
-                              <p className="whitespace-pre-wrap">{recipe.instructions}</p>
+                              <p className="whitespace-pre-wrap">{recipe?.instructions || 'No disponible'}</p>
                           </div>
                           <div>
                               <h4>Macros</h4>
-                              <p className="whitespace-pre-wrap">{recipe['macronutrient breakdown']}</p>
+                              <p className="whitespace-pre-wrap">{recipe?.['macronutrient breakdown'] || 'No disponible'}</p>
                           </div>
                       </div>
                     </AccordionContent>
