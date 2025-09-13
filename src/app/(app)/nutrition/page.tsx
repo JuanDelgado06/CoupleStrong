@@ -12,49 +12,59 @@ export default function NutritionPage() {
   const [showDiet, setShowDiet] = useState(false);
   const [currentDiet, setCurrentDiet] = useState<WeeklyDiet | null>(null);
 
-  const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
-    setMacros(calculatedMacros);
-    setShowDiet(false);
-    setCurrentDiet(null);
-  };
-  
   const getNewSampleDiet = () => {
     if (!macros) return;
-    
+
     const goal = macros.goal as keyof typeof sampleWeeklyDiets;
     const usesWhey = !!(macros.wheyProtein && macros.wheyProtein > 0);
     
-    let dietOptions = sampleWeeklyDiets[goal][usesWhey ? 'withWhey' : 'withoutWhey'];
-
-    if (!dietOptions || dietOptions.length === 0) {
-      const fallbackCategory = usesWhey ? 'withoutWhey' : 'withWhey';
-      dietOptions = sampleWeeklyDiets[goal][fallbackCategory];
-      if (!dietOptions || dietOptions.length === 0) return;
-    };
+    let dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
     
-    let newDiet = currentDiet;
+    if (dietOptions.length === 0) {
+      // Fallback to the other whey option if the primary is empty
+      dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withoutWhey' : 'withWhey'] || [];
+    }
+
+    if (dietOptions.length === 0) {
+      setCurrentDiet(null);
+      return;
+    };
 
     if (dietOptions.length === 1) {
-      newDiet = dietOptions[0];
-    } else if (dietOptions.length > 1) {
-      // Exclude the current diet and pick from the rest
-      const otherOptions = dietOptions.filter(d => d.id !== currentDiet?.id);
-      newDiet = otherOptions[Math.floor(Math.random() * otherOptions.length)];
+      setCurrentDiet(dietOptions[0]);
+      return;
     }
-    
-    setCurrentDiet(newDiet);
 
-    if (!showDiet) {
-        setShowDiet(true);
+    // Exclude the current diet and pick from the rest
+    const otherOptions = dietOptions.filter(d => d.id !== currentDiet?.id);
+    const newDiet = otherOptions[Math.floor(Math.random() * otherOptions.length)];
+    setCurrentDiet(newDiet);
+  };
+
+  const handleMacrosCalculated = (calculatedMacros: MacroResults) => {
+    setMacros(calculatedMacros);
+    setShowDiet(false);
+    
+    // Pre-load a diet based on the new macros
+    const goal = calculatedMacros.goal as keyof typeof sampleWeeklyDiets;
+    const usesWhey = !!(calculatedMacros.wheyProtein && calculatedMacros.wheyProtein > 0);
+    let dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withWhey' : 'withoutWhey'] || [];
+     if (dietOptions.length === 0) {
+      dietOptions = sampleWeeklyDiets[goal]?.[usesWhey ? 'withoutWhey' : 'withWhey'] || [];
+    }
+    if (dietOptions.length > 0) {
+      setCurrentDiet(dietOptions[Math.floor(Math.random() * dietOptions.length)]);
+    } else {
+      setCurrentDiet(null);
     }
   };
 
   const toggleShowDiet = () => {
-    if (!showDiet) {
+    // If we're about to show the diet and there isn't one, fetch it.
+    if (!showDiet && !currentDiet) {
         getNewSampleDiet();
-    } else {
-        setShowDiet(false);
     }
+    setShowDiet(prev => !prev);
   }
 
   return (
@@ -72,10 +82,10 @@ export default function NutritionPage() {
 
       {macros && (
         <div className="flex justify-center gap-4">
-            <Button onClick={toggleShowDiet}>
+            <Button onClick={toggleShowDiet} disabled={!currentDiet}>
                 {showDiet ? "Ocultar Dieta de Ejemplo" : "Mostrar Dieta de Ejemplo"}
             </Button>
-            {showDiet && (
+            {showDiet && currentDiet && (
                 <Button variant="outline" onClick={getNewSampleDiet}>
                     Ver Otra Dieta de Ejemplo
                 </Button>
