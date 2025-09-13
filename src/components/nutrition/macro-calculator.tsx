@@ -47,7 +47,6 @@ const LOCAL_STORAGE_KEY = 'macroCalculatorState';
 
 export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   const [isClient, setIsClient] = useState(false);
-  const [age, setAge] = useState<string>('30');
   const [weight, setWeight] = useState<string>('70');
   const [height, setHeight] = useState<string>('175');
   const [gender, setGender] = useState('male');
@@ -64,10 +63,10 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
   const calculateAndSetMacros = useCallback(() => {
     const numWeight = parseFloat(weight) || 0;
     const numHeight = parseFloat(height) || 0;
-    const numAge = parseInt(age) || 0;
+    const numAge = 30; // Default age
     const numTargetWeight = targetWeight ? parseFloat(targetWeight) : undefined;
     
-    if (numWeight === 0 || numHeight === 0 || numAge === 0) return;
+    if (numWeight === 0 || numHeight === 0) return;
 
     let bmr;
     if (gender === 'male') {
@@ -135,12 +134,12 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
       wheyCalories: numWheyCalories > 0 ? numWheyCalories : undefined,
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
+  }, [weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories]);
 
   const handleCalculateClick = () => {
     calculateAndSetMacros();
     if (isClient) {
-      const stateToSave = { age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories };
+      const stateToSave = { weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories };
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
     }
   }
@@ -150,8 +149,7 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     const savedState = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (savedState) {
       try {
-        const { age, weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories } = JSON.parse(savedState);
-        setAge(age || '30');
+        const { weight, height, gender, activityLevel, goal, targetWeight, usesWhey, wheyProtein, wheyCalories } = JSON.parse(savedState);
         setWeight(weight || '70');
         setHeight(height || '175');
         setGender(gender || 'male');
@@ -199,10 +197,6 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
         <div className="space-y-4">
             <h3 className="font-headline text-lg">Tus Detalles</h3>
             <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                    <Label htmlFor="age">Edad</Label>
-                    <Input id="age" type="number" value={age} onChange={(e) => setAge(e.target.value)} />
-                </div>
                 <div className="space-y-2">
                     <Label htmlFor="weight">Peso (kg)</Label>
                     <Input id="weight" type="number" value={weight} onChange={(e) => setWeight(e.target.value)} />
@@ -318,3 +312,5 @@ export function MacroCalculator({ onMacrosCalculated }: MacroCalculatorProps) {
     </Card>
   );
 }
+
+    
