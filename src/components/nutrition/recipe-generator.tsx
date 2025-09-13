@@ -160,27 +160,29 @@ export function RecipeGenerator() {
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
               {generatedRecipes.recipeSuggestions.map((recipe, index) => (
-                <AccordionItem value={`item-${index}`} key={index}>
-                  <AccordionTrigger className="font-headline text-lg">
-                    {recipe?.name || 'Receta Sugerida'}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
-                        <div>
-                            <h4>Ingredientes</h4>
-                            <p className="whitespace-pre-wrap">{recipe.ingredients}</p>
-                        </div>
-                        <div>
-                            <h4>Instrucciones</h4>
-                            <p className="whitespace-pre-wrap">{recipe.instructions}</p>
-                        </div>
-                        <div>
-                            <h4>Macros</h4>
-                            <p className="whitespace-pre-wrap">{recipe['macronutrient breakdown']}</p>
-                        </div>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
+                recipe && (
+                  <AccordionItem value={`item-${index}`} key={index}>
+                    <AccordionTrigger className="font-headline text-lg">
+                      {recipe.name || 'Receta Sugerida'}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="prose prose-stone dark:prose-invert max-w-none space-y-4">
+                          <div>
+                              <h4>Ingredientes</h4>
+                              <p className="whitespace-pre-wrap">{recipe.ingredients}</p>
+                          </div>
+                          <div>
+                              <h4>Instrucciones</h4>
+                              <p className="whitespace-pre-wrap">{recipe.instructions}</p>
+                          </div>
+                          <div>
+                              <h4>Macros</h4>
+                              <p className="whitespace-pre-wrap">{recipe['macronutrient breakdown']}</p>
+                          </div>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                )
               ))}
             </Accordion>
           </CardContent>
