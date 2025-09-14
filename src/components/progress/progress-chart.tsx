@@ -29,13 +29,14 @@ const chartConfig = {
 
 export function ProgressChart({ user, data }: ProgressChartProps) {
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+    <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
       <AreaChart
         accessibilityLayer
         data={data}
         margin={{
           left: 12,
           right: 12,
+          top: 10,
         }}
       >
         <CartesianGrid vertical={false} />
@@ -47,21 +48,25 @@ export function ProgressChart({ user, data }: ProgressChartProps) {
           tickFormatter={(value) => value.slice(0, 3)}
         />
         <YAxis
-            yAxisId="left"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            tickCount={5}
-            domain={['dataMin - 5', 'dataMax + 5']}
+          yAxisId="left"
+          dataKey="weight"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={8}
+          tickCount={5}
+          domain={['auto', 'auto']}
+          name="Peso"
         />
         <YAxis
-            yAxisId="right"
-            orientation="right"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            tickCount={5}
-            domain={['dataMin - 5', 'dataMax + 5']}
+          yAxisId="right"
+          orientation="right"
+          dataKey="bodyFat"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={8}
+          tickCount={5}
+          domain={['auto', 'auto']}
+          name="Grasa Corporal"
         />
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
         <ChartLegend content={<ChartLegendContent />} />
