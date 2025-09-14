@@ -2,15 +2,19 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { workouts, exercises } from '@/lib/data';
-import { Dumbbell, Target } from 'lucide-react';
+import { Dumbbell, Repeat, Target } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useUser } from '@/context/user-context';
 import { StaticWorkoutPlanGenerator } from '@/components/workouts/static-workout-plan-generator';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Button } from '@/components/ui/button';
+import { sampleWorkoutPlans } from '@/lib/data';
+import type { SampleWorkoutPlans } from '@/types';
 
 export default function WorkoutsPage() {
-  const { currentUser } = useUser();
+  const { currentUser, updateUser } = useUser();
   const upcomingWorkouts = workouts.filter(w => w.date >= new Date() && !w.completed);
   const exerciseGroups = [...new Set(exercises.map(e => e.group))];
 
@@ -19,6 +23,43 @@ export default function WorkoutsPage() {
   }
 
   const userUpcomingWorkouts = upcomingWorkouts.filter(w => w.userId === currentUser.id);
+
+  const getAvailablePlansCount = () => {
+    if (!currentUser || !currentUser.currentWorkoutPlan) return 0;
+     const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
+     const daysPerWeek = currentUser.currentWorkoutPlan.week ? Object.keys(currentUser.currentWorkoutPlan.week).filter(d => currentUser.currentWorkoutPlan?.week[d].exercises.length > 0).length : 0;
+     const daysKey = daysPerWeek === 3 ? '3' : daysPerWeek === 4 ? '4' : '5';
+     const availablePlans = sampleWorkoutPlans[goal]?.[daysKey as keyof typeof sampleWorkoutPlans[typeof goal]];
+     return availablePlans?.length || 0;
+  }
+
+  const handleNewPlanRequest = () => {
+    if (!currentUser || !currentUser.currentWorkoutPlan) return;
+    
+    const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
+    const daysPerWeek = Object.keys(currentUser.currentWorkoutPlan.week).filter(d => currentUser.currentWorkoutPlan?.week[d].exercises.length > 0).length;
+    const daysKey = daysPerWeek === 3 ? '3' : daysPerWeek === 4 ? '4' : '5';
+    const availablePlans = sampleWorkoutPlans[goal]?.[daysKey as keyof typeof sampleWorkoutPlans[typeof goal]];
+
+    if (!availablePlans || availablePlans.length === 0) {
+      return;
+    }
+
+    let plan = availablePlans[0];
+    if (availablePlans.length > 1) {
+      let newPlan;
+      do {
+        const randomIndex = Math.floor(Math.random() * availablePlans.length);
+        newPlan = availablePlans[randomIndex];
+      } while (newPlan.id === currentUser.currentWorkoutPlan.id);
+      plan = newPlan;
+    } else {
+      const randomIndex = Math.floor(Math.random() * availablePlans.length);
+      plan = availablePlans[randomIndex];
+    }
+    
+    updateUser(currentUser.id, { currentWorkoutPlan: plan });
+  };
   
   return (
     <div className="space-y-8">
@@ -56,6 +97,49 @@ export default function WorkoutsPage() {
           </div>
         </CardContent>
       </Card>
+      
+      {currentUser.currentWorkoutPlan && (
+        <Card className="mt-6 col-span-full w-full">
+            <CardHeader>
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                    <div>
+                        <CardTitle className="font-headline text-2xl">Plan de Entrenamiento Sugerido</CardTitle>
+                        <CardDescription>
+                            Este es un plan de ejemplo para tu meta de {currentUser?.fitnessGoal}.
+                        </CardDescription>
+                    </div>
+                    <Button variant="outline" size="sm" onClick={handleNewPlanRequest} disabled={getAvailablePlansCount() <= 1}>
+                        <Repeat className="mr-2 h-4 w-4" />
+                        Sugerir Otro
+                    </Button>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <Accordion type="single" collapsible className="w-full" defaultValue="Día 1">
+                {Object.entries(currentUser.currentWorkoutPlan.week).map(([day, workout]) => (
+                    <AccordionItem value={day} key={day}>
+                    <AccordionTrigger className="font-headline text-lg capitalize">
+                        {day.replace('-', ' ')}: {workout.name}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                       {workout.exercises.length > 0 ? (
+                          <ul className="prose prose-stone dark:prose-invert max-w-none space-y-2 pl-4">
+                            {workout.exercises.map((exercise, index) => (
+                                <li key={index}>
+                                    <strong>{exercise.name}:</strong> {exercise.sets}
+                                </li>
+                            ))}
+                          </ul>
+                       ) : (
+                          <p className="text-muted-foreground pl-4">Día de descanso.</p>
+                       )}
+                    </AccordionContent>
+                    </AccordionItem>
+                ))}
+                </Accordion>
+            </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>

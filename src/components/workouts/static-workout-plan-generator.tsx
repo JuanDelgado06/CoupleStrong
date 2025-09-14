@@ -20,22 +20,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { useUser } from '@/context/user-context';
 import { sampleWorkoutPlans } from '@/lib/data';
-import type { SampleWorkoutPlans, StaticWorkoutPlan } from '@/types';
-import { Dumbbell, Repeat } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+import type { SampleWorkoutPlans } from '@/types';
+import { Dumbbell } from 'lucide-react';
 
 export function StaticWorkoutPlanGenerator() {
-  const { currentUser } = useUser();
+  const { currentUser, updateUser } = useUser();
   const [daysPerWeek, setDaysPerWeek] = useState('4');
-  const [generatedPlan, setGeneratedPlan] = useState<StaticWorkoutPlan | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { toast } = useToast();
 
@@ -58,38 +50,27 @@ export function StaticWorkoutPlanGenerator() {
         title: "Sin Planes Disponibles",
         description: `No hay planes de ejemplo para ${currentUser.fitnessGoal} con ${daysPerWeek} días por semana.`,
       });
-      setGeneratedPlan(null);
+      updateUser(currentUser.id, { currentWorkoutPlan: null });
       return;
     }
 
     let plan = availablePlans[0];
-    if (availablePlans.length > 1 && generatedPlan) {
+    if (availablePlans.length > 1 && currentUser.currentWorkoutPlan) {
       let newPlan;
       do {
         const randomIndex = Math.floor(Math.random() * availablePlans.length);
         newPlan = availablePlans[randomIndex];
-      } while (newPlan.id === generatedPlan.id);
+      } while (newPlan.id === currentUser.currentWorkoutPlan.id);
       plan = newPlan;
     } else {
       const randomIndex = Math.floor(Math.random() * availablePlans.length);
       plan = availablePlans[randomIndex];
     }
     
-    setGeneratedPlan(plan);
+    updateUser(currentUser.id, { currentWorkoutPlan: plan });
     setIsOpen(false);
   };
   
-  const handleNewPlanRequest = () => {
-    handleGenerate();
-  }
-  
-  const getAvailablePlansCount = () => {
-     if (!currentUser) return 0;
-     const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
-     const availablePlans = sampleWorkoutPlans[goal]?.[daysPerWeek as keyof typeof sampleWorkoutPlans[typeof goal]];
-     return availablePlans?.length || 0;
-  }
-
   return (
     <div className="w-full max-w-4xl space-y-6">
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -133,49 +114,6 @@ export function StaticWorkoutPlanGenerator() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      
-      {generatedPlan && (
-        <Card className="mt-6 col-span-full w-full">
-            <CardHeader>
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                    <div>
-                        <CardTitle className="font-headline text-2xl">Plan de Entrenamiento Sugerido</CardTitle>
-                        <CardDescription>
-                            Este es un plan de ejemplo para tu meta de {currentUser?.fitnessGoal}.
-                        </CardDescription>
-                    </div>
-                    <Button variant="outline" size="sm" onClick={handleNewPlanRequest} disabled={getAvailablePlansCount() <= 1}>
-                        <Repeat className="mr-2 h-4 w-4" />
-                        Sugerir Otro
-                    </Button>
-                </div>
-            </CardHeader>
-            <CardContent>
-                <Accordion type="single" collapsible className="w-full" defaultValue="Día 1">
-                {Object.entries(generatedPlan.week).map(([day, workout]) => (
-                    <AccordionItem value={day} key={day}>
-                    <AccordionTrigger className="font-headline text-lg capitalize">
-                        {day.replace('-', ' ')}: {workout.name}
-                    </AccordionTrigger>
-                    <AccordionContent>
-                       {workout.exercises.length > 0 ? (
-                          <ul className="prose prose-stone dark:prose-invert max-w-none space-y-2 pl-4">
-                            {workout.exercises.map((exercise, index) => (
-                                <li key={index}>
-                                    <strong>{exercise.name}:</strong> {exercise.sets}
-                                </li>
-                            ))}
-                          </ul>
-                       ) : (
-                          <p className="text-muted-foreground pl-4">Día de descanso.</p>
-                       )}
-                    </AccordionContent>
-                    </AccordionItem>
-                ))}
-                </Accordion>
-            </CardContent>
-        </Card>
-      )}
     </div>
   );
 }
