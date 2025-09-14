@@ -43,7 +43,6 @@ const pwaConfig = withPWA({
   dest: 'public',
   register: true,
   skipWaiting: true,
-  disable: process.env.NODE_ENV === 'development',
 });
 
-export default process.env.TURBOPACK ? nextConfig : pwaConfig(nextConfig);
+export default pwaConfig(nextConfig);
