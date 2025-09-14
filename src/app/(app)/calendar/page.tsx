@@ -3,13 +3,42 @@
 import { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { workouts } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
-import { isSameDay } from 'date-fns';
+import { isSameDay, addDays, getDay, startOfWeek, format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { es } from 'date-fns/locale';
 import { useUser } from '@/context/user-context';
+import type { Workout, UserProfile } from '@/types';
+
+const generateWorkoutsForDate = (date: Date, users: (UserProfile | null)[]): Workout[] => {
+  const generatedWorkouts: Workout[] = [];
+  
+  users.forEach(user => {
+    if (!user || !user.currentWorkoutPlan) return;
+
+    // getDay: Domingo es 0, Lunes es 1...
+    const dayIndex = getDay(date) === 0 ? 6 : getDay(date) - 1; // Lunes = 0, ..., Domingo = 6
+    const planDays = Object.keys(user.currentWorkoutPlan.week);
+    const planKey = planDays[dayIndex];
+    
+    if (!planKey) return;
+    
+    const workoutInfo = user.currentWorkoutPlan.week[planKey];
+    if (workoutInfo && workoutInfo.exercises.length > 0) {
+      generatedWorkouts.push({
+        id: `${user.id}-${format(date, 'yyyy-MM-dd')}`,
+        userId: user.id,
+        date: date.toISOString(),
+        activity: workoutInfo.name,
+        completed: false, // Default to not completed
+      });
+    }
+  });
+
+  return generatedWorkouts;
+};
+
 
 export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
@@ -22,7 +51,7 @@ export default function CalendarPage() {
   const allUsers = [currentUser, partnerUser];
 
   const selectedDayWorkouts = date
-    ? workouts.filter((workout) => isSameDay(new Date(workout.date), date))
+    ? generateWorkoutsForDate(date, allUsers)
     : [];
 
   return (
@@ -38,9 +67,7 @@ export default function CalendarPage() {
               locale={es}
               components={{
                 DayContent: ({ date }) => {
-                  const dayWorkouts = workouts.filter((workout) =>
-                    isSameDay(new Date(workout.date), date)
-                  );
+                  const dayWorkouts = generateWorkoutsForDate(date, allUsers);
                   if (dayWorkouts.length === 0)
                     return <div className="relative h-full w-full">{date.getDate()}</div>;
                   

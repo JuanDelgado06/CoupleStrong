@@ -1,9 +1,10 @@
 'use client';
 
 import { SummaryCard } from '@/components/dashboard/summary-card';
-import { workouts } from '@/lib/data';
-import { format } from 'date-fns';
+import { addDays, format, getDay, isSameDay, startOfWeek } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { useUser } from '@/context/user-context';
+import type { Workout } from '@/types';
 
 export default function DashboardPage() {
     const { currentUser, partnerUser } = useUser();
@@ -13,10 +14,36 @@ export default function DashboardPage() {
     }
 
     const today = new Date();
-    const todayWorkouts = workouts.filter(w => format(w.date, 'yyyy-MM-dd') === format(today, 'yyyy-MM-dd'));
+    
+    const generateTodayWorkout = (user: typeof currentUser): Workout | undefined => {
+        if (!user || !user.currentWorkoutPlan) return undefined;
+        
+        // getDay: Domingo es 0, Lunes es 1...
+        // startOfWeek: por defecto empieza en Domingo
+        // Usamos { weekStartsOn: 1 } para que la semana empiece en Lunes
+        const weekStartsOn = 1; 
+        const startOfCurrentWeek = startOfWeek(today, { weekStartsOn });
+        const dayIndex = getDay(today) === 0 ? 6 : getDay(today) - 1; // Lunes = 0, ..., Domingo = 6
+        
+        const planDays = Object.keys(user.currentWorkoutPlan.week);
+        const todayPlanKey = planDays[dayIndex];
+        
+        if (!todayPlanKey) return undefined;
 
-    const userWorkout = todayWorkouts.find(w => w.userId === currentUser.id);
-    const partnerWorkout = todayWorkouts.find(w => w.userId === partnerUser.id);
+        const todayWorkoutInfo = user.currentWorkoutPlan.week[todayPlanKey];
+        if (!todayWorkoutInfo || todayWorkoutInfo.exercises.length === 0) return undefined;
+
+        return {
+            id: `${user.id}-${format(today, 'yyyy-MM-dd')}`,
+            userId: user.id,
+            date: today.toISOString(),
+            activity: todayWorkoutInfo.name,
+            completed: false, // Por defecto, no está completado
+        };
+    };
+
+    const userWorkout = generateTodayWorkout(currentUser);
+    const partnerWorkout = generateTodayWorkout(partnerUser);
 
     return (
         <div className="flex flex-col gap-8">

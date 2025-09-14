@@ -2,16 +2,15 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { workouts } from '@/lib/data';
 import { Repeat } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, addDays, getDay } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { useUser } from '@/context/user-context';
 import { StaticWorkoutPlanGenerator } from '@/components/workouts/static-workout-plan-generator';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { sampleWorkoutPlans } from '@/lib/data';
-import type { SampleWorkoutPlans } from '@/types';
+import type { SampleWorkoutPlans, Workout } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function WorkoutsPage() {
@@ -22,16 +21,45 @@ export default function WorkoutsPage() {
   }
   
   const allUsers = [currentUser, partnerUser];
-  const upcomingWorkouts = workouts
-    .filter(w => new Date(w.date) >= new Date() && !w.completed)
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+  // Generate workouts for the next 7 days based on current plans
+  const upcomingWorkouts: Workout[] = [];
+  const today = new Date();
+  
+  for (let i = 0; i < 7; i++) {
+    const date = addDays(today, i);
+    // getDay(): 0 for Sunday, 1 for Monday...
+    const dayIndex = getDay(date) === 0 ? 6 : getDay(date) - 1; // Monday = 0, ... Sunday = 6
+
+    allUsers.forEach(user => {
+      if (user && user.currentWorkoutPlan) {
+        const planDays = Object.keys(user.currentWorkoutPlan.week);
+        const planKey = planDays[dayIndex];
+        if (planKey) {
+            const workoutInfo = user.currentWorkoutPlan.week[planKey];
+            if (workoutInfo && workoutInfo.exercises.length > 0) {
+              upcomingWorkouts.push({
+                id: `${user.id}-${format(date, 'yyyy-MM-dd')}`,
+                userId: user.id,
+                date: date.toISOString(),
+                activity: workoutInfo.name,
+                completed: false, // Assuming upcoming are not completed
+              });
+            }
+        }
+      }
+    });
+  }
+
+  // Sort by date
+  upcomingWorkouts.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
 
   const getAvailablePlansCount = () => {
     if (!currentUser || !currentUser.currentWorkoutPlan) return 0;
      const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
      const daysPerWeek = currentUser.currentWorkoutPlan.week ? Object.keys(currentUser.currentWorkoutPlan.week).filter(d => currentUser.currentWorkoutPlan?.week[d].exercises.length > 0).length : 0;
-     const daysKey = daysPerWeek === 3 ? '3' : daysPerWeek === 4 ? '4' : '5';
+     const daysKey = Object.keys(currentUser.currentWorkoutPlan.week).length === 5 ? '5' : (daysPerWeek >= 4 ? '4' : '3');
      const availablePlans = sampleWorkoutPlans[goal]?.[daysKey as keyof typeof sampleWorkoutPlans[typeof goal]];
      return availablePlans?.length || 0;
   }
@@ -41,7 +69,7 @@ export default function WorkoutsPage() {
     
     const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
     const daysPerWeek = Object.keys(currentUser.currentWorkoutPlan.week).filter(d => currentUser.currentWorkoutPlan?.week[d].exercises.length > 0).length;
-    const daysKey = daysPerWeek === 3 ? '3' : daysPerWeek === 4 ? '4' : '5';
+    const daysKey = Object.keys(currentUser.currentWorkoutPlan.week).length === 5 ? '5' : (daysPerWeek >= 4 ? '4' : '3');
     const availablePlans = sampleWorkoutPlans[goal]?.[daysKey as keyof typeof sampleWorkoutPlans[typeof goal]];
 
     if (!availablePlans || availablePlans.length === 0) {
@@ -128,7 +156,7 @@ export default function WorkoutsPage() {
                 {Object.entries(currentUser.currentWorkoutPlan.week).map(([day, workout]) => (
                     <AccordionItem value={day} key={day}>
                     <AccordionTrigger className="font-headline text-lg capitalize">
-                        {day.replace('-', ' ')}: {workout.name}
+                        {day.replace(/Día \d/, `Día ${day.split(' ')[1]}`)}: {workout.name}
                     </AccordionTrigger>
                     <AccordionContent>
                        {workout.exercises.length > 0 ? (

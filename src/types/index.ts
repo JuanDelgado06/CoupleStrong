@@ -24,7 +24,7 @@ export type UserProfile = {
 export type Workout = {
   id: string;
   userId: string;
-  date: Date;
+  date: string;
   activity: string;
   completed: boolean;
 };
@@ -88,6 +88,7 @@ export type Exercise = {
   name: string;
   group: 'Pecho' | 'Espalda' | 'Piernas' | 'Hombros y Brazos';
   description: string;
+  imageUrl?: string;
 };
 
 // --- Static Workout Plan Types ---
