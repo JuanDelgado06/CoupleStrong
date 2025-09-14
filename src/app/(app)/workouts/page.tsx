@@ -2,26 +2,29 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { workouts } from '@/lib/data';
-import { Dumbbell, Repeat, Target } from 'lucide-react';
+import { Dumbbell, Repeat } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useUser } from '@/context/user-context';
 import { StaticWorkoutPlanGenerator } from '@/components/workouts/static-workout-plan-generator';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { sampleWorkoutPlans } from '@/lib/data';
 import type { SampleWorkoutPlans } from '@/types';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function WorkoutsPage() {
-  const { currentUser, updateUser } = useUser();
-  const upcomingWorkouts = workouts.filter(w => w.date >= new Date() && !w.completed);
-
-  if (!currentUser) {
+  const { currentUser, partnerUser, updateUser } = useUser();
+  
+  if (!currentUser || !partnerUser) {
     return <div>Cargando perfil...</div>;
   }
+  
+  const allUsers = [currentUser, partnerUser];
+  const upcomingWorkouts = workouts
+    .filter(w => w.date >= new Date() && !w.completed)
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
 
-  const userUpcomingWorkouts = upcomingWorkouts.filter(w => w.userId === currentUser.id);
 
   const getAvailablePlansCount = () => {
     if (!currentUser || !currentUser.currentWorkoutPlan) return 0;
@@ -73,25 +76,31 @@ export default function WorkoutsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Plan de la Semana Actual de {currentUser.name}</CardTitle>
-          <CardDescription>Aquí están los entrenamientos programados para esta semana.</CardDescription>
+          <CardTitle>Próximos Entrenamientos</CardTitle>
+          <CardDescription>Aquí están las sesiones pendientes para ambos.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {userUpcomingWorkouts.length > 0 ? (
-              userUpcomingWorkouts.map(workout => (
-                <div key={workout.id} className="p-4 border rounded-lg flex items-start gap-4">
-                  <div className="bg-accent rounded-md p-2 text-accent-foreground mt-1">
-                    <Dumbbell className="w-5 h-5" />
+            {upcomingWorkouts.length > 0 ? (
+              upcomingWorkouts.map(workout => {
+                const user = allUsers.find(u => u.id === workout.userId);
+                if (!user) return null;
+                return (
+                  <div key={workout.id} className="p-4 border rounded-lg flex items-start gap-4">
+                    <Avatar className="h-10 w-10 border-2 border-primary mt-1">
+                      <AvatarImage src={user.avatarUrl ?? undefined} alt={user.name} />
+                      <AvatarFallback>{user.name[0]}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-semibold">{workout.activity}</p>
+                      <p className="text-sm text-muted-foreground">{user.name}</p>
+                      <p className="text-sm text-muted-foreground">{format(workout.date, 'eeee, MMM d', { locale: es })}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-semibold">{workout.activity}</p>
-                    <p className="text-sm text-muted-foreground">{format(workout.date, 'eeee, MMM d', { locale: es })}</p>
-                  </div>
-                </div>
-              ))
+                )
+              })
             ) : (
-              <p className="text-muted-foreground col-span-full">No hay próximos entrenamientos programados para {currentUser.name}.</p>
+              <p className="text-muted-foreground col-span-full">¡Buen trabajo! No hay entrenamientos pendientes.</p>
             )}
           </div>
         </CardContent>
