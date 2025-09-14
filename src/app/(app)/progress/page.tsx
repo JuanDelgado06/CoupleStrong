@@ -2,9 +2,9 @@
 
 import { ProgressChart } from '@/components/progress/progress-chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { progressData } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useUser } from '@/context/user-context';
+import type { ProgressMetric } from '@/types';
 
 export default function ProgressPage() {
   const { currentUser } = useUser();
@@ -13,7 +13,7 @@ export default function ProgressPage() {
     return <div>Cargando perfil...</div>;
   }
   
-  const userProgress = progressData[currentUser.id as keyof typeof progressData];
+  const userProgress: ProgressMetric[] = currentUser.progress || [];
 
   return (
     <div className="space-y-8">

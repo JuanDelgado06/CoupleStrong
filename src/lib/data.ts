@@ -15,6 +15,12 @@ export const users: UserProfile[] = [
     gender: "male",
     activityLevel: 1.55,
     completedWorkouts: [],
+    progress: [
+      { date: 'Ene', weight: 70, bodyFat: 15 },
+      { date: 'Feb', weight: 71, bodyFat: 14.5 },
+      { date: 'Mar', weight: 72, bodyFat: 14 },
+      { date: 'Abr', weight: 73, bodyFat: 13.8 },
+    ]
   },
   { 
     id: 'user-2', 
@@ -27,23 +33,14 @@ export const users: UserProfile[] = [
     gender: "female",
     activityLevel: 1.375,
     completedWorkouts: [],
+    progress: [
+      { date: 'Ene', weight: 65, bodyFat: 25 },
+      { date: 'Feb', weight: 64, bodyFat: 24 },
+      { date: 'Mar', weight: 63, bodyFat: 23.5 },
+      { date: 'Abr', weight: 62.5, bodyFat: 22.8 },
+    ]
   },
 ];
-
-export const progressData: { [key: string]: ProgressMetric[] } = {
-  'user-1': [
-    { date: 'Ene', weight: 70, bodyFat: 15 },
-    { date: 'Feb', weight: 71, bodyFat: 14.5 },
-    { date: 'Mar', weight: 72, bodyFat: 14 },
-    { date: 'Abr', weight: 73, bodyFat: 13.8 },
-  ],
-  'user-2': [
-    { date: 'Ene', weight: 65, bodyFat: 25 },
-    { date: 'Feb', weight: 64, bodyFat: 24 },
-    { date: 'Mar', weight: 63, bodyFat: 23.5 },
-    { date: 'Abr', weight: 62.5, bodyFat: 22.8 },
-  ],
-};
 
 export const notifications: Notification[] = [
     { id: 'n1', userId: 'user-1', message: '¡Mi Amorcito acaba de completar un entrenamiento!', date: new Date(), read: false },

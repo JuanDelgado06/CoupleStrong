@@ -20,6 +20,7 @@ export type UserProfile = {
   currentDiet?: WeeklyDiet | null;
   currentWorkoutPlan?: StaticWorkoutPlan | null;
   completedWorkouts?: string[];
+  progress?: ProgressMetric[];
 };
 
 export type Workout = {
