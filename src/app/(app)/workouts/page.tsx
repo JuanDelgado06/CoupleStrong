@@ -10,8 +10,12 @@ import { StaticWorkoutPlanGenerator } from '@/components/workouts/static-workout
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { sampleWorkoutPlans } from '@/lib/data';
-import type { SampleWorkoutPlans, UserProfile, Workout } from '@/types';
+import type { SampleWorkoutPlans, UserProfile, Workout, WorkoutDay } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+interface UpcomingWorkout extends Workout {
+  details: WorkoutDay | null;
+}
 
 export default function WorkoutsPage() {
   const { currentUser, partnerUser, updateUser } = useUser();
@@ -21,7 +25,7 @@ export default function WorkoutsPage() {
   }
   
   // Finds the very next workout for a user, starting from today.
-  const findNextWorkout = (user: UserProfile): Workout | null => {
+  const findNextWorkout = (user: UserProfile): UpcomingWorkout | null => {
     if (!user.currentWorkoutPlan) return null;
 
     const today = new Date();
@@ -41,6 +45,7 @@ export default function WorkoutsPage() {
             date: date.toISOString(),
             activity: workoutInfo.name,
             completed: false,
+            details: workoutInfo,
           };
         }
       }
@@ -50,7 +55,7 @@ export default function WorkoutsPage() {
 
   const nextCurrentUserWorkout = findNextWorkout(currentUser);
   const nextPartnerUserWorkout = findNextWorkout(partnerUser);
-  const upcomingWorkouts = [nextCurrentUserWorkout, nextPartnerUserWorkout].filter(Boolean) as Workout[];
+  const upcomingWorkouts = [nextCurrentUserWorkout, nextPartnerUserWorkout].filter(Boolean) as UpcomingWorkout[];
   
   const getAvailablePlansCount = () => {
     if (!currentUser || !currentUser.currentWorkoutPlan) return 0;
@@ -105,31 +110,50 @@ export default function WorkoutsPage() {
           <CardTitle>Próximos Entrenamientos</CardTitle>
           <CardDescription>La siguiente sesión programada para cada uno.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
+        <CardContent className="space-y-2">
+           <Accordion type="single" collapsible className="w-full grid gap-3 sm:grid-cols-2">
             {upcomingWorkouts.length > 0 ? (
               upcomingWorkouts.map(workout => {
                 const user = workout.userId === currentUser.id ? currentUser : partnerUser;
                 return (
-                  <div key={workout.id} className="p-4 border rounded-lg flex items-start gap-4">
-                    <Avatar className="h-10 w-10 border-2 border-primary mt-1">
-                      <AvatarImage src={user.avatarUrl ?? undefined} alt={user.name} />
-                      <AvatarFallback>{user.name[0]}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <p className="font-semibold">{workout.activity}</p>
-                      <p className="text-sm text-muted-foreground">{user.name}</p>
-                      <p className="text-sm text-muted-foreground capitalize">{format(new Date(workout.date), 'eeee, d MMM', { locale: es })}</p>
-                    </div>
-                  </div>
+                  <AccordionItem value={workout.id} key={workout.id} className="border rounded-lg px-4">
+                    <AccordionTrigger className="py-4 hover:no-underline">
+                        <div className="flex items-start gap-4 text-left">
+                           <Avatar className="h-10 w-10 border-2 border-primary mt-1">
+                            <AvatarImage src={user.avatarUrl ?? undefined} alt={user.name} />
+                            <AvatarFallback>{user.name[0]}</AvatarFallback>
+                           </Avatar>
+                           <div>
+                            <p className="font-semibold">{workout.activity}</p>
+                            <p className="text-sm text-muted-foreground">{user.name}</p>
+                            <p className="text-sm text-muted-foreground capitalize">{format(new Date(workout.date), 'eeee, d MMM', { locale: es })}</p>
+                           </div>
+                        </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                       {workout.details && workout.details.exercises.length > 0 ? (
+                          <ul className="prose prose-stone dark:prose-invert max-w-none space-y-2 pl-4 pb-4">
+                            {workout.details.exercises.map((exercise, index) => (
+                                <li key={index}>
+                                    <strong>{exercise.name}:</strong> {exercise.sets}
+                                </li>
+                            ))}
+                          </ul>
+                       ) : (
+                          <p className="text-muted-foreground pl-4 pb-4">No hay ejercicios detallados para este día.</p>
+                       )}
+                    </AccordionContent>
+                  </AccordionItem>
                 )
               })
             ) : (
-              <p className="text-muted-foreground col-span-full">No hay entrenamientos programados para los próximos 7 días.</p>
+              <p className="text-muted-foreground col-span-full p-4">No hay entrenamientos programados para los próximos 7 días.</p>
             )}
-            {!nextCurrentUserWorkout && <p className="text-muted-foreground text-sm p-4 border rounded-lg">No se encontró próximo entrenamiento para {currentUser.name}.</p>}
-            {!nextPartnerUserWorkout && <p className="text-muted-foreground text-sm p-4 border rounded-lg">No se encontró próximo entrenamiento para {partnerUser.name}.</p>}
-          </div>
+           </Accordion>
+           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2 pt-2">
+             {!nextCurrentUserWorkout && <p className="text-muted-foreground text-sm p-4 border rounded-lg">No se encontró próximo entrenamiento para {currentUser.name}.</p>}
+             {!nextPartnerUserWorkout && <p className="text-muted-foreground text-sm p-4 border rounded-lg">No se encontró próximo entrenamiento para {partnerUser.name}.</p>}
+           </div>
         </CardContent>
       </Card>
       
