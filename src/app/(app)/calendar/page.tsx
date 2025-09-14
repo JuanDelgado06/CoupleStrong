@@ -5,12 +5,12 @@ import { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
 import { getDay, format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { es } from 'date-fns/locale';
 import { useUser } from '@/context/user-context';
 import type { Workout, UserProfile } from '@/types';
+import { Button } from '@/components/ui/button';
 
 // Map day index from getDay() (Sunday=0, Monday=1, ..., Saturday=6) to workout plan keys
 const dayMapping: { [key: number]: string } = {
