@@ -122,7 +122,7 @@ export const sampleWeeklyDiets: SampleDiets = {
 
 // --- RUTINAS SIMPLIFICADAS Y MEJORADAS ---
 
-const planVolumenHombre: SampleWorkoutPlans = {
+export const sampleWorkoutPlans: SampleWorkoutPlans = {
   'muscle-gain': {
     '4': [
       {
@@ -136,11 +136,22 @@ const planVolumenHombre: SampleWorkoutPlans = {
           'Día 5': { name: 'Pierna (Hipertrofia)', exercises: [ { name: 'Zancadas con mancuernas', sets: '4x10-12 por pierna' }, { name: 'Curl Femoral', sets: '3x12-15' }, { name: 'Extensiones de Cuádriceps', sets: '3x12-15' }, { name: 'Abductores en máquina', sets: '3x15' } ] },
         }
       }
+    ],
+    '5': [
+      {
+        id: 'mg-h-5-1',
+        name: 'Push/Pull/Legs + Upper/Lower',
+        week: {
+          'Día 1': { name: 'Push (Pecho, Hombro, Tríceps)', exercises: [ { name: 'Press de Banca', sets: '4x8-10' }, { name: 'Press Militar', sets: '3x10' }, { name: 'Aperturas en cable', sets: '3x12' }, { name: 'Extensiones de Tríceps', sets: '3x12' } ] },
+          'Día 2': { name: 'Pull (Espalda, Bíceps)', exercises: [ { name: 'Dominadas', sets: '4xAl Fallo' }, { name: 'Remo con Barra', sets: '4x8-10' }, { name: 'Face Pulls', sets: '3x15' }, { name: 'Curl de Bíceps', sets: '3x12' } ] },
+          'Día 3': { name: 'Legs (Pierna Completa)', exercises: [ { name: 'Sentadillas', sets: '4x8-10' }, { name: 'Peso Muerto Rumano', sets: '3x12' }, { name: 'Prensa', sets: '3x12' }, { name: 'Elevación de Gemelos', sets: '4x15' } ] },
+          'Día 4': { name: 'Descanso', exercises: [] },
+          'Día 5': { name: 'Upper Body (Torso)', exercises: [ { name: 'Press Inclinado', sets: '4x10' }, { name: 'Jalón al pecho', sets: '4x12' }, { name: 'Elevaciones Laterales', sets: '4x15' }, { name: 'Curl Martillo', sets: '3x12' } ] },
+          'Día 6': { name: 'Lower Body (Pierna y Glúteo)', exercises: [ { name: 'Zancadas', sets: '4x12 por pierna' }, { name: 'Curl Femoral', sets: '4x15' }, { name: 'Extensiones de Cuádriceps', sets: '4x15' }, { name: 'Hip Thrust', sets: '4x12' } ] },
+        }
+      }
     ]
-  }
-};
-
-const planTonificacionMujer: SampleWorkoutPlans = {
+  },
   'fat-loss': {
     '4': [
        {
@@ -154,11 +165,21 @@ const planTonificacionMujer: SampleWorkoutPlans = {
           'Día 5': { name: 'Cardio HIIT y Abdominales', exercises: [ { name: '15 min de intervalos (correr, saltar...)' , sets: '' }, { name: 'Crunch abdominal', sets: '3x20' }, { name: 'Plancha lateral', sets: '3x30s por lado' } ] },
         }
       }
+    ],
+    '5': [
+      {
+        id: 'fl-m-5-1',
+        name: 'Fuerza 3 días + Cardio 2 días',
+        week: {
+          'Día 1': { name: 'Full Body A (Énfasis Glúteo)', exercises: [ { name: 'Hip Thrust', sets: '4x12' }, { name: 'Sentadilla dividida', sets: '3x15 por pierna' }, { name: 'Remo en polea', sets: '3x15' }, { name: 'Press de banca con mancuernas', sets: '3x15' } ] },
+          'Día 2': { name: 'Cardio HIIT', exercises: [ { name: '20 min de intervalos (burpees, saltos...)' , sets: '' }, { name: 'Plancha', sets: '4x45s' } ] },
+          'Día 3': { name: 'Full Body B (Énfasis Pierna)', exercises: [ { name: 'Peso Muerto Rumano', sets: '4x12' }, { name: 'Prensa de Piernas', sets: '3x15' }, { name: 'Jalón al pecho', sets: '3x15' }, { name: 'Press de Hombro', sets: '3x15' } ] },
+          'Día 4': { name: 'Cardio LISS (Baja Intensidad)', exercises: [ { name: '45-60 min caminando rápido o elíptica' , sets: '' } ] },
+          'Día 5': { name: 'Full Body C (Metabólico)', exercises: [ { name: 'Sentadilla Goblet', sets: '3x20' }, { name: 'Flexiones', sets: '3xAl Fallo' }, { name: 'Zancadas caminando', sets: '3x20 por pierna' }, { name: 'Plancha con remo', sets: '3x12 por brazo' } ] },
+        }
+      }
     ]
-  }
-};
-
-const planMantenimientoGeneral: SampleWorkoutPlans = {
+  },
   'maintenance': {
     '3': [
       {
@@ -172,13 +193,19 @@ const planMantenimientoGeneral: SampleWorkoutPlans = {
           'Día 5': { name: 'Full Body C', exercises: [ { name: 'Prensa de Piernas', sets: '3x12-15' }, { name: 'Flexiones', sets: '3xAl fallo' }, { name: 'Remo en polea baja', sets: '3x12-15' }, { name: 'Extensiones de Tríceps', sets: '2x15' } ] },
         }
       }
+    ],
+    '5': [
+      {
+        id: 'm-5-1',
+        name: 'Mantenimiento 5 Días (Fuerza + Cardio)',
+        week: {
+          'Día 1': { name: 'Full Body A', exercises: [ { name: 'Sentadillas', sets: '4x10' }, { name: 'Press de Banca', sets: '4x10' }, { name: 'Remo con Barra', sets: '4x10' } ] },
+          'Día 2': { name: 'Cardio y Core', exercises: [ { name: '30 min cardio moderado' , sets: '' }, { name: 'Plancha', sets: '3x60s' }, { name: 'Crunch', sets: '3x20' } ] },
+          'Día 3': { name: 'Full Body B', exercises: [ { name: 'Peso Muerto', sets: '4x8' }, { name: 'Press Militar', sets: '4x10' }, { name: 'Jalón al pecho', sets: '4x12' } ] },
+          'Día 4': { name: 'Cardio y Movilidad', exercises: [ { name: '20 min cardio ligero' , sets: '' }, { name: 'Estiramientos dinámicos y foam roller' , sets: '15 min' } ] },
+          'Día 5': { name: 'Full Body C', exercises: [ { name: 'Prensa de Piernas', sets: '4x12' }, { name: 'Flexiones', sets: '4xAl Fallo' }, { name: 'Remo con mancuernas', sets: '4x12' } ] },
+        }
+      }
     ]
   }
-};
-
-// Se combinan todos los planes en una sola estructura.
-export const sampleWorkoutPlans: SampleWorkoutPlans = {
-  'muscle-gain': { ...planVolumenHombre['muscle-gain'] },
-  'fat-loss': { ...planTonificacionMujer['fat-loss'] },
-  'maintenance': { ...planMantenimientoGeneral['maintenance'] }
 };
