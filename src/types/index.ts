@@ -19,6 +19,7 @@ export type UserProfile = {
   wheyCalories?: string;
   currentDiet?: WeeklyDiet | null;
   currentWorkoutPlan?: StaticWorkoutPlan | null;
+  completedWorkouts?: string[];
 };
 
 export type Workout = {

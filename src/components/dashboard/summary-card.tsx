@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -5,9 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { UserProfile, Workout } from '@/types';
-import { CheckCircle2, Circle, MoreHorizontal } from 'lucide-react';
+import { CheckCircle2, Circle, MoreHorizontal, Check } from 'lucide-react';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
+import { useUser } from '@/context/user-context';
+import { startOfWeek, eachDayOfInterval, getDay } from 'date-fns';
 
 type SummaryCardProps = {
   user: UserProfile;
@@ -15,8 +18,44 @@ type SummaryCardProps = {
 };
 
 export function SummaryCard({ user, workout }: SummaryCardProps) {
+  const { updateUser } = useUser();
   const macros = user.macros || { calories: 0, protein: 0, carbs: 0, fat: 0 };
   
+  const toggleWorkoutCompletion = (workoutId: string) => {
+    const completed = user.completedWorkouts || [];
+    const isCompleted = completed.includes(workoutId);
+    
+    const newCompletedWorkouts = isCompleted
+      ? completed.filter(id => id !== workoutId)
+      : [...completed, workoutId];
+
+    updateUser(user.id, { completedWorkouts: newCompletedWorkouts });
+  };
+  
+  const isWorkoutCompleted = workout ? (user.completedWorkouts || []).includes(workout.id) : false;
+
+  const weekStartsOn = 1; // Lunes
+  const today = new Date();
+  const startOfThisWeek = startOfWeek(today, { weekStartsOn });
+  const endOfThisWeek = new Date(startOfThisWeek);
+  endOfThisWeek.setDate(endOfThisWeek.getDate() + 6);
+  
+  const weekDays = eachDayOfInterval({ start: startOfThisWeek, end: endOfThisWeek });
+  
+  const totalWeeklyWorkouts = user.currentWorkoutPlan 
+    ? Object.values(user.currentWorkoutPlan.week).filter(day => day.exercises.length > 0).length
+    : 0;
+
+  const completedThisWeek = user.completedWorkouts?.filter(id => {
+      // El ID del workout es `userId-yyyy-MM-dd`
+      const dateStr = id.split('-').slice(1).join('-');
+      const workoutDate = new Date(dateStr);
+      // Validamos que la fecha sea de esta semana
+      return workoutDate >= startOfThisWeek && workoutDate <= endOfThisWeek;
+  }).length || 0;
+
+  const weeklyProgress = totalWeeklyWorkouts > 0 ? (completedThisWeek / totalWeeklyWorkouts) * 100 : 0;
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -40,8 +79,8 @@ export function SummaryCard({ user, workout }: SummaryCardProps) {
             </p>
           </div>
           {workout && (
-            <Badge variant={workout.completed ? 'default' : 'secondary'}>
-              {workout.completed ? (
+            <Button variant={isWorkoutCompleted ? 'default' : 'secondary'} size="sm" onClick={() => toggleWorkoutCompletion(workout.id)}>
+              {isWorkoutCompleted ? (
                 <>
                   <CheckCircle2 className="h-4 w-4 mr-2" />
                   Hecho
@@ -52,15 +91,15 @@ export function SummaryCard({ user, workout }: SummaryCardProps) {
                    Pendiente
                 </>
               )}
-            </Badge>
+            </Button>
           )}
         </div>
         <div className="grid gap-2">
           <div className="flex justify-between text-sm text-muted-foreground">
             <span>Meta Semanal</span>
-            <span>2/4 Entrenamientos</span>
+            <span>{completedThisWeek}/{totalWeeklyWorkouts} Entrenamientos</span>
           </div>
-          <Progress value={50} aria-label="Progreso de entrenamiento semanal" />
+          <Progress value={weeklyProgress} aria-label="Progreso de entrenamiento semanal" />
         </div>
         <div className="grid gap-2">
             <p className="text-sm font-medium text-muted-foreground">Nutrición</p>

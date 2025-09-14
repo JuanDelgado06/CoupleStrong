@@ -12,6 +12,7 @@ export const users: UserProfile[] = [
     height: "175",
     gender: "male",
     activityLevel: 1.55,
+    completedWorkouts: [],
   },
   { 
     id: 'user-2', 
@@ -23,6 +24,7 @@ export const users: UserProfile[] = [
     height: "165",
     gender: "female",
     activityLevel: 1.375,
+    completedWorkouts: [],
   },
 ];
 

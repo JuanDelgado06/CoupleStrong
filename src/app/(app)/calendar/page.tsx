@@ -12,7 +12,7 @@ import { es } from 'date-fns/locale';
 import { useUser } from '@/context/user-context';
 import type { Workout, UserProfile } from '@/types';
 
-// Map day index from getDay() (Monday=1, ..., Sunday=0) to workout plan keys
+// Map day index from getDay() (Sunday=0, Monday=1, ..., Saturday=6) to workout plan keys
 const dayMapping: { [key: number]: string } = {
   1: 'Día 1', // Lunes
   2: 'Día 2', // Martes
@@ -31,41 +31,39 @@ const generateWorkoutsForDate = (date: Date, users: (UserProfile | null)[]): Wor
   
   users.forEach(user => {
     if (!user || !user.currentWorkoutPlan) return;
-
-    // Get the keys of the workout days that have exercises
-    const workoutDays = Object.keys(user.currentWorkoutPlan.week).filter(
-        (dayKey) => user.currentWorkoutPlan?.week[dayKey]?.exercises.length > 0
-    );
     
-    // Find the current day's key in the user's plan
-    // This is more robust than relying on array index
-    const planDayKey = Object.keys(user.currentWorkoutPlan.week).find(key => {
-        // Example: if plan has 3 workout days, 'Día 1', 'Día 3', 'Día 5'
-        // And today is Monday (dayIndex 1), we need to check if the user trains on their 'Día 1'
-        // This logic assumes a simple mapping which might not be perfect,
-        // but is better than index-based. A more robust solution would require
-        // associating calendar days with workout days in the user profile.
-        
-        // This simplified logic finds the N-th training day of the week.
-        const dayIndexInPlan = Object.keys(user.currentWorkoutPlan.week).indexOf(key);
-        const dayOfWeekIndex = (getDay(date) + 6) % 7; // Monday = 0, Sunday = 6
-        
-        // Let's stick to a simpler, more direct mapping.
-        // We find the 'Día X' that corresponds to the day of the week.
-        const planKeyForToday = Object.keys(user.currentWorkoutPlan.week)[dayOfWeekIndex];
-        return key === planKeyForToday;
-    });
+    // Get the keys of the workout days that have exercises
+    const workoutDaysWithContent = Object.keys(user.currentWorkoutPlan.week).filter(
+      (dayKey) => user.currentWorkoutPlan?.week[dayKey]?.exercises.length > 0
+    );
 
-    const workoutInfo = planDayKey ? user.currentWorkoutPlan.week[planDayKey] : undefined;
+    // This logic relies on the order of days in the plan.
+    // Example: a 4-day plan might be on Mon, Tue, Thu, Fri.
+    // getDay() gives us the day of the calendar week. We need to find if *that* calendar day
+    // corresponds to a workout day in the user's plan.
+    
+    // Convert calendar day of week (Sun=0) to an index that matches plan structure (Mon=0, Tue=1...)
+    const dayIndexForPlan = (dayOfWeek + 6) % 7; // Monday = 0, ..., Sunday = 6
+    
+    // Get the keys of the workout plan days
+    const planDayKeys = Object.keys(user.currentWorkoutPlan.week);
 
-    if (workoutInfo && workoutInfo.exercises.length > 0) {
-      generatedWorkouts.push({
-        id: `${user.id}-${format(date, 'yyyy-MM-dd')}`,
-        userId: user.id,
-        date: date.toISOString(),
-        activity: workoutInfo.name,
-        completed: false, // Default to not completed
-      });
+    if (dayIndexForPlan < planDayKeys.length) {
+      const planKeyForToday = planDayKeys[dayIndexForPlan];
+      const workoutInfo = user.currentWorkoutPlan.week[planKeyForToday];
+      
+      if (workoutInfo && workoutInfo.exercises.length > 0) {
+        const workoutId = `${user.id}-${format(date, 'yyyy-MM-dd')}`;
+        const isCompleted = user.completedWorkouts?.includes(workoutId) || false;
+
+        generatedWorkouts.push({
+          id: workoutId,
+          userId: user.id,
+          date: date.toISOString(),
+          activity: workoutInfo.name,
+          completed: isCompleted,
+        });
+      }
     }
   });
 
@@ -75,7 +73,7 @@ const generateWorkoutsForDate = (date: Date, users: (UserProfile | null)[]): Wor
 
 export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
-  const { currentUser, partnerUser } = useUser();
+  const { currentUser, partnerUser, updateUser } = useUser();
 
   if (!currentUser || !partnerUser) {
     return <div>Cargando calendario...</div>
@@ -86,6 +84,20 @@ export default function CalendarPage() {
   const selectedDayWorkouts = date
     ? generateWorkoutsForDate(date, allUsers)
     : [];
+
+  const toggleWorkoutCompletion = (workoutId: string, userId: string) => {
+    const user = allUsers.find(u => u?.id === userId);
+    if (!user) return;
+
+    const completed = user.completedWorkouts || [];
+    const isCompleted = completed.includes(workoutId);
+    
+    const newCompletedWorkouts = isCompleted
+      ? completed.filter(id => id !== workoutId)
+      : [...completed, workoutId];
+
+    updateUser(user.id, { completedWorkouts: newCompletedWorkouts });
+  };
 
   return (
     <div className="grid gap-8 md:grid-cols-3">
@@ -104,15 +116,15 @@ export default function CalendarPage() {
                   if (dayWorkouts.length === 0)
                     return <div className="relative h-full w-full">{date.getDate()}</div>;
                   
-                  const user1Workout = dayWorkouts.some(w => w.userId === currentUser.id);
-                  const user2Workout = dayWorkouts.some(w => w.userId === partnerUser.id);
+                  const user1Workout = dayWorkouts.find(w => w.userId === currentUser.id);
+                  const user2Workout = dayWorkouts.find(w => w.userId === partnerUser.id);
 
                   return (
                     <div className="relative h-full w-full">
                       {date.getDate()}
                       <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-1">
-                        {user1Workout && <div className="h-1.5 w-1.5 rounded-full bg-primary" />}
-                        {user2Workout && <div className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                        {user1Workout && <div className={cn("h-1.5 w-1.5 rounded-full", user1Workout.completed ? "bg-green-500" : "bg-primary")} />}
+                        {user2Workout && <div className={cn("h-1.5 w-1.5 rounded-full", user2Workout.completed ? "bg-green-500" : "bg-accent")} />}
                       </div>
                     </div>
                   );
@@ -148,12 +160,14 @@ export default function CalendarPage() {
                             <p className="text-sm text-muted-foreground">{user?.name}</p>
                         </div>
                     </div>
-                    <Badge
+                    <Button
                       variant={workout.completed ? 'default' : 'secondary'}
-                      className={cn(workout.completed && 'bg-green-500 text-white')}
+                      size="sm"
+                      onClick={() => toggleWorkoutCompletion(workout.id, workout.userId)}
+                      className={cn(workout.completed && 'bg-green-500 text-white hover:bg-green-600')}
                     >
                       {workout.completed ? 'Completado' : 'Pendiente'}
-                    </Badge>
+                    </Button>
                   </div>
                 );
               })
@@ -166,4 +180,3 @@ export default function CalendarPage() {
     </div>
   );
 }
-
