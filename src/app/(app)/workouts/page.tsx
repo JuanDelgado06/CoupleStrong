@@ -29,7 +29,6 @@ export default function WorkoutsPage() {
               Tus planes de fitness personalizados y tu horario actual.
             </p>
         </div>
-        <StaticWorkoutPlanGenerator />
       </div>
 
       <Card>
@@ -90,6 +89,10 @@ export default function WorkoutsPage() {
           </Tabs>
         </CardContent>
       </Card>
+
+      <div className="flex flex-col items-center">
+        <StaticWorkoutPlanGenerator />
+      </div>
 
     </div>
   );
