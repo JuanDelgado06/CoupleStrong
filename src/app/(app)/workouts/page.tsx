@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { workouts, exercises } from '@/lib/data';
+import { workouts } from '@/lib/data';
 import { Dumbbell, Repeat, Target } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -16,7 +16,6 @@ import type { SampleWorkoutPlans } from '@/types';
 export default function WorkoutsPage() {
   const { currentUser, updateUser } = useUser();
   const upcomingWorkouts = workouts.filter(w => w.date >= new Date() && !w.completed);
-  const exerciseGroups = [...new Set(exercises.map(e => e.group))];
 
   if (!currentUser) {
     return <div>Cargando perfil...</div>;
