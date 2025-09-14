@@ -14,6 +14,7 @@ export type UserProfile = {
   gender?: 'male' | 'female';
   activityLevel?: number;
   targetWeight?: string;
+  startWeight?: string;
   usesWhey?: boolean;
   wheyProtein?: string;
   wheyCalories?: string;

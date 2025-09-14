@@ -10,17 +10,13 @@ export const users: UserProfile[] = [
     avatarUrl: 'https://picsum.photos/seed/user1/200/200', 
     fitnessGoal: 'muscle gain',
     macros: { calories: 2500, protein: 180, carbs: 250, fat: 80 },
-    weight: "70",
+    weight: "73",
     height: "175",
     gender: "male",
     activityLevel: 1.55,
+    startWeight: "70",
+    targetWeight: "75",
     completedWorkouts: [],
-    progress: [
-      { date: 'Ene', weight: 70, bodyFat: 15 },
-      { date: 'Feb', weight: 71, bodyFat: 14.5 },
-      { date: 'Mar', weight: 72, bodyFat: 14 },
-      { date: 'Abr', weight: 73, bodyFat: 13.8 },
-    ]
   },
   { 
     id: 'user-2', 
@@ -28,17 +24,13 @@ export const users: UserProfile[] = [
     avatarUrl: 'https://picsum.photos/seed/user2/200/200', 
     fitnessGoal: 'fat loss',
     macros: { calories: 1800, protein: 150, carbs: 150, fat: 60 },
-    weight: "60",
+    weight: "62.5",
     height: "165",
     gender: "female",
     activityLevel: 1.375,
+    startWeight: "65",
+    targetWeight: "60",
     completedWorkouts: [],
-    progress: [
-      { date: 'Ene', weight: 65, bodyFat: 25 },
-      { date: 'Feb', weight: 64, bodyFat: 24 },
-      { date: 'Mar', weight: 63, bodyFat: 23.5 },
-      { date: 'Abr', weight: 62.5, bodyFat: 22.8 },
-    ]
   },
 ];
 

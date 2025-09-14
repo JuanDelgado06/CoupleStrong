@@ -1,10 +1,9 @@
 'use client';
 
-import { ProgressChart } from '@/components/progress/progress-chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useUser } from '@/context/user-context';
-import type { ProgressMetric } from '@/types';
+import { WeightProgressBar } from '@/components/progress/weight-progress-bar';
 
 export default function ProgressPage() {
   const { currentUser } = useUser();
@@ -13,8 +12,6 @@ export default function ProgressPage() {
     return <div>Cargando perfil...</div>;
   }
   
-  const userProgress: ProgressMetric[] = currentUser.progress || [];
-
   return (
     <div className="space-y-8">
       <div>
@@ -34,7 +31,7 @@ export default function ProgressPage() {
               <CardTitle className="text-2xl">Progreso de {currentUser.name}</CardTitle>
             </CardHeader>
             <CardContent>
-              <ProgressChart user={currentUser} data={userProgress} />
+              <WeightProgressBar user={currentUser} />
             </CardContent>
           </Card>
       </div>
