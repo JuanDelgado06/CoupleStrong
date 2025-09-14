@@ -20,7 +20,7 @@ type ProgressChartProps = {
 const chartConfig = {
   weight: {
     label: 'Peso (kg)',
-    color: 'hsl(var(--primary))',
+    color: 'hsl(var(--chart-1))',
   },
   bodyFat: {
     label: 'Grasa Corporal (%)',
@@ -29,11 +29,13 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function ProgressChart({ user, data }: ProgressChartProps) {
+  const chartData = data || [];
+
   return (
     <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
       <AreaChart
         accessibilityLayer
-        data={data}
+        data={chartData}
         margin={{
           left: 12,
           right: 12,
@@ -46,25 +48,25 @@ export function ProgressChart({ user, data }: ProgressChartProps) {
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => value}
+          tickFormatter={(value) => value.slice(0, 3)}
         />
         <YAxis
           yAxisId="left"
+          dataKey="weight"
           tickLine={false}
           axisLine={false}
           tickMargin={8}
           tickCount={5}
-          domain={['auto', 'auto']}
           name="Peso"
         />
         <YAxis
           yAxisId="right"
+          dataKey="bodyFat"
           orientation="right"
           tickLine={false}
           axisLine={false}
           tickMargin={8}
           tickCount={5}
-          domain={['auto', 'auto']}
           name="Grasa Corporal"
         />
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
@@ -77,6 +79,7 @@ export function ProgressChart({ user, data }: ProgressChartProps) {
           stroke="var(--color-weight)"
           stackId="a"
           yAxisId="left"
+          name="Peso (kg)"
         />
         <Area
           dataKey="bodyFat"
@@ -86,10 +89,9 @@ export function ProgressChart({ user, data }: ProgressChartProps) {
           stroke="var(--color-bodyFat)"
           stackId="b"
           yAxisId="right"
+          name="Grasa Corporal (%)"
         />
       </AreaChart>
     </ChartContainer>
   );
 }
-
-    
