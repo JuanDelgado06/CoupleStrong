@@ -1,8 +1,9 @@
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { workouts } from '@/lib/data';
-import { Dumbbell, Repeat } from 'lucide-react';
+import { Repeat } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { useUser } from '@/context/user-context';
@@ -22,8 +23,8 @@ export default function WorkoutsPage() {
   
   const allUsers = [currentUser, partnerUser];
   const upcomingWorkouts = workouts
-    .filter(w => w.date >= new Date() && !w.completed)
-    .sort((a, b) => a.date.getTime() - b.date.getTime());
+    .filter(w => new Date(w.date) >= new Date() && !w.completed)
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
 
   const getAvailablePlansCount = () => {
@@ -83,7 +84,7 @@ export default function WorkoutsPage() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {upcomingWorkouts.length > 0 ? (
               upcomingWorkouts.map(workout => {
-                const user = allUsers.find(u => u.id === workout.userId);
+                const user = allUsers.find(u => u && u.id === workout.userId);
                 if (!user) return null;
                 return (
                   <div key={workout.id} className="p-4 border rounded-lg flex items-start gap-4">
@@ -94,7 +95,7 @@ export default function WorkoutsPage() {
                     <div>
                       <p className="font-semibold">{workout.activity}</p>
                       <p className="text-sm text-muted-foreground">{user.name}</p>
-                      <p className="text-sm text-muted-foreground">{format(workout.date, 'eeee, MMM d', { locale: es })}</p>
+                      <p className="text-sm text-muted-foreground">{format(new Date(workout.date), 'eeee, d MMM', { locale: es })}</p>
                     </div>
                   </div>
                 )

@@ -27,10 +27,10 @@ export const users: UserProfile[] = [
 ];
 
 export const workouts: Workout[] = [
-  { id: 'w1', userId: 'user-1', date: new Date(), activity: 'Fuerza del Tren Superior', completed: true },
-  { id: 'w2', userId: 'user-2', date: new Date(), activity: 'Cardio & Core', completed: false },
-  { id: 'w3', userId: 'user-1', date: add(new Date(), {days: 2}), activity: 'Potencia del Tren Inferior', completed: false },
-  { id: 'w4', userId: 'user-2', date: add(new Date(), {days: 2}), activity: 'HIIT de Cuerpo Completo', completed: false },
+  { id: 'w1', userId: 'user-1', date: new Date().toISOString(), activity: 'Fuerza del Tren Superior', completed: true },
+  { id: 'w2', userId: 'user-2', date: new Date().toISOString(), activity: 'Cardio & Core', completed: false },
+  { id: 'w3', userId: 'user-1', date: add(new Date(), {days: 2}).toISOString(), activity: 'Potencia del Tren Inferior', completed: false },
+  { id: 'w4', userId: 'user-2', date: add(new Date(), {days: 2}).toISOString(), activity: 'HIIT de Cuerpo Completo', completed: false },
 ];
 
 export const progressData: { [key: string]: ProgressMetric[] } = {
@@ -49,9 +49,9 @@ export const progressData: { [key: string]: ProgressMetric[] } = {
 };
 
 export const notifications: Notification[] = [
-    { id: 'n1', userId: 'user-1', message: '¡Mi Amorcito acaba de completar un entrenamiento!', date: new Date(), read: false },
-    { id: 'n2', userId: 'user-2', message: '¡Juan alcanzó un nuevo récord personal en press de banca!', date: sub(new Date(), {hours: 1}), read: false },
-    { id: 'n3', userId: 'user-1', message: 'Tienes un entrenamiento programado para mañana.', date: sub(new Date(), {hours: 3}), read: true },
+    { id: 'n1', userId: 'user-1', message: '¡Mi Amorcito acaba de completar un entrenamiento!', date: new Date().toISOString(), read: false },
+    { id: 'n2', userId: 'user-2', message: '¡Juan alcanzó un nuevo récord personal en press de banca!', date: sub(new Date(), {hours: 1}).toISOString(), read: false },
+    { id: 'n3', userId: 'user-1', message: 'Tienes un entrenamiento programado para mañana.', date: sub(new Date(), {hours: 3}).toISOString(), read: true },
 ];
 
 export const exercises: Exercise[] = [
@@ -288,4 +288,3 @@ export const sampleWorkoutPlans: SampleWorkoutPlans = {
     ]
   }
 };
-

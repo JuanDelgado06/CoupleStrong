@@ -14,17 +14,16 @@ import { useUser } from '@/context/user-context';
 export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const { currentUser, partnerUser } = useUser();
-  const users = [currentUser, partnerUser].filter(Boolean);
-
-  const selectedDayWorkouts = date
-    ? workouts.filter((workout) => isSameDay(workout.date, date))
-    : [];
 
   if (!currentUser || !partnerUser) {
     return <div>Cargando calendario...</div>
   }
   
   const allUsers = [currentUser, partnerUser];
+
+  const selectedDayWorkouts = date
+    ? workouts.filter((workout) => isSameDay(new Date(workout.date), date))
+    : [];
 
   return (
     <div className="grid gap-8 md:grid-cols-3">
@@ -40,7 +39,7 @@ export default function CalendarPage() {
               components={{
                 DayContent: ({ date }) => {
                   const dayWorkouts = workouts.filter((workout) =>
-                    isSameDay(workout.date, date)
+                    isSameDay(new Date(workout.date), date)
                   );
                   if (dayWorkouts.length === 0)
                     return <div className="relative h-full w-full">{date.getDate()}</div>;
@@ -67,7 +66,7 @@ export default function CalendarPage() {
         <Card>
           <CardHeader>
             <CardTitle>
-              {date ? `Horario para ${date.toLocaleDateString('es-ES')}` : 'Seleccione una fecha'}
+              {date ? `Horario para ${date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}` : 'Seleccione una fecha'}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
