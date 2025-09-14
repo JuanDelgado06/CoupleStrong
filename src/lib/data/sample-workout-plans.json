@@ -1,0 +1,178 @@
+{
+  "muscle-gain": {
+    "3": [],
+    "4": [
+      {
+        "id": "mg-h-4-1",
+        "name": "Torso-Pierna Dividida (Volumen)",
+        "week": {
+          "Día 1": { "name": "Torso - Énfasis Empuje", "exercises": [ { "name": "Press de Banca", "sets": "4x6-8" }, { "name": "Press inclinado con mancuernas", "sets": "3x10-12" }, { "name": "Press Militar", "sets": "3x8-10" }, { "name": "Elevaciones Laterales", "sets": "3x12-15" }, { "name": "Fondos en paralelas (o máquina)", "sets": "3xAl fallo" } ] },
+          "Día 2": { "name": "Pierna - Énfasis Cuádriceps", "exercises": [ { "name": "Sentadillas", "sets": "4x6-8" }, { "name": "Prensa de Piernas", "sets": "3x10-12" }, { "name": "Zancadas", "sets": "3x12 por pierna" }, { "name": "Extensiones de Cuádriceps", "sets": "3x15" }, { "name": "Elevación de Gemelos de pie", "sets": "4x15" } ] },
+          "Día 3": { "name": "Descanso", "exercises": [] },
+          "Día 4": { "name": "Torso - Énfasis Tirón", "exercises": [ { "name": "Dominadas (o Jalón al pecho)", "sets": "4xAl fallo" }, { "name": "Remo con Barra", "sets": "4x8-10" }, { "name": "Remo con mancuerna", "sets": "3x10-12" }, { "name": "Curl de Bíceps con barra", "sets": "3x10-12" }, { "name": "Face Pulls", "sets": "3x15-20" } ] },
+          "Día 5": { "name": "Pierna - Énfasis Femoral", "exercises": [ { "name": "Peso Muerto Rumano", "sets": "4x10-12" }, { "name": "Hip Thrust", "sets": "4x10-12" }, { "name": "Curl Femoral acostado", "sets": "3x12-15" }, { "name": "Prensa (pies altos)", "sets": "3x15" }, { "name": "Elevación de Gemelos sentado", "sets": "4x20" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      },
+      {
+        "id": "mg-h-4-2",
+        "name": "Superior/Inferior (Fuerza/Hipertrofia)",
+        "week": {
+          "Día 1": { "name": "Superior (Fuerza)", "exercises": [ { "name": "Press de Banca", "sets": "5x5" }, { "name": "Remo con Barra", "sets": "5x5" }, { "name": "Press Militar", "sets": "3x6-8" }, { "name": "Dominadas con lastre", "sets": "3x6-8" }, { "name": "Curl de Bíceps pesado", "sets": "3x8" } ] },
+          "Día 2": { "name": "Inferior (Fuerza)", "exercises": [ { "name": "Sentadillas", "sets": "5x5" }, { "name": "Peso Muerto", "sets": "1x5" }, { "name": "Prensa", "sets": "3x8" }, { "name": "Curl Femoral", "sets": "3x8" }, { "name": "Elevación de Gemelos", "sets": "3x10" } ] },
+          "Día 3": { "name": "Descanso", "exercises": [] },
+          "Día 4": { "name": "Superior (Hipertrofia)", "exercises": [ { "name": "Press inclinado con mancuernas", "sets": "4x12" }, { "name": "Jalón al pecho", "sets": "4x12" }, { "name": "Elevaciones Laterales", "sets": "4x15" }, { "name": "Remo en polea baja", "sets": "3x15" }, { "name": "Extensiones de Tríceps en polea", "sets": "3x15" } ] },
+          "Día 5": { "name": "Inferior (Hipertrofia)", "exercises": [ { "name": "Sentadilla Hack", "sets": "4x12" }, { "name": "Peso Muerto Rumano con mancuernas", "sets": "4x15" }, { "name": "Zancadas búlgaras", "sets": "3x15 por pierna" }, { "name": "Extensiones de Cuádriceps", "sets": "3x20" }, { "name": "Hiperextensiones (foco glúteo)", "sets": "3x20" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "mg-h-5-1",
+        "name": "Push/Pull/Legs Clásica (Volumen)",
+        "week": {
+          "Día 1": { "name": "Push (Pecho, Hombro, Tríceps)", "exercises": [ { "name": "Press de Banca", "sets": "4x8-10" }, { "name": "Press Inclinado con Mancuernas", "sets": "3x10-12" }, { "name": "Press Militar", "sets": "3x10" }, { "name": "Elevaciones Laterales", "sets": "4x15" }, { "name": "Fondos de Tríceps", "sets": "3x12" } ] },
+          "Día 2": { "name": "Pull (Espalda, Bíceps)", "exercises": [ { "name": "Dominadas", "sets": "4xAl Fallo" }, { "name": "Remo con Barra", "sets": "4x8-10" }, { "name": "Remo en Polea Baja", "sets": "3x12" }, { "name": "Curl de Bíceps", "sets": "3x12" }, { "name": "Curl Martillo", "sets": "3x15" } ] },
+          "Día 3": { "name": "Legs (Pierna Completa)", "exercises": [ { "name": "Sentadillas", "sets": "4x8-10" }, { "name": "Prensa", "sets": "3x12" }, { "name": "Peso Muerto Rumano", "sets": "3x12" }, { "name": "Extensiones de Cuádriceps", "sets": "3x15" }, { "name": "Elevación de Gemelos", "sets": "4x15" } ] },
+          "Día 4": { "name": "Descanso", "exercises": [] },
+          "Día 5": { "name": "Torso (Fuerza)", "exercises": [ { "name": "Press de Banca", "sets": "5x5" }, { "name": "Remo Pendlay", "sets": "5x5" }, { "name": "Press Militar de pie", "sets": "3x8" }, { "name": "Dominadas con lastre", "sets": "3x8" } ] },
+          "Día 6": { "name": "Pierna (Hipertrofia)", "exercises": [ { "name": "Prensa inclinada", "sets": "4x12-15" }, { "name": "Zancadas búlgaras", "sets": "3x15" }, { "name": "Curl femoral sentado", "sets": "4x15" }, { "name": "Sentadilla Sissy", "sets": "3xAl fallo" }, { "name": "Gemelo en prensa", "sets": "4x20" } ] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      },
+      {
+        "id": "mg-h-5-2",
+        "name": "PPL + Superior/Inferior Híbrida",
+        "week": {
+          "Día 1": { "name": "Push (Fuerza)", "exercises": [ { "name": "Press de Banca", "sets": "5x5" }, { "name": "Press Militar", "sets": "4x8" }, { "name": "Press inclinado", "sets": "3x10" }, { "name": "Fondos con lastre", "sets": "3x10" }, { "name": "Elevaciones laterales", "sets": "3x15" } ] },
+          "Día 2": { "name": "Pull (Fuerza)", "exercises": [ { "name": "Peso Muerto", "sets": "5x5" }, { "name": "Dominadas con lastre", "sets": "4x8" }, { "name": "Remo con barra", "sets": "3x10" }, { "name": "Curl de Bíceps pesado", "sets": "3x10" }, { "name": "Face Pulls", "sets": "3x15" } ] },
+          "Día 3": { "name": "Legs (Fuerza)", "exercises": [ { "name": "Sentadillas", "sets": "5x5" }, { "name": "Prensa", "sets": "4x10" }, { "name": "Curl Femoral", "sets": "3x10" }, { "name": "Elevación de Gemelos", "sets": "4x12" }, { "name": "Abdominales con peso", "sets": "3x12" } ] },
+          "Día 4": { "name": "Descanso", "exercises": [] },
+          "Día 5": { "name": "Superior (Hipertrofia)", "exercises": [ { "name": "Press inclinado con mancuernas", "sets": "4x12-15" }, { "name": "Jalón al pecho", "sets": "4x12-15" }, { "name": "Elevaciones laterales", "sets": "4x15-20" }, { "name": "Curl de Bíceps en polea", "sets": "3x15" }, { "name": "Extensiones de Tríceps en polea", "sets": "3x15" } ] },
+          "Día 6": { "name": "Inferior (Hipertrofia)", "exercises": [ { "name": "Sentadilla frontal", "sets": "4x12" }, { "name": "Peso muerto rumano con mancuernas", "sets": "4x15" }, { "name": "Zancadas caminando", "sets": "3x20 pasos" }, { "name": "Extensiones de cuádriceps", "sets": "3x20" }, { "name": "Elevación de pelvis", "sets": "4x20" } ] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      }
+    ]
+  },
+  "fat-loss": {
+    "3": [],
+    "4": [
+       {
+        "id": "fl-m-4-1",
+        "name": "Full Body y Cardio (Énfasis Glúteo)",
+        "week": {
+          "Día 1": { "name": "Full Body A (Énfasis Glúteo)", "exercises": [ { "name": "Hip Thrust", "sets": "4x12-15" }, { "name": "Sentadilla Goblet", "sets": "3x12" }, { "name": "Remo con mancuerna", "sets": "3x15" }, { "name": "Flexiones (o de rodillas)", "sets": "3xAl fallo" }, { "name": "Elevaciones laterales", "sets": "3x15" } ] },
+          "Día 2": { "name": "Cardio y Core", "exercises": [ { "name": "30-40 min cardio moderado (elíptica, bici...)", "sets": "" }, { "name": "Plancha", "sets": "3x60s" }, { "name": "Elevación de piernas", "sets": "3x20" } ] },
+          "Día 3": { "name": "Descanso", "exercises": [] },
+          "Día 4": { "name": "Full Body B (Énfasis Pierna)", "exercises": [ { "name": "Peso Muerto Rumano con mancuernas", "sets": "4x15" }, { "name": "Zancadas", "sets": "3x12 por pierna" }, { "name": "Press de Hombro con mancuernas", "sets": "3x15" }, { "name": "Jalón al pecho", "sets": "3x15" }, { "name": "Patada de glúteo en polea", "sets": "3x20" } ] },
+          "Día 5": { "name": "Cardio HIIT y Abdominales", "exercises": [ { "name": "15 min de intervalos (correr, saltar...)", "sets": "" }, { "name": "Crunch abdominal", "sets": "3x20" }, { "name": "Plancha lateral", "sets": "3x30s por lado" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      },
+      {
+        "id": "fl-m-4-2",
+        "name": "Superior/Inferior + Cardio",
+        "week": {
+          "Día 1": { "name": "Superior + HIIT", "exercises": [ { "name": "Press de banca con mancuernas", "sets": "3x12-15" }, { "name": "Remo en polea", "sets": "3x12-15" }, { "name": "Press de hombro", "sets": "3x12-15" }, { "name": "Curl de bíceps alterno", "sets": "3x15" }, { "name": "10 min HIIT en cinta", "sets": "" } ] },
+          "Día 2": { "name": "Inferior", "exercises": [ { "name": "Sentadillas", "sets": "4x10-12" }, { "name": "Hip Thrust", "sets": "4x12-15" }, { "name": "Prensa de Piernas", "sets": "3x15" }, { "name": "Curl Femoral", "sets": "3x15" }, { "name": "Abductores en máquina", "sets": "3x20" } ] },
+          "Día 3": { "name": "Descanso", "exercises": [] },
+          "Día 4": { "name": "Superior + HIIT", "exercises": [ { "name": "Flexiones", "sets": "3xAl fallo" }, { "name": "Jalón al pecho", "sets": "3x12-15" }, { "name": "Elevaciones laterales", "sets": "3x15-20" }, { "name": "Extensiones de tríceps", "sets": "3x15" }, { "name": "10 min HIIT en elíptica", "sets": "" } ] },
+          "Día 5": { "name": "Inferior", "exercises": [ { "name": "Peso Muerto Rumano", "sets": "4x12-15" }, { "name": "Sentadilla búlgara", "sets": "3x12 por pierna" }, { "name": "Patada de glúteo en polea", "sets": "3x15 por pierna" }, { "name": "Extensiones de cuádriceps", "sets": "3x20" }, { "name": "Plancha", "sets": "3xAl fallo" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "fl-m-5-1",
+        "name": "Fuerza 3 días + Cardio 2 días",
+        "week": {
+          "Día 1": { "name": "Full Body A (Énfasis Glúteo)", "exercises": [ { "name": "Hip Thrust", "sets": "4x12" }, { "name": "Sentadilla búlgara", "sets": "3x15 por pierna" }, { "name": "Remo en polea", "sets": "3x15" }, { "name": "Press de banca con mancuernas", "sets": "3x15" } ] },
+          "Día 2": { "name": "Cardio HIIT", "exercises": [ { "name": "20 min de intervalos (burpees, saltos...)", "sets": "" }, { "name": "Plancha", "sets": "4x45s" } ] },
+          "Día 3": { "name": "Full Body B (Énfasis Pierna)", "exercises": [ { "name": "Peso Muerto Rumano", "sets": "4x12" }, { "name": "Prensa de Piernas", "sets": "3x15" }, { "name": "Jalón al pecho", "sets": "3x15" }, { "name": "Press de Hombro", "sets": "3x15" } ] },
+          "Día 4": { "name": "Cardio LISS (Baja Intensidad)", "exercises": [ { "name": "45-60 min caminando rápido o elíptica", "sets": "" } ] },
+          "Día 5": { "name": "Full Body C (Metabólico y Glúteo)", "exercises": [ { "name": "Sentadilla Goblet", "sets": "3x20" }, { "name": "Patada de glúteo en polea", "sets": "3x20 por pierna" }, { "name": "Flexiones", "sets": "3xAl Fallo" }, { "name": "Plancha con remo", "sets": "3x12 por brazo" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      },
+      {
+        "id": "fl-m-5-2",
+        "name": "PPL + Cardio (Enfoque Pérdida de Grasa)",
+        "week": {
+          "Día 1": { "name": "Push + Cardio", "exercises": [ { "name": "Press inclinado", "sets": "4x12" }, { "name": "Aperturas en polea", "sets": "3x15" }, { "name": "Press de hombro Arnold", "sets": "3x12" }, { "name": "Extensiones de tríceps", "sets": "3x15" }, { "name": "20 min cardio moderado", "sets": "" } ] },
+          "Día 2": { "name": "Pull + Core", "exercises": [ { "name": "Jalón al pecho", "sets": "4x12" }, { "name": "Remo con mancuerna", "sets": "3x12" }, { "name": "Face Pulls", "sets": "3x20" }, { "name": "Curl de bíceps alterno", "sets": "3x15" }, { "name": "Elevación de piernas colgado", "sets": "3xAl fallo" } ] },
+          "Día 3": { "name": "Legs", "exercises": [ { "name": "Prensa de Piernas", "sets": "4x15" }, { "name": "Sentadilla búlgara", "sets": "4x12 por pierna" }, { "name": "Curl Femoral", "sets": "4x15" }, { "name": "Elevación de Gemelos", "sets": "4x20" } ] },
+          "Día 4": { "name": "Descanso / Cardio Ligero", "exercises": [ { "name": "45 min de caminata inclinada", "sets": "" } ] },
+          "Día 5": { "name": "Full Body Metabólico", "exercises": [ { "name": "Thrusters con mancuernas", "sets": "4x15" }, { "name": "Burpees", "sets": "4x10" }, { "name": "Balanceo de Kettlebell", "sets": "4x20" }, { "name": "Plancha con remo", "sets": "3x10 por brazo" }, { "name": "Mountain climbers", "sets": "3x45s" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      }
+    ]
+  },
+  "maintenance": {
+    "3": [
+      {
+        "id": "m-3-1",
+        "name": "Full Body Clásico (3 Días)",
+        "week": {
+          "Día 1": { "name": "Full Body A", "exercises": [ { "name": "Sentadillas", "sets": "3x10-12" }, { "name": "Press de Banca", "sets": "3x10-12" }, { "name": "Remo con Barra", "sets": "3x10-12" }, { "name": "Elevaciones Laterales", "sets": "2x15" }, { "name": "Plancha", "sets": "3x45s" } ] },
+          "Día 2": { "name": "Descanso", "exercises": [] },
+          "Día 3": { "name": "Full Body B", "exercises": [ { "name": "Peso Muerto", "sets": "3x8-10" }, { "name": "Press Militar", "sets": "3x10-12" }, { "name": "Dominadas o Jalón al Pecho", "sets": "3xAl fallo o 12 reps" }, { "name": "Curl de Bíceps", "sets": "2x15" }, { "name": "Zancadas", "sets": "2x12 por pierna" } ] },
+          "Día 4": { "name": "Descanso", "exercises": [] },
+          "Día 5": { "name": "Full Body C", "exercises": [ { "name": "Prensa de Piernas", "sets": "3x12-15" }, { "name": "Flexiones", "sets": "3xAl fallo" }, { "name": "Remo en polea baja", "sets": "3x12-15" }, { "name": "Extensiones de Tríceps", "sets": "2x15" }, { "name": "Elevación de talones", "sets": "3x20" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      },
+      {
+        "id": "m-3-2",
+        "name": "Full Body Alterno (3 Días)",
+        "week": {
+          "Día 1": { "name": "Full Body (Énfasis Tren Superior)", "exercises": [ { "name": "Press inclinado con mancuernas", "sets": "3x12" }, { "name": "Jalón al pecho agarre neutro", "sets": "3x12" }, { "name": "Press de hombro sentado", "sets": "3x12" }, { "name": "Sentadilla Goblet", "sets": "3x15" }, { "name": "Curl martillo", "sets": "2x15" } ] },
+          "Día 2": { "name": "Descanso", "exercises": [] },
+          "Día 3": { "name": "Full Body (Énfasis Tren Inferior)", "exercises": [ { "name": "Hip Thrust", "sets": "4x12" }, { "name": "Prensa de piernas", "sets": "4x15" }, { "name": "Peso muerto rumano con mancuernas", "sets": "3x15" }, { "name": "Flexiones", "sets": "3xAl fallo" }, { "name": "Remo al mentón", "sets": "2x15" } ] },
+          "Día 4": { "name": "Descanso", "exercises": [] },
+          "Día 5": { "name": "Full Body (Compuestos)", "exercises": [ { "name": "Sentadillas", "sets": "3x10" }, { "name": "Press de banca", "sets": "3x10" }, { "name": "Remo con barra", "sets": "3x10" }, { "name": "Press militar", "sets": "3x10" }, { "name": "Abdominales en polea", "sets": "3x15" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "m-5-1",
+        "name": "Mantenimiento 5 Días (Fuerza + Cardio)",
+        "week": {
+          "Día 1": { "name": "Full Body A", "exercises": [ { "name": "Sentadillas", "sets": "4x10" }, { "name": "Press de Banca", "sets": "4x10" }, { "name": "Remo con Barra", "sets": "4x10" } ] },
+          "Día 2": { "name": "Cardio y Core", "exercises": [ { "name": "30 min cardio moderado", "sets": "" }, { "name": "Plancha", "sets": "3x60s" }, { "name": "Crunch", "sets": "3x20" } ] },
+          "Día 3": { "name": "Full Body B", "exercises": [ { "name": "Peso Muerto", "sets": "4x8" }, { "name": "Press Militar", "sets": "4x10" }, { "name": "Jalón al pecho", "sets": "4x12" } ] },
+          "Día 4": { "name": "Cardio y Movilidad", "exercises": [ { "name": "20 min cardio ligero", "sets": "" }, { "name": "Estiramientos dinámicos y foam roller", "sets": "15 min" } ] },
+          "Día 5": { "name": "Full Body C", "exercises": [ { "name": "Prensa de Piernas", "sets": "4x12" }, { "name": "Flexiones", "sets": "4xAl Fallo" }, { "name": "Remo con mancuernas", "sets": "4x12" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      },
+      {
+        "id": "m-5-2",
+        "name": "Superior/Inferior + Full Body (Mantenimiento)",
+        "week": {
+          "Día 1": { "name": "Superior", "exercises": [ { "name": "Press inclinado", "sets": "3x10" }, { "name": "Dominadas", "sets": "3xAl fallo" }, { "name": "Elevaciones laterales", "sets": "3x15" }, { "name": "Curl de bíceps", "sets": "2x12" }, { "name": "Extensiones de tríceps", "sets": "2x12" } ] },
+          "Día 2": { "name": "Inferior", "exercises": [ { "name": "Sentadillas", "sets": "3x10" }, { "name": "Peso muerto rumano", "sets": "3x12" }, { "name": "Zancadas", "sets": "3x10 por pierna" }, { "name": "Elevación de gemelos", "sets": "3x15" } ] },
+          "Día 3": { "name": "Descanso o cardio ligero", "exercises": [] },
+          "Día 4": { "name": "Superior", "exercises": [ { "name": "Press de banca con mancuernas", "sets": "3x10" }, { "name": "Remo en polea", "sets": "3x12" }, { "name": "Press militar", "sets": "3x10" }, { "name": "Face Pulls", "sets": "3x15" } ] },
+          "Día 5": { "name": "Inferior", "exercises": [ { "name": "Prensa", "sets": "3x12" }, { "name": "Hip Thrust", "sets": "3x12" }, { "name": "Curl femoral", "sets": "3x15" }, { "name": "Plancha", "sets": "3xAl fallo" } ] },
+          "Día 6": { "name": "Descanso", "exercises": [] },
+          "Día 7": { "name": "Descanso", "exercises": [] }
+        }
+      }
+    ]
+  }
+}
