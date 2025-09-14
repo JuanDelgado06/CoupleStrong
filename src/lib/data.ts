@@ -203,25 +203,24 @@ export const sampleWorkoutPlans: SampleWorkoutPlans = {
         id: 'mg-h-4-1',
         name: 'Torso-Pierna Volumen',
         week: {
-          'Día 1': { name: 'Torso (Empuje)', exercises: [ { name: 'Press de Banca', sets: '4x8-10' }, { name: 'Press Militar', sets: '3x10-12' }, { name: 'Extensiones de Tríceps', sets: '3x12-15' } ] },
-          'Día 2': { name: 'Pierna', exercises: [ { name: 'Sentadillas', sets: '4x8-10' }, { name: 'Prensa', sets: '3x10-12' }, { name: 'Elevación de Gemelos', sets: '4x15' } ] },
+          'Día 1': { name: 'Torso (Empuje)', exercises: [ { name: 'Press de Banca', sets: '4x8-10' }, { name: 'Aperturas con Mancuernas', sets: '3x12-15' }, { name: 'Press Militar', sets: '3x10-12' }, { name: 'Elevaciones Laterales', sets: '3x15' }, { name: 'Extensiones de Tríceps', sets: '3x12-15' } ] },
+          'Día 2': { name: 'Pierna', exercises: [ { name: 'Sentadillas', sets: '4x8-10' }, { name: 'Prensa', sets: '3x10-12' }, { name: 'Curl Femoral', sets: '3x12-15' }, { name: 'Extensiones de Cuádriceps', sets: '3x15' }, { name: 'Elevación de Gemelos', sets: '4x15' } ] },
           'Día 3': { name: 'Descanso', exercises: [] },
-          'Día 4': { name: 'Torso (Tirón)', exercises: [ { name: 'Dominadas o Jalón al pecho', sets: '4xAl fallo o 10-12' }, { name: 'Remo con Barra', sets: '4x8-10' }, { name: 'Curl de Bíceps con barra', sets: '3x12-15' } ] },
-          'Día 5': { name: 'Pierna (Enfoque femoral)', exercises: [ { name: 'Peso Muerto Rumano', sets: '4x10-12' }, { name: 'Curl Femoral', sets: '3x12-15' }, { name: 'Hip Thrust', sets: '4x12' } ] },
+          'Día 4': { name: 'Torso (Tirón)', exercises: [ { name: 'Dominadas o Jalón al pecho', sets: '4xAl fallo o 10-12' }, { name: 'Remo con Barra', sets: '4x8-10' }, { name: 'Face Pulls', sets: '3x15-20' }, { name: 'Curl de Bíceps con barra', sets: '3x12-15' } ] },
+          'Día 5': { name: 'Pierna (Enfoque femoral)', exercises: [ { name: 'Peso Muerto Rumano', sets: '4x10-12' }, { name: 'Zancadas', sets: '3x12 por pierna' }, { name: 'Hip Thrust', sets: '4x12' }, { name: 'Curl Femoral Sentado', sets: '3x15' }, { name: 'Elevación de Gemelos', sets: '4x15' } ] },
         }
       }
     ],
     '5': [
       {
         id: 'mg-h-5-1',
-        name: 'Push/Pull/Legs + Torso/Pierna',
+        name: 'Push/Pull/Legs (Volumen)',
         week: {
-          'Día 1': { name: 'Push (Pecho, Hombro, Tríceps)', exercises: [ { name: 'Press de Banca', sets: '4x8-10' }, { name: 'Press Militar', sets: '3x10' }, { name: 'Fondos de Tríceps', sets: '3x12' } ] },
-          'Día 2': { name: 'Pull (Espalda, Bíceps)', exercises: [ { name: 'Dominadas', sets: '4xAl Fallo' }, { name: 'Remo con Barra', sets: '4x8-10' }, { name: 'Curl de Bíceps', sets: '3x12' } ] },
-          'Día 3': { name: 'Legs (Pierna Completa)', exercises: [ { name: 'Sentadillas', sets: '4x8-10' }, { name: 'Peso Muerto Rumano', sets: '3x12' }, { name: 'Elevación de Gemelos', sets: '4x15' } ] },
+          'Día 1': { name: 'Push (Pecho, Hombro, Tríceps)', exercises: [ { name: 'Press de Banca', sets: '4x8-10' }, { name: 'Press Inclinado con Mancuernas', sets: '3x10-12' }, { name: 'Press Militar', sets: '3x10' }, { name: 'Elevaciones Laterales', sets: '4x15' }, { name: 'Fondos de Tríceps', sets: '3x12' } ] },
+          'Día 2': { name: 'Pull (Espalda, Bíceps)', exercises: [ { name: 'Dominadas', sets: '4xAl Fallo' }, { name: 'Remo con Barra', sets: '4x8-10' }, { name: 'Remo en Polea Baja', sets: '3x12' }, { name: 'Curl de Bíceps', sets: '3x12' }, { name: 'Curl Martillo', sets: '3x15' } ] },
+          'Día 3': { name: 'Legs (Pierna Completa)', exercises: [ { name: 'Sentadillas', sets: '4x8-10' }, { name: 'Prensa', sets: '3x12' }, { name: 'Peso Muerto Rumano', sets: '3x12' }, { name: 'Extensiones de Cuádriceps', sets: '3x15' }, { name: 'Elevación de Gemelos', sets: '4x15' } ] },
           'Día 4': { name: 'Descanso', exercises: [] },
-          'Día 5': { name: 'Torso (Full)', exercises: [ { name: 'Press Inclinado', sets: '4x10' }, { name: 'Jalón al pecho', sets: '4x12' }, { name: 'Elevaciones Laterales', sets: '4x15' } ] },
-          'Día 6': { name: 'Pierna (Full)', exercises: [ { name: 'Prensa', sets: '4x12' }, { name: 'Curl Femoral', sets: '4x15' }, { name: 'Zancadas', sets: '3x12 por pierna' } ] },
+          'Día 5': { name: 'Full Body (Potencia)', exercises: [ { name: 'Peso Muerto', sets: '5x5' }, { name: 'Press de Banca', sets: '5x5' }, { name: 'Remo con Barra', sets: '5x5' }, { name: 'Plancha con peso', sets: '3x60s' } ] },
         }
       }
     ]
