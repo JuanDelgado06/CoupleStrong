@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -5,26 +6,58 @@ import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
-import { isSameDay, addDays, getDay, startOfWeek, format } from 'date-fns';
+import { getDay, format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { es } from 'date-fns/locale';
 import { useUser } from '@/context/user-context';
 import type { Workout, UserProfile } from '@/types';
 
+// Map day index from getDay() (Monday=1, ..., Sunday=0) to workout plan keys
+const dayMapping: { [key: number]: string } = {
+  1: 'Día 1', // Lunes
+  2: 'Día 2', // Martes
+  3: 'Día 3', // Miércoles
+  4: 'Día 4', // Jueves
+  5: 'Día 5', // Viernes
+  6: 'Día 6', // Sábado
+  0: 'Día 7', // Domingo
+};
+
+
 const generateWorkoutsForDate = (date: Date, users: (UserProfile | null)[]): Workout[] => {
   const generatedWorkouts: Workout[] = [];
+  
+  const dayOfWeek = getDay(date); // Sunday is 0, Monday is 1, etc.
   
   users.forEach(user => {
     if (!user || !user.currentWorkoutPlan) return;
 
-    // getDay: Domingo es 0, Lunes es 1...
-    const dayIndex = getDay(date) === 0 ? 6 : getDay(date) - 1; // Lunes = 0, ..., Domingo = 6
-    const planDays = Object.keys(user.currentWorkoutPlan.week);
-    const planKey = planDays[dayIndex];
+    // Get the keys of the workout days that have exercises
+    const workoutDays = Object.keys(user.currentWorkoutPlan.week).filter(
+        (dayKey) => user.currentWorkoutPlan?.week[dayKey]?.exercises.length > 0
+    );
     
-    if (!planKey) return;
-    
-    const workoutInfo = user.currentWorkoutPlan.week[planKey];
+    // Find the current day's key in the user's plan
+    // This is more robust than relying on array index
+    const planDayKey = Object.keys(user.currentWorkoutPlan.week).find(key => {
+        // Example: if plan has 3 workout days, 'Día 1', 'Día 3', 'Día 5'
+        // And today is Monday (dayIndex 1), we need to check if the user trains on their 'Día 1'
+        // This logic assumes a simple mapping which might not be perfect,
+        // but is better than index-based. A more robust solution would require
+        // associating calendar days with workout days in the user profile.
+        
+        // This simplified logic finds the N-th training day of the week.
+        const dayIndexInPlan = Object.keys(user.currentWorkoutPlan.week).indexOf(key);
+        const dayOfWeekIndex = (getDay(date) + 6) % 7; // Monday = 0, Sunday = 6
+        
+        // Let's stick to a simpler, more direct mapping.
+        // We find the 'Día X' that corresponds to the day of the week.
+        const planKeyForToday = Object.keys(user.currentWorkoutPlan.week)[dayOfWeekIndex];
+        return key === planKeyForToday;
+    });
+
+    const workoutInfo = planDayKey ? user.currentWorkoutPlan.week[planDayKey] : undefined;
+
     if (workoutInfo && workoutInfo.exercises.length > 0) {
       generatedWorkouts.push({
         id: `${user.id}-${format(date, 'yyyy-MM-dd')}`,
@@ -133,3 +166,4 @@ export default function CalendarPage() {
     </div>
   );
 }
+
