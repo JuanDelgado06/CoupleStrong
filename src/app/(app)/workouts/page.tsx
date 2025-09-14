@@ -10,7 +10,7 @@ import { StaticWorkoutPlanGenerator } from '@/components/workouts/static-workout
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { sampleWorkoutPlans } from '@/lib/data';
-import type { SampleWorkoutPlans, Workout } from '@/types';
+import type { SampleWorkoutPlans, UserProfile, Workout } from '@/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function WorkoutsPage() {
@@ -20,41 +20,38 @@ export default function WorkoutsPage() {
     return <div>Cargando perfil...</div>;
   }
   
-  const allUsers = [currentUser, partnerUser];
+  // Finds the very next workout for a user, starting from today.
+  const findNextWorkout = (user: UserProfile): Workout | null => {
+    if (!user.currentWorkoutPlan) return null;
 
-  // Generate workouts for the next 7 days based on current plans
-  const upcomingWorkouts: Workout[] = [];
-  const today = new Date();
-  
-  for (let i = 0; i < 7; i++) {
-    const date = addDays(today, i);
-    // getDay(): 0 for Sunday, 1 for Monday...
-    const dayIndex = getDay(date) === 0 ? 6 : getDay(date) - 1; // Monday = 0, ... Sunday = 6
-
-    allUsers.forEach(user => {
-      if (user && user.currentWorkoutPlan) {
-        const planDays = Object.keys(user.currentWorkoutPlan.week);
-        const planKey = planDays[dayIndex];
-        if (planKey) {
-            const workoutInfo = user.currentWorkoutPlan.week[planKey];
-            if (workoutInfo && workoutInfo.exercises.length > 0) {
-              upcomingWorkouts.push({
-                id: `${user.id}-${format(date, 'yyyy-MM-dd')}`,
-                userId: user.id,
-                date: date.toISOString(),
-                activity: workoutInfo.name,
-                completed: false, // Assuming upcoming are not completed
-              });
-            }
+    const today = new Date();
+    for (let i = 0; i < 7; i++) {
+      const date = addDays(today, i);
+      const dayIndex = getDay(date) === 0 ? 6 : getDay(date) - 1; // Monday = 0, ... Sunday = 6
+      
+      const planDays = Object.keys(user.currentWorkoutPlan.week);
+      const planKey = planDays[dayIndex];
+      
+      if (planKey) {
+        const workoutInfo = user.currentWorkoutPlan.week[planKey];
+        if (workoutInfo && workoutInfo.exercises.length > 0) {
+          return {
+            id: `${user.id}-${format(date, 'yyyy-MM-dd')}`,
+            userId: user.id,
+            date: date.toISOString(),
+            activity: workoutInfo.name,
+            completed: false,
+          };
         }
       }
-    });
-  }
+    }
+    return null; // No workout found in the next 7 days
+  };
 
-  // Sort by date
-  upcomingWorkouts.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-
-
+  const nextCurrentUserWorkout = findNextWorkout(currentUser);
+  const nextPartnerUserWorkout = findNextWorkout(partnerUser);
+  const upcomingWorkouts = [nextCurrentUserWorkout, nextPartnerUserWorkout].filter(Boolean) as Workout[];
+  
   const getAvailablePlansCount = () => {
     if (!currentUser || !currentUser.currentWorkoutPlan) return 0;
      const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
@@ -106,14 +103,13 @@ export default function WorkoutsPage() {
       <Card>
         <CardHeader>
           <CardTitle>Próximos Entrenamientos</CardTitle>
-          <CardDescription>Aquí están las sesiones pendientes para ambos.</CardDescription>
+          <CardDescription>La siguiente sesión programada para cada uno.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
             {upcomingWorkouts.length > 0 ? (
               upcomingWorkouts.map(workout => {
-                const user = allUsers.find(u => u && u.id === workout.userId);
-                if (!user) return null;
+                const user = workout.userId === currentUser.id ? currentUser : partnerUser;
                 return (
                   <div key={workout.id} className="p-4 border rounded-lg flex items-start gap-4">
                     <Avatar className="h-10 w-10 border-2 border-primary mt-1">
@@ -123,14 +119,16 @@ export default function WorkoutsPage() {
                     <div>
                       <p className="font-semibold">{workout.activity}</p>
                       <p className="text-sm text-muted-foreground">{user.name}</p>
-                      <p className="text-sm text-muted-foreground">{format(new Date(workout.date), 'eeee, d MMM', { locale: es })}</p>
+                      <p className="text-sm text-muted-foreground capitalize">{format(new Date(workout.date), 'eeee, d MMM', { locale: es })}</p>
                     </div>
                   </div>
                 )
               })
             ) : (
-              <p className="text-muted-foreground col-span-full">¡Buen trabajo! No hay entrenamientos pendientes.</p>
+              <p className="text-muted-foreground col-span-full">No hay entrenamientos programados para los próximos 7 días.</p>
             )}
+            {!nextCurrentUserWorkout && <p className="text-muted-foreground text-sm p-4 border rounded-lg">No se encontró próximo entrenamiento para {currentUser.name}.</p>}
+            {!nextPartnerUserWorkout && <p className="text-muted-foreground text-sm p-4 border rounded-lg">No se encontró próximo entrenamiento para {partnerUser.name}.</p>}
           </div>
         </CardContent>
       </Card>
