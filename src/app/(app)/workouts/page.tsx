@@ -60,8 +60,8 @@ export default function WorkoutsPage() {
   const getAvailablePlansCount = () => {
     if (!currentUser || !currentUser.currentWorkoutPlan) return 0;
      const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
-     const daysPerWeek = currentUser.currentWorkoutPlan.week ? Object.keys(currentUser.currentWorkoutPlan.week).filter(d => currentUser.currentWorkoutPlan?.week[d].exercises.length > 0).length : 0;
-     const daysKey = Object.keys(currentUser.currentWorkoutPlan.week).length === 5 ? '5' : (daysPerWeek >= 4 ? '4' : '3');
+     const daysPerWeek = Object.values(currentUser.currentWorkoutPlan.week).filter(d => d.exercises.length > 0).length;
+     const daysKey = daysPerWeek >= 5 ? '5' : daysPerWeek >= 4 ? '4' : '3';
      const availablePlans = sampleWorkoutPlans[goal]?.[daysKey as keyof typeof sampleWorkoutPlans[typeof goal]];
      return availablePlans?.length || 0;
   }
@@ -70,28 +70,25 @@ export default function WorkoutsPage() {
     if (!currentUser || !currentUser.currentWorkoutPlan) return;
     
     const goal = currentUser.fitnessGoal.replace(' ', '-') as keyof SampleWorkoutPlans;
-    const daysPerWeek = Object.keys(currentUser.currentWorkoutPlan.week).filter(d => currentUser.currentWorkoutPlan?.week[d].exercises.length > 0).length;
-    const daysKey = Object.keys(currentUser.currentWorkoutPlan.week).length === 5 ? '5' : (daysPerWeek >= 4 ? '4' : '3');
+    const daysPerWeek = Object.values(currentUser.currentWorkoutPlan.week).filter(d => d.exercises.length > 0).length;
+    const daysKey = daysPerWeek >= 5 ? '5' : daysPerWeek >= 4 ? '4' : '3';
     const availablePlans = sampleWorkoutPlans[goal]?.[daysKey as keyof typeof sampleWorkoutPlans[typeof goal]];
 
     if (!availablePlans || availablePlans.length === 0) {
       return;
     }
 
-    let plan = availablePlans[0];
-    if (availablePlans.length > 1) {
-      let newPlan;
-      do {
-        const randomIndex = Math.floor(Math.random() * availablePlans.length);
-        newPlan = availablePlans[randomIndex];
-      } while (newPlan.id === currentUser.currentWorkoutPlan.id);
-      plan = newPlan;
-    } else {
-      const randomIndex = Math.floor(Math.random() * availablePlans.length);
-      plan = availablePlans[randomIndex];
+    if (availablePlans.length <= 1) {
+      return; // No other plans to switch to
     }
+
+    let newPlan;
+    do {
+      const randomIndex = Math.floor(Math.random() * availablePlans.length);
+      newPlan = availablePlans[randomIndex];
+    } while (newPlan.id === currentUser.currentWorkoutPlan.id);
     
-    updateUser(currentUser.id, { currentWorkoutPlan: plan });
+    updateUser(currentUser.id, { currentWorkoutPlan: newPlan });
   };
   
   return (
@@ -115,6 +112,7 @@ export default function WorkoutsPage() {
             {upcomingWorkouts.length > 0 ? (
               upcomingWorkouts.map(workout => {
                 const user = workout.userId === currentUser.id ? currentUser : partnerUser;
+                if (!user) return null;
                 return (
                   <AccordionItem value={workout.id} key={workout.id} className="border rounded-lg px-4">
                     <AccordionTrigger className="py-4 hover:no-underline">
