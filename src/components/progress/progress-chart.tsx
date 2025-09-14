@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -23,7 +24,7 @@ const chartConfig = {
   },
   bodyFat: {
     label: 'Grasa Corporal (%)',
-    color: 'hsl(var(--accent))',
+    color: 'hsl(var(--chart-2))',
   },
 } satisfies ChartConfig;
 
@@ -45,11 +46,10 @@ export function ProgressChart({ user, data }: ProgressChartProps) {
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => value.slice(0, 3)}
+          tickFormatter={(value) => value}
         />
         <YAxis
           yAxisId="left"
-          dataKey="weight"
           tickLine={false}
           axisLine={false}
           tickMargin={8}
@@ -60,7 +60,6 @@ export function ProgressChart({ user, data }: ProgressChartProps) {
         <YAxis
           yAxisId="right"
           orientation="right"
-          dataKey="bodyFat"
           tickLine={false}
           axisLine={false}
           tickMargin={8}
@@ -92,3 +91,5 @@ export function ProgressChart({ user, data }: ProgressChartProps) {
     </ChartContainer>
   );
 }
+
+    

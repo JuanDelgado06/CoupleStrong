@@ -21,9 +21,11 @@ import {
   ChartLegend,
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
-import { MacroResults, UserProfile } from '@/types';
+import { MacroResults, UserProfile, ProgressMetric } from '@/types';
 import { Switch } from '../ui/switch';
 import { useUser } from '@/context/user-context';
+import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const chartConfig = {
   protein: {
@@ -182,9 +184,22 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     const totalMacros = calculateMacros(formState);
     if (!totalMacros) return;
     
-    // 2. Prepare data for saving (this includes the TOTAL macros)
+    // 2. Add a new point to the progress chart data
+    const currentProgress = user.progress || [];
+    const lastProgressEntry = currentProgress[currentProgress.length - 1];
+    
+    const newProgressEntry: ProgressMetric = {
+      date: format(new Date(), 'MMM', { locale: es }),
+      weight: parseFloat(formState.weight) || 0,
+      bodyFat: lastProgressEntry ? lastProgressEntry.bodyFat : (user.gender === 'male' ? 15 : 25) // Use last value or a default
+    };
+
+    const newProgress = [...currentProgress, newProgressEntry];
+    
+    // 3. Prepare data for saving (this includes the TOTAL macros and the new progress)
     const userDataToUpdate: Partial<UserProfile> = {
       macros: totalMacros,
+      progress: newProgress,
       fitnessGoal: formState.goal as UserProfile['fitnessGoal'],
       weight: formState.weight,
       height: formState.height,
@@ -196,10 +211,10 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       wheyCalories: formState.wheyCalories,
     };
     
-    // 3. Update the user profile locally and in localStorage
+    // 4. Update the user profile locally and in localStorage
     updateUser(user.id, userDataToUpdate);
     
-    // 4. Prepare data for the diet generator (macros for FOOD ONLY)
+    // 5. Prepare data for the diet generator (macros for FOOD ONLY)
     const numWheyProtein = formState.usesWhey ? (parseFloat(formState.wheyProtein) || 0) : 0;
     const numWheyCalories = formState.usesWhey ? (parseFloat(formState.wheyCalories) || 0) : 0;
     
@@ -218,7 +233,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
       wheyCalories: numWheyCalories,
     };
 
-    // 5. Update the local display macros for the chart to show FOOD macros
+    // 6. Update the local display macros for the chart to show FOOD macros
     setDisplayMacros({
         calories: dietGeneratorInput.calories,
         protein: dietGeneratorInput.protein,
@@ -226,7 +241,7 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
         fat: dietGeneratorInput.fat,
     });
 
-    // 6. Notify the parent component to generate a diet plan
+    // 7. Notify the parent component to generate a diet plan
     onMacrosCalculated(dietGeneratorInput);
   }
 
@@ -363,3 +378,5 @@ export function MacroCalculator({ user, onMacrosCalculated }: MacroCalculatorPro
     </Card>
   );
 }
+
+    
